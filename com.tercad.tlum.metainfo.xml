@@ -14,6 +14,12 @@
   <categories>
     <category>Education</category>
   </categories>
+  <content_rating type="oars-1.1" />
+  <update_contact>support@tercad.pl</update_contact>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffffff</color>
+    <color type="primary" scheme_preference="dark">#000000</color>
+  </branding>
   <url type="homepage">https://github.com/lyskouski/app-language</url>
   <url type="bugtracker">https://github.com/lyskouski/app-language/issues</url>
   <url type="translate">https://github.com/lyskouski/app-language/tree/main/src/l18n</url>
@@ -81,7 +87,4 @@
       <url type="details">https://github.com/lyskouski/app-language/releases/tag/v0.6.17</url>
     </release>
   </releases>
-  <content_rating type="oars-1.1">
-  </content_rating>
-  <update_contact>support@tercad.pl</update_contact>
 </component>
