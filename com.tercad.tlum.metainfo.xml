@@ -3,7 +3,7 @@
   <id>com.tercad.tlum</id>
   <name>Tlum</name>
   <developer id="io.github.lyskouski"><name>lyskouski</name></developer>
-  <summary>Platform-agnostic language learning app</summary>
+  <summary>Cross-platform application to learn languages with flashcards and pronunciation training</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>CC-BY-NC-ND-4.0</project_license>
   <recommends>
