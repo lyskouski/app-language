@@ -23,13 +23,38 @@ pinpoint pronunciation gaps, and machine learning to boost vocabulary proficienc
 - Create new categories for language pairs
 - Add new words to categories
 - Import/export a language pair with all categories and words
+- Pick files from any folder via the system file picker (Android Storage Access Framework, Flatpak portal)
 - Light/dark interface mode
 - Interface language (EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ, JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID)
 - **Practices** (games):
+    - Reading: read books and texts in the learned language
+        - Double-tap a word or select a phrase to translate it
+        - Listen to the pronunciation of the selection
+        - Add the selection with its translation to a category of the dictionary
+        - Keep a library of texts per category, with the last opened page and reading completeness
     - Cards: a word and its translation on the back of the card
     - Harmonica: a writing experience (write either an original text or a translation)
     - Acoustic Harmonica: a writing experience based on sounds
     - Articulation: a pronunciation training tool
+
+### Supported text formats (Reading)
+
+| Format                      | Extensions                              | Notes                                                    |
+| --------------------------- | --------------------------------------- | -------------------------------------------------------- |
+| Plain text                  | `.txt`                                  |                                                          |
+| Markdown                    | `.md`                                   |                                                          |
+| HTML                        | `.html`, `.htm`, `.xhtml`               |                                                          |
+| PDF                         | `.pdf`                                  | Text-based documents (scans without a text layer have nothing to read) |
+| EPUB                        | `.epub`                                 | DRM-protected books are not supported                    |
+| FictionBook                 | `.fb2`, `.fb2.zip`                      |                                                          |
+| Microsoft Word              | `.doc`, `.dot`, `.docx`                 | Password-protected documents are not supported           |
+| OpenDocument Text           | `.odt`                                  |                                                          |
+| Rich Text Format            | `.rtf`                                  |                                                          |
+| Compiled HTML Help          | `.chm`                                  |                                                          |
+| DjVu                        | `.djvu`, `.djv`                         | Hidden text layer (OCR) only                             |
+| Mobipocket / Kindle         | `.mobi`, `.prc`, `.azw`, `.azw3`        | DRM-protected books are not supported                    |
+| Kindle KFX                  | `.kfx`, `.kfx-zip`                      | DRM-protected books are not supported                    |
+| Kindle Print Replica        | `.azw4`                                 |                                                          |
 
 ## Screenshots
 
