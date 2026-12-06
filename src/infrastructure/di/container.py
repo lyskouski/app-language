@@ -48,6 +48,7 @@ from infrastructure.documents.html_parser import HtmlDocumentParser
 from infrastructure.documents.fb2_parser import Fb2DocumentParser
 from infrastructure.documents.docx_parser import DocxDocumentParser
 from infrastructure.documents.odt_parser import OdtDocumentParser
+from infrastructure.documents.rtf_parser import RtfDocumentParser
 from infrastructure.translation.google_translator import GoogleTranslator
 from domain.services.document_parser_registry import DocumentParserRegistry
 from domain.services.translator import ITranslator
@@ -328,6 +329,7 @@ class DependencyContainer:
             Fb2DocumentParser(),
             DocxDocumentParser(),
             OdtDocumentParser(),
+            RtfDocumentParser(),
         ])
         try:
             from infrastructure.documents.pdf_parser import PdfDocumentParser
