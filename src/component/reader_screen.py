@@ -66,7 +66,7 @@ class ReaderScreen(Screen):
     def _show_page(self, index: int):
         self.page_index = max(0, min(index, self.page_count - 1))
         reader = self.ids.reader
-        reader.cancel_selection()
+        self._clear_selection()
         self.page_text = self._pages[self.page_index] if self._pages else ''
         reader.cursor = (0, 0)
         reader.scroll_y = 0
@@ -196,5 +196,18 @@ class ReaderScreen(Screen):
         self.panel_status = ''
         self.is_translating = False
         self.is_added = False
-        if 'reader' in self.ids:
-            self.ids.reader.cancel_selection()
+        self._clear_selection()
+
+    def _clear_selection(self):
+        """Drop the selection with its handles: TextInput adds the handles to the Window
+        (not to itself) and cancel_selection() keeps them, so they outlive the screen."""
+        reader = self.ids.get('reader')
+        if reader is None:
+            return
+        reader.cancel_selection()
+        reader._hide_handles()
+        reader._hide_cut_copy_paste()
+        reader.focus = False
+
+    def on_pre_leave(self, *args):
+        self.hide_panel()
