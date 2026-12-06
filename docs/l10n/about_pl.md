@@ -1,22 +1,31 @@
-# Tlum: aplikacja do nauki języków
+Tlum: aplikacja do nauki języków
 
-**Tlum** to otwartoźródłowa, wieloplatformowa aplikacja do nauki języków. Wykorzystuje
+Słowa kluczowe: nauka języków, słownictwo, fiszki, wymowa, słownik, czytanie, czytnik e-booków, tłumaczenie, pisownia, open source
+
+Tlum to otwartoźródłowa, wieloplatformowa aplikacja do nauki języków. Wykorzystuje
 przetwarzanie języka naturalnego, aby wskazać luki w Twojej wymowie, oraz uczenie maszynowe, aby
 wzbogacić Twoje słownictwo.
 
-## Funkcjonalność
+Funkcjonalność
 
 - Twórz własne pary językowe
 - Porządkuj każdą parę językową w kategorie
 - Dodawaj nowe słowa do kategorii
 - Import i eksport pary językowej wraz ze wszystkimi jej kategoriami i słowami
+- Otwieraj pliki z dowolnego folderu za pomocą systemowego okna wyboru plików
 - Jasny i ciemny tryb interfejsu
 - Interfejs w 26 językach: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
   JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
 
-## Ćwiczenia
+Ćwiczenia
 
-- **Karty**: słowo na przedniej stronie karty, a jego tłumaczenie na odwrocie
-- **Harmonika**: ćwiczenie pisemne — napisz tekst oryginalny lub jego tłumaczenie
-- **Harmonika akustyczna**: ćwiczenie pisemne oparte na tym, co słyszysz
-- **Artykulacja**: narzędzie do ćwiczenia wymowy
+- Czytanie: czytaj książki i teksty w języku, którego się uczysz
+  - Stuknij dwukrotnie słowo lub zaznacz frazę, aby ją przetłumaczyć
+  - Odsłuchaj wymowę zaznaczenia
+  - Dodaj zaznaczenie wraz z tłumaczeniem do kategorii słownika
+  - Biblioteka tekstów w każdej kategorii zapamiętuje ostatnio otwartą stronę i postęp czytania
+  - Obsługiwane formaty: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
+- Karty: słowo na przedniej stronie karty, a jego tłumaczenie na odwrocie
+- Harmonika: ćwiczenie pisemne — napisz tekst oryginalny lub jego tłumaczenie
+- Harmonika akustyczna: ćwiczenie pisemne oparte na tym, co słyszysz
+- Artykulacja: narzędzie do ćwiczenia wymowy
