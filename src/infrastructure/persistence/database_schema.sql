@@ -92,6 +92,8 @@ CREATE TABLE IF NOT EXISTS reading_texts (
     source_name TEXT,                 -- Original file name
     content TEXT NOT NULL,            -- Extracted plain text
     position INTEGER DEFAULT 0,       -- Last opened page
+    page_count INTEGER DEFAULT 0,     -- Number of reader pages
+    pages_read INTEGER DEFAULT 0,     -- Furthest page reached (1-based, 0 = never opened)
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (category_id) REFERENCES game_categories(id) ON DELETE CASCADE
 );

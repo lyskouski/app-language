@@ -22,6 +22,8 @@ class ReadingText:
     description: str = ''
     source_name: str = ''
     position: int = 0
+    page_count: int = 0
+    pages_read: int = 0
     id: Optional[int] = None
 
     def __post_init__(self):
@@ -34,3 +36,10 @@ class ReadingText:
         self.title = self.title.strip()
         self.description = (self.description or '').strip()
         self.format = self.format.strip().lower()
+
+    @property
+    def completeness(self) -> float:
+        """Share of the text read (0.0 - 1.0): furthest page reached of all pages."""
+        if self.page_count <= 0:
+            return 0.0
+        return max(0.0, min(1.0, self.pages_read / self.page_count))

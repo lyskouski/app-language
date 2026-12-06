@@ -93,7 +93,7 @@
             size_hint_y: 1 if root.texts else None
             height: 0
             RecycleBoxLayout:
-                default_size: None, dp(84)
+                default_size: None, dp(96)
                 default_size_hint: 1, None
                 size_hint_y: None
                 height: self.minimum_height
@@ -154,7 +154,35 @@
             shorten_from: 'right'
             text_size: self.size
             halign: 'left'
-            valign: 'top'
+            valign: 'middle'
+        # Reading completeness: furthest page reached of all pages
+        BoxLayout:
+            size_hint_y: None
+            height: dp(18)
+            spacing: dp(8)
+            Widget:
+                canvas:
+                    Color:
+                        rgba: app.theme_color('md3_outline', app.theme_version)[:3] + [0.3]
+                    RoundedRectangle:
+                        pos: self.x, self.center_y - dp(3)
+                        size: self.width, dp(6)
+                        radius: [dp(3)]
+                    Color:
+                        rgba: app.theme_color('md3_primary', app.theme_version)
+                    RoundedRectangle:
+                        pos: self.x, self.center_y - dp(3)
+                        size: self.width * root.progress, dp(6)
+                        radius: [dp(3)]
+            Label:
+                text: '{}%'.format(int(root.progress * 100))
+                font_size: sp(12)
+                size_hint_x: None
+                width: dp(40)
+                halign: 'right'
+                valign: 'middle'
+                text_size: self.size
+                color: app.theme_color('md3_on_surface_variant', app.theme_version)
     Button:
         markup: True
         text: app.icon_label(0xF01B4, '', True)

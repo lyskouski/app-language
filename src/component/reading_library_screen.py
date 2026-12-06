@@ -59,6 +59,7 @@ class ReadingLibraryScreen(Screen):
                 'description': item.description,
                 'format_label': item.format.upper(),
                 'source_name': item.source_name,
+                'progress': item.completeness,
             }
             for index, item in enumerate(items)
         ]
@@ -128,3 +129,4 @@ class ReadingTextCard(ButtonBehavior, BoxLayout):
     description = StringProperty('')
     format_label = StringProperty('')
     source_name = StringProperty('')
+    progress = NumericProperty(0)  # 0.0 - 1.0

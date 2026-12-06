@@ -69,7 +69,7 @@ class ReaderScreen(Screen):
         reader.scroll_y = 0
         if self.text_id:
             try:
-                self._service().save_position(self.text_id, self.page_index)
+                self._service().save_progress(self.text_id, self.page_index, self.page_count)
             except Exception as e:
                 print(f"WARNING: Failed to save reading position: {e}")
 

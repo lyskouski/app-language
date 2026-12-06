@@ -53,6 +53,7 @@ class ReadingService:
             format=document.format,
             source_name=os.path.basename(path),
             content=document.content,
+            page_count=len(self.paginate(document.content)),
         )
         self._texts.add(text)
         return text
@@ -63,8 +64,11 @@ class ReadingService:
     def get_text(self, text_id: int) -> Optional[ReadingText]:
         return self._texts.get(int(text_id))
 
-    def save_position(self, text_id: int, position: int) -> None:
-        self._texts.update_position(int(text_id), max(0, int(position)))
+    def save_progress(self, text_id: int, position: int, page_count: int) -> None:
+        """Remember the opened page; the completeness grows up to the furthest page reached."""
+        page_count = max(1, int(page_count))
+        position = max(0, min(int(position), page_count - 1))
+        self._texts.update_progress(int(text_id), position, page_count)
 
     def delete_text(self, text_id: int) -> int:
         return self._texts.delete(int(text_id))

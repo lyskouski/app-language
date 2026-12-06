@@ -55,6 +55,38 @@ def service(db, translator):
     )
 
 
+def test_completeness_of_entity():
+    text = ReadingText(title="T", format="txt", category_id=1, content="x")
+    assert text.completeness == 0.0
+    text.page_count, text.pages_read = 4, 1
+    assert text.completeness == 0.25
+
+
+def test_progress_patch_upgrades_existing_table(tmp_path):
+    import importlib.util
+    import os
+    import sqlite3
+
+    patch_path = os.path.join(os.path.dirname(__file__), "..", "..", "src", "patches",
+                              "2026_12_06__reading_progress.py")
+    spec = importlib.util.spec_from_file_location("reading_progress_patch", patch_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    conn = sqlite3.connect(str(tmp_path / "old.db"))
+    conn.execute("""CREATE TABLE reading_texts (id INTEGER PRIMARY KEY, category_id INTEGER, title TEXT,
+                    description TEXT, format TEXT, source_name TEXT, content TEXT, position INTEGER DEFAULT 0)""")
+    long_text = "\n\n".join(["word " * 100] * 30)
+    conn.execute("INSERT INTO reading_texts (id, content, position) VALUES (1, ?, 0), (2, ?, 2)",
+                 (long_text, long_text))
+    module.patch_add_reading_progress(conn)
+    module.patch_add_reading_progress(conn)  # idempotent
+
+    pages = len(ReadingService.paginate(long_text))
+    rows = conn.execute("SELECT id, page_count, pages_read FROM reading_texts ORDER BY id").fetchall()
+    assert rows == [(1, pages, 0), (2, pages, 3)]
+
+
 def test_reading_is_first_game():
     first = sorted(GAME_TYPES, key=lambda game: game['display_order'])[0]
     assert first['i18n_key'] == 'game_reading'
@@ -193,10 +225,22 @@ class TestReadingTextRepository:
         assert [(t.id, t.title, t.description, t.format) for t in listed] == [(text_id, "T", "D", "txt")]
         assert len(listed[0].content) == 200  # list returns a preview only
 
-        repo.update_position(text_id, 3)
+        repo.update_progress(text_id, 3, 10)
         loaded = repo.get(text_id)
-        assert loaded.position == 3
+        assert (loaded.position, loaded.page_count, loaded.pages_read) == (3, 10, 4)
         assert len(loaded.content) == 500
+
+    def test_progress_keeps_furthest_page(self, db, category_id):
+        repo = SQLiteReadingTextRepository(db)
+        text_id = repo.add(ReadingText(title="T", format="txt", category_id=category_id, content="text"))
+        repo.update_progress(text_id, 7, 10)
+        repo.update_progress(text_id, 2, 10)  # going back does not reduce completeness
+        listed = repo.list_by_category(category_id)[0]
+        assert (listed.position, listed.pages_read, listed.completeness) == (2, 8, 0.8)
+        repo.update_progress(text_id, 9, 10)
+        assert repo.get(text_id).completeness == 1.0
+        repo.update_progress(text_id, 4, 5)  # fewer pages after re-pagination: capped
+        assert repo.get(text_id).completeness == 1.0
 
     def test_deleting_category_removes_texts(self, db, category_id):
         repo = SQLiteReadingTextRepository(db)
@@ -212,6 +256,19 @@ class TestReadingService:
         text = service.import_document(category_id, str(path), "  ", "Novelle")
         assert text.title == "Kafka"
         assert [t.description for t in service.list_texts(category_id)] == ["Novelle"]
+
+    def test_import_counts_pages_and_tracks_completeness(self, service, category_id, tmp_path):
+        path = tmp_path / "long.txt"
+        path.write_text("\n\n".join(["word " * 100] * 30), encoding="utf-8")
+        text = service.import_document(category_id, str(path))
+        pages = len(ReadingService.paginate(service.get_text(text.id).content))
+        assert pages > 1 and text.page_count == pages
+        assert service.list_texts(category_id)[0].completeness == 0.0  # never opened
+
+        service.save_progress(text.id, 0, pages)
+        assert service.list_texts(category_id)[0].completeness == pytest.approx(1 / pages)
+        service.save_progress(text.id, pages + 5, pages)  # out of range: last page
+        assert service.list_texts(category_id)[0].completeness == 1.0
 
     def test_import_rejects_empty_and_missing_files(self, service, category_id, tmp_path):
         empty = tmp_path / "empty.txt"

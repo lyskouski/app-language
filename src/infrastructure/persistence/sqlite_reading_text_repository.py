@@ -18,10 +18,11 @@ class SQLiteReadingTextRepository(IReadingTextRepository):
         with self._db.transaction() as conn:
             cursor = conn.execute(
                 """INSERT INTO reading_texts
-                   (category_id, title, description, format, source_name, content, position)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                   (category_id, title, description, format, source_name, content,
+                    position, page_count, pages_read)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (text.category_id, text.title, text.description, text.format,
-                 text.source_name, text.content, text.position)
+                 text.source_name, text.content, text.position, text.page_count, text.pages_read)
             )
             text.id = cursor.lastrowid
         return text.id
@@ -30,7 +31,7 @@ class SQLiteReadingTextRepository(IReadingTextRepository):
         # Content is replaced with its first characters: the list never needs whole books in memory
         rows = self._db.fetchall(
             """SELECT id, category_id, title, description, format, source_name, position,
-                      substr(content, 1, 200) AS content
+                      page_count, pages_read, substr(content, 1, 200) AS content
                FROM reading_texts
                WHERE category_id = ?
                ORDER BY created_at DESC, id DESC""",
@@ -40,17 +41,22 @@ class SQLiteReadingTextRepository(IReadingTextRepository):
 
     def get(self, text_id: int) -> Optional[ReadingText]:
         row = self._db.fetchone(
-            """SELECT id, category_id, title, description, format, source_name, position, content
+            """SELECT id, category_id, title, description, format, source_name, position,
+                      page_count, pages_read, content
                FROM reading_texts WHERE id = ?""",
             (text_id,)
         )
         return self._to_entity(row) if row else None
 
-    def update_position(self, text_id: int, position: int) -> None:
+    def update_progress(self, text_id: int, position: int, page_count: int) -> None:
         with self._db.transaction() as conn:
             conn.execute(
-                "UPDATE reading_texts SET position = ? WHERE id = ?",
-                (position, text_id)
+                """UPDATE reading_texts
+                   SET position = ?,
+                       page_count = ?,
+                       pages_read = MIN(?, MAX(COALESCE(pages_read, 0), ?))
+                   WHERE id = ?""",
+                (position, page_count, page_count, position + 1, text_id)
             )
 
     def delete(self, text_id: int) -> int:
@@ -68,5 +74,7 @@ class SQLiteReadingTextRepository(IReadingTextRepository):
             format=row['format'],
             source_name=row['source_name'] or '',
             position=row['position'] or 0,
+            page_count=row['page_count'] or 0,
+            pages_read=row['pages_read'] or 0,
             content=row['content'],
         )

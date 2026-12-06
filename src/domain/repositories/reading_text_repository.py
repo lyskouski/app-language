@@ -23,8 +23,11 @@ class IReadingTextRepository(ABC):
         """Load a text with its content."""
 
     @abstractmethod
-    def update_position(self, text_id: int, position: int) -> None:
-        """Remember the reading position (page index) of a text."""
+    def update_progress(self, text_id: int, position: int, page_count: int) -> None:
+        """
+        Remember the opened page (0-based index) and the number of pages of a text;
+        the furthest page reached never decreases.
+        """
 
     @abstractmethod
     def delete(self, text_id: int) -> int:
