@@ -508,6 +508,14 @@ jobs:
           pip install --upgrade git+https://github.com/kivy/python-for-android.git@develop
           pip install --upgrade git+https://github.com/kivy/buildozer.git@master
 
+      # buildozer installs the highest build-tools listed by sdkmanager, previews included, and
+      # names them without the dash (`38.0.0rc1` for `38.0.0-rc1`): nothing is installed and
+      # "Aidl not found" stops the build. See android/patch_buildozer_build_tools.py.
+      - name: Patch upstream buildozer build-tools selection
+        if: startsWith(matrix.target, 'Android')
+        run: |
+          python3 android/patch_buildozer_build_tools.py
+
       # ubuntu26 image defaults to JDK 25, which Gradle 8.x (p4a wrapper) cannot run on
       - name: Set up JDK 17
         if: startsWith(matrix.target, 'Android')
