@@ -42,6 +42,7 @@ from infrastructure.ml.sqlite_ml_vocabulary_profiler import SQLiteMLVocabularyPr
 from infrastructure.ui.material3_theme_provider import Material3ThemeProvider
 from infrastructure.persistence.sqlite_reading_text_repository import SQLiteReadingTextRepository
 from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
+from infrastructure.documents.markdown_parser import MarkdownDocumentParser
 from infrastructure.translation.google_translator import GoogleTranslator
 from domain.services.document_parser_registry import DocumentParserRegistry
 from domain.services.translator import ITranslator
@@ -309,7 +310,7 @@ class DependencyContainer:
         """Get document parsers by file format (register new formats here)."""
         return self._get_or_create(
             'document_parser_registry',
-            lambda: DocumentParserRegistry([PlainTextDocumentParser()])
+            lambda: DocumentParserRegistry([PlainTextDocumentParser(), MarkdownDocumentParser()])
         )
 
     def translator(self) -> ITranslator:

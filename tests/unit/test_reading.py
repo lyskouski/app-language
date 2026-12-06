@@ -10,6 +10,7 @@ from domain.entities.reading_text import ReadingText
 from domain.services.document_parser import UnsupportedDocumentFormatError
 from domain.services.document_parser_registry import DocumentParserRegistry
 from domain.services.translator import ITranslator, TranslationError
+from infrastructure.documents.markdown_parser import MarkdownDocumentParser
 from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
 from infrastructure.persistence.database_connection import DatabaseConnection
 from infrastructure.persistence.sqlite_config_repository import GAME_TYPES, SQLiteConfigRepository
@@ -78,6 +79,86 @@ class TestPlainTextParser:
         path = tmp_path / "legacy.txt"
         path.write_bytes("café".encode("cp1252"))
         assert PlainTextDocumentParser().parse(str(path)).content == "café"
+
+
+MARKDOWN = """---
+author: Franz Kafka
+---
+# Die Verwandlung
+
+Als **Gregor Samsa** eines _Morgens_ aus [unruhigen](https://example.com) Träumen erwachte.
+Datei: my_file_name.txt, Preis: 2 * 3 * 4
+
+> Was ist mit mir geschehen?
+
+- erstes Kapitel
+* [x] zweites Kapitel
+
+![Käfer](kaefer.png) <br/> `Code` und ~~alt~~ \\*kein Stern\\*
+
+| Wort | Bedeutung |
+|------|-----------|
+| Haus | house |
+
+---
+
+```python
+print("**nicht formatiert**")
+```
+
+Untertitel
+----------
+<!-- versteckt -->
+[ref]: https://example.com
+"""
+
+
+class TestMarkdownParser:
+    def test_converts_markdown_to_readable_text(self):
+        content, title = MarkdownDocumentParser.to_plain_text(MARKDOWN)
+        assert title == "Die Verwandlung"
+        assert content.splitlines() == [
+            "Die Verwandlung",
+            "",
+            "Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte.",
+            "Datei: my_file_name.txt, Preis: 2 * 3 * 4",
+            "",
+            "Was ist mit mir geschehen?",
+            "",
+            "• erstes Kapitel",
+            "• zweites Kapitel",
+            "",
+            "Käfer  Code und alt *kein Stern*",
+            "",
+            "Wort   Bedeutung",
+            "Haus   house",
+            "",
+            "print(\"**nicht formatiert**\")",
+            "",
+            "Untertitel",
+        ]
+
+    def test_parse_uses_file_name_without_heading(self, tmp_path):
+        path = tmp_path / "notes.md"
+        path.write_text("## Kapitel\n\nText", encoding="utf-8")
+        document = MarkdownDocumentParser().parse(str(path))
+        assert (document.format, document.suggested_title, document.content) == ("md", "notes", "Kapitel\n\nText")
+
+    def test_setext_title(self):
+        assert MarkdownDocumentParser.to_plain_text("Titel\n=====\n\nText") == ("Titel\n\nText", "Titel")
+
+    def test_import_markdown_through_service(self, db, category_id, tmp_path):
+        service = ReadingService(
+            SQLiteReadingTextRepository(db),
+            DocumentParserRegistry([PlainTextDocumentParser(), MarkdownDocumentParser()]),
+            FakeTranslator(),
+            SQLiteVocabularyRepository(db),
+        )
+        path = tmp_path / "book.markdown"
+        path.write_text("# Buch\n\n*Text*", encoding="utf-8")
+        text = service.import_document(category_id, str(path))
+        assert (text.title, text.format, service.get_text(text.id).content) == ("Buch", "md", "Buch\n\nText")
+        assert service.file_patterns() == ["*.markdown", "*.md", "*.txt"]
 
 
 class TestDocumentParserRegistry:
