@@ -110,6 +110,7 @@ labels_fa = {
     "error_empty_format": "قالب متن نمی‌تواند خالی باشد",
     "error_duplicate_word_in_file": "واژهٔ تکراری در دستهٔ «{category}»: {word}",
     "error_document_unreadable": "خواندن فایل ممکن نیست",
+    "error_document_protected": "این سند با رمز عبور محافظت شده است",
     "error_document_no_text": "متنی در سند پیدا نشد",
     "error_category_save_failed": "ذخیرهٔ دسته ناموفق بود: {details}",
     "error_category_not_selected": "دسته‌ای انتخاب نشده است",

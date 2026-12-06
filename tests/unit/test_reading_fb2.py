@@ -103,7 +103,7 @@ class TestRegistryWithCompoundExtension:
     def test_fb2_zip_selected_but_plain_zip_rejected(self, tmp_path):
         registry = DependencyContainer(str(tmp_path)).document_parser_registry()
         assert "*.fb2" in registry.file_patterns() and "*.fb2.zip" in registry.file_patterns()
-        assert registry.format_names() == ["EPUB", "FB2", "HTML", "MD", "PDF", "TXT"]
+        assert {"EPUB", "FB2", "HTML", "MD", "PDF", "TXT"} <= set(registry.format_names())
 
         path = tmp_path / "Book.FB2.ZIP"
         with zipfile.ZipFile(path, "w") as archive:

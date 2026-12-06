@@ -110,6 +110,7 @@ labels_de = {
     "error_empty_format": "Das Textformat darf nicht leer sein",
     "error_duplicate_word_in_file": "Doppeltes Wort in Kategorie „{category}“: {word}",
     "error_document_unreadable": "Die Datei kann nicht gelesen werden",
+    "error_document_protected": "Dieses Dokument ist passwortgeschützt",
     "error_document_no_text": "Im Dokument wurde kein Text gefunden",
     "error_category_save_failed": "Kategorie konnte nicht gespeichert werden: {details}",
     "error_category_not_selected": "Keine Kategorie ausgewählt",

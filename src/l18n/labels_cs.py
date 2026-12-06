@@ -110,6 +110,7 @@ labels_cs = {
     "error_empty_format": "Formát textu nesmí být prázdný",
     "error_duplicate_word_in_file": "Duplicitní slovo v kategorii „{category}“: {word}",
     "error_document_unreadable": "Soubor nelze přečíst",
+    "error_document_protected": "Tento dokument je chráněn heslem",
     "error_document_no_text": "V dokumentu nebyl nalezen žádný text",
     "error_category_save_failed": "Kategorii se nepodařilo uložit: {details}",
     "error_category_not_selected": "Není vybrána kategorie",

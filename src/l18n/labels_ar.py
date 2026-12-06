@@ -110,6 +110,7 @@ labels_ar = {
     "error_empty_format": "لا يمكن أن يكون تنسيق النص فارغًا",
     "error_duplicate_word_in_file": "كلمة مكررة في الفئة «{category}»: {word}",
     "error_document_unreadable": "تعذرت قراءة الملف",
+    "error_document_protected": "هذا المستند محمي بكلمة مرور",
     "error_document_no_text": "لم يتم العثور على نص في المستند",
     "error_category_save_failed": "تعذر حفظ الفئة: {details}",
     "error_category_not_selected": "لم يتم اختيار فئة",

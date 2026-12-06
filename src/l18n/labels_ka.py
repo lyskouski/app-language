@@ -110,6 +110,7 @@ labels_ka = {
     "error_empty_format": "ტექსტის ფორმატი არ შეიძლება იყოს ცარიელი",
     "error_duplicate_word_in_file": "სიტყვა მეორდება კატეგორიაში „{category}“: {word}",
     "error_document_unreadable": "ფაილის წაკითხვა ვერ მოხერხდა",
+    "error_document_protected": "ეს დოკუმენტი პაროლით არის დაცული",
     "error_document_no_text": "დოკუმენტში ტექსტი ვერ მოიძებნა",
     "error_category_save_failed": "კატეგორიის შენახვა ვერ მოხერხდა: {details}",
     "error_category_not_selected": "კატეგორია არ არის არჩეული",

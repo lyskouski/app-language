@@ -110,6 +110,7 @@ labels_ja = {
     "error_empty_format": "テキスト形式が空です",
     "error_duplicate_word_in_file": "カテゴリ「{category}」で単語が重複しています: {word}",
     "error_document_unreadable": "ファイルを読み込めません",
+    "error_document_protected": "このドキュメントはパスワードで保護されています",
     "error_document_no_text": "ドキュメントにテキストが見つかりません",
     "error_category_save_failed": "カテゴリを保存できませんでした: {details}",
     "error_category_not_selected": "カテゴリが選択されていません",

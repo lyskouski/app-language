@@ -110,6 +110,7 @@ labels_pt_br = {
     "error_empty_format": "O formato do texto não pode ficar vazio",
     "error_duplicate_word_in_file": "Palavra duplicada na categoria \"{category}\": {word}",
     "error_document_unreadable": "Não é possível ler o arquivo",
+    "error_document_protected": "Este documento é protegido por senha",
     "error_document_no_text": "Nenhum texto encontrado no documento",
     "error_category_save_failed": "Não foi possível salvar a categoria: {details}",
     "error_category_not_selected": "Nenhuma categoria selecionada",

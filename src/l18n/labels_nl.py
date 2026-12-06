@@ -110,6 +110,7 @@ labels_nl = {
     "error_empty_format": "Tekstformaat mag niet leeg zijn",
     "error_duplicate_word_in_file": "Dubbel woord in categorie \"{category}\": {word}",
     "error_document_unreadable": "Het bestand kan niet worden gelezen",
+    "error_document_protected": "Dit document is beveiligd met een wachtwoord",
     "error_document_no_text": "Geen tekst gevonden in het document",
     "error_category_save_failed": "Categorie opslaan mislukt: {details}",
     "error_category_not_selected": "Geen categorie geselecteerd",

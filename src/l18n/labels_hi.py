@@ -110,6 +110,7 @@ labels_hi = {
     "error_empty_format": "पाठ प्रारूप खाली नहीं हो सकता",
     "error_duplicate_word_in_file": "श्रेणी \"{category}\" में दोहराया गया शब्द: {word}",
     "error_document_unreadable": "फ़ाइल पढ़ी नहीं जा सकती",
+    "error_document_protected": "यह दस्तावेज़ पासवर्ड से सुरक्षित है",
     "error_document_no_text": "दस्तावेज़ में कोई पाठ नहीं मिला",
     "error_category_save_failed": "श्रेणी सहेजी नहीं जा सकी: {details}",
     "error_category_not_selected": "कोई श्रेणी नहीं चुनी गई",
