@@ -19,6 +19,14 @@ _OLE_SIGNATURE = b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1'
 MAX_ENTRY_SIZE = 64 * 1024 * 1024
 
 
+def clean_word_title(title: str) -> str:
+    """Normalized document title; '' for placeholders Word fills in, like "Microsoft Word - report.doc"."""
+    title = ' '.join(title.split())
+    if not title or title.lower().startswith('microsoft word') or re.search(r'\.(docx?|rtf|odt)$', title, re.I):
+        return ''
+    return title
+
+
 class DocxDocumentParser(IDocumentParser):
     """
     Parser for Word documents (Office Open XML, .docx): paragraphs, lists, tables,
@@ -72,11 +80,7 @@ class DocxDocumentParser(IDocumentParser):
         except (KeyError, ElementTree.ParseError, ValueError):
             return ''
         element = core.find(_CORE_TITLE)
-        title = ' '.join((element.text or '').split()) if element is not None else ''
-        # Word fills the title with placeholders like "Microsoft Word - report.doc"
-        if not title or title.lower().startswith('microsoft word') or re.search(r'\.docx?$', title, re.I):
-            return ''
-        return title
+        return clean_word_title(element.text or '') if element is not None else ''
 
     # ===== Body =====
 

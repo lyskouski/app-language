@@ -46,6 +46,7 @@ from infrastructure.documents.markdown_parser import MarkdownDocumentParser
 from infrastructure.documents.epub_parser import EpubDocumentParser
 from infrastructure.documents.html_parser import HtmlDocumentParser
 from infrastructure.documents.fb2_parser import Fb2DocumentParser
+from infrastructure.documents.doc_parser import DocDocumentParser
 from infrastructure.documents.docx_parser import DocxDocumentParser
 from infrastructure.documents.odt_parser import OdtDocumentParser
 from infrastructure.documents.rtf_parser import RtfDocumentParser
@@ -327,6 +328,7 @@ class DependencyContainer:
             HtmlDocumentParser(),
             EpubDocumentParser(),
             Fb2DocumentParser(),
+            DocDocumentParser(),
             DocxDocumentParser(),
             OdtDocumentParser(),
             RtfDocumentParser(),
