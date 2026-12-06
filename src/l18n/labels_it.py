@@ -109,6 +109,7 @@ labels_it = {
     "error_empty_text": "Il testo non può essere vuoto",
     "error_empty_format": "Il formato del testo non può essere vuoto",
     "error_duplicate_word_in_file": "Parola duplicata nella categoria «{category}»: {word}",
+    "error_document_no_text": "Nessun testo trovato nel documento",
     "error_category_save_failed": "Impossibile salvare la categoria: {details}",
     "error_category_not_selected": "Nessuna categoria selezionata",
     "error_category_name_required": "Il nome della categoria è obbligatorio",

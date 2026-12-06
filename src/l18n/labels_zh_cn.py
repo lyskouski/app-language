@@ -109,6 +109,7 @@ labels_zh_cn = {
     "error_empty_text": "文本不能为空",
     "error_empty_format": "文本格式不能为空",
     "error_duplicate_word_in_file": "类别“{category}”中有重复单词：{word}",
+    "error_document_no_text": "文档中未找到文本",
     "error_category_save_failed": "无法保存类别：{details}",
     "error_category_not_selected": "未选择类别",
     "error_category_name_required": "需要类别名称",

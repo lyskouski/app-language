@@ -109,6 +109,7 @@ labels_be = {
     "error_empty_text": "Тэкст не можа быць пустым",
     "error_empty_format": "Фармат тэксту не можа быць пустым",
     "error_duplicate_word_in_file": "Слова паўтараецца ў катэгорыі «{category}»: {word}",
+    "error_document_no_text": "У дакуменце не знойдзена тэксту",
     "error_category_save_failed": "Не ўдалося захаваць катэгорыю: {details}",
     "error_category_not_selected": "Катэгорыя не абраная",
     "error_category_name_required": "Патрэбна назва катэгорыі",

@@ -109,6 +109,7 @@ labels_uk = {
     "error_empty_text": "Текст не може бути порожнім",
     "error_empty_format": "Формат тексту не може бути порожнім",
     "error_duplicate_word_in_file": "Слово повторюється в категорії «{category}»: {word}",
+    "error_document_no_text": "У документі не знайдено тексту",
     "error_category_save_failed": "Не вдалося зберегти категорію: {details}",
     "error_category_not_selected": "Категорію не вибрано",
     "error_category_name_required": "Потрібна назва категорії",

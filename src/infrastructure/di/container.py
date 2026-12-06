@@ -44,6 +44,7 @@ from infrastructure.persistence.sqlite_reading_text_repository import SQLiteRead
 from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
 from infrastructure.documents.markdown_parser import MarkdownDocumentParser
 from infrastructure.documents.epub_parser import EpubDocumentParser
+from infrastructure.documents.html_parser import HtmlDocumentParser
 from infrastructure.translation.google_translator import GoogleTranslator
 from domain.services.document_parser_registry import DocumentParserRegistry
 from domain.services.translator import ITranslator
@@ -316,7 +317,12 @@ class DependencyContainer:
 
     @staticmethod
     def _create_document_parser_registry() -> DocumentParserRegistry:
-        registry = DocumentParserRegistry([PlainTextDocumentParser(), MarkdownDocumentParser(), EpubDocumentParser()])
+        registry = DocumentParserRegistry([
+            PlainTextDocumentParser(),
+            MarkdownDocumentParser(),
+            HtmlDocumentParser(),
+            EpubDocumentParser(),
+        ])
         try:
             from infrastructure.documents.pdf_parser import PdfDocumentParser
             registry.register(PdfDocumentParser())

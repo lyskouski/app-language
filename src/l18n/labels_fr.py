@@ -109,6 +109,7 @@ labels_fr = {
     "error_empty_text": "Le texte ne peut pas être vide",
     "error_empty_format": "Le format du texte ne peut pas être vide",
     "error_duplicate_word_in_file": "Mot en double dans la catégorie « {category} » : {word}",
+    "error_document_no_text": "Aucun texte trouvé dans le document",
     "error_category_save_failed": "Impossible d'enregistrer la catégorie : {details}",
     "error_category_not_selected": "Aucune catégorie sélectionnée",
     "error_category_name_required": "Le nom de la catégorie est requis",

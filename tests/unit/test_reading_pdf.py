@@ -129,4 +129,4 @@ class TestPdfParser:
 
     def test_registered_in_container(self, tmp_path):
         registry = DependencyContainer(str(tmp_path)).document_parser_registry()
-        assert registry.file_patterns() == ["*.epub", "*.md", "*.pdf", "*.txt"]
+        assert "*.pdf" in registry.file_patterns()

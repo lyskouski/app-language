@@ -109,6 +109,7 @@ labels_uz = {
     "error_empty_text": "Matn boʻsh boʻlishi mumkin emas",
     "error_empty_format": "Matn formati boʻsh boʻlishi mumkin emas",
     "error_duplicate_word_in_file": "\"{category}\" kategoriyasida takrorlangan soʻz: {word}",
+    "error_document_no_text": "Hujjatda matn topilmadi",
     "error_category_save_failed": "Kategoriyani saqlab boʻlmadi: {details}",
     "error_category_not_selected": "Kategoriya tanlanmagan",
     "error_category_name_required": "Kategoriya nomi talab qilinadi",

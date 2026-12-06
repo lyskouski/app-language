@@ -109,6 +109,7 @@ labels_pt_pt = {
     "error_empty_text": "O texto não pode estar vazio",
     "error_empty_format": "O formato do texto não pode estar vazio",
     "error_duplicate_word_in_file": "Palavra duplicada na categoria «{category}»: {word}",
+    "error_document_no_text": "Não foi encontrado texto no documento",
     "error_category_save_failed": "Não foi possível guardar a categoria: {details}",
     "error_category_not_selected": "Nenhuma categoria selecionada",
     "error_category_name_required": "O nome da categoria é obrigatório",
