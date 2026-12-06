@@ -44,6 +44,7 @@ from infrastructure.persistence.sqlite_reading_text_repository import SQLiteRead
 from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
 from infrastructure.documents.markdown_parser import MarkdownDocumentParser
 from infrastructure.documents.mobi_parser import MobiDocumentParser
+from infrastructure.documents.kfx_parser import KfxDocumentParser
 from infrastructure.documents.epub_parser import EpubDocumentParser
 from infrastructure.documents.html_parser import HtmlDocumentParser
 from infrastructure.documents.fb2_parser import Fb2DocumentParser
@@ -338,6 +339,7 @@ class DependencyContainer:
             ChmDocumentParser(),
             DjvuDocumentParser(),
             MobiDocumentParser(),
+            KfxDocumentParser(),
         ])
         try:
             from infrastructure.documents.pdf_parser import PdfDocumentParser
