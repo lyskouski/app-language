@@ -14,7 +14,7 @@ from kivy.uix.screenmanager import Screen
 from kivy.utils import platform
 
 from application.services.language_pair_io_service import LanguagePairIOService
-from infrastructure.ui import portal_file_chooser
+from infrastructure.ui import android_file_chooser, portal_file_chooser
 
 
 def _get_download_dir() -> str:
@@ -49,12 +49,20 @@ def _target_path(screen) -> str:
     return screen.app_file_path if screen.use_app_folder else screen.file_path
 
 
-def _open_portal_chooser(screen, save_mode: bool, patterns=("*.json",)):
+def _open_system_chooser(screen, save_mode: bool, patterns=("*.json",)):
     def on_result(path):
         if path:
             Clock.schedule_once(lambda dt: setattr(screen, "file_path", path), 0)
 
     app = App.get_running_app()
+    if android_file_chooser.is_available():
+        # Scoped storage hides other apps' files from a path based chooser: the system picker grants access
+        if save_mode:
+            default_name = os.path.basename(screen.file_path) or "language_pair.json"
+            android_file_chooser.save_file(default_name, on_result)
+        else:
+            android_file_chooser.open_file(on_result)
+        return
     if save_mode:
         default_name = os.path.basename(screen.file_path) or "language_pair.json"
         portal_file_chooser.save_file(app._("chooser_save_file", app.locale), default_name, on_result)
@@ -68,8 +76,8 @@ def choose_file(screen, patterns, path_attr: str = "file_path"):
 
 
 def _open_file_chooser(screen, dir_mode: bool, path_attr: str = "file_path", base_dir: str = "", patterns=("*.json",)):
-    if path_attr == "file_path" and portal_file_chooser.is_available():
-        _open_portal_chooser(screen, save_mode=dir_mode, patterns=patterns)
+    if path_attr == "file_path" and (android_file_chooser.is_available() or portal_file_chooser.is_available()):
+        _open_system_chooser(screen, save_mode=dir_mode, patterns=patterns)
         return
 
     base_dir = base_dir or _get_download_dir()
@@ -155,8 +163,20 @@ class LanguagePairExportScreen(Screen):
         app = App.get_running_app()
         try:
             target = _target_path(self)
-            count = _get_service().export_language_pair(self.locale_from, self.locale_to, target)
-            self.status_text = app._("status_export_done", app.locale).format(count=count, path=target)
+            if android_file_chooser.is_uri(target):
+                # A picked document has no path: export locally, then copy into it
+                local = os.path.join(_get_app_files_dir(), "export.tmp.json")
+                try:
+                    count = _get_service().export_language_pair(self.locale_from, self.locale_to, local)
+                    android_file_chooser.write_uri(target, local)
+                finally:
+                    if os.path.exists(local):
+                        os.remove(local)
+                shown = android_file_chooser.display_name(target)
+            else:
+                count = _get_service().export_language_pair(self.locale_from, self.locale_to, target)
+                shown = target
+            self.status_text = app._("status_export_done", app.locale).format(count=count, path=shown)
         except Exception as exc:
             self.status_text = app._("error_export_failed", app.locale).format(details=app.error_text(exc))
         finally:
