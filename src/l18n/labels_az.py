@@ -83,6 +83,7 @@ labels_az = {
     "error_translation_response": "Tərcümə xidmətindən gözlənilməz cavab",
     "error_translation_http": "Tərcümə alınmadı (HTTP {status})",
     "error_translation_empty": "Tərcümə tapılmadı",
+    "error_title_too_long": "Başlıq ən çox {max} simvol olmalıdır",
     "error_target_language_required": "Hədəf dili tələb olunur",
     "error_source_language_required": "Mənbə dili tələb olunur",
     "error_same_languages": "Mənbə və hədəf dilləri fərqli olmalıdır",

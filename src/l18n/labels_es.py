@@ -83,6 +83,7 @@ labels_es = {
     "error_translation_response": "Respuesta inesperada del servicio de traducción",
     "error_translation_http": "Error de traducción (HTTP {status})",
     "error_translation_empty": "No se encontró ninguna traducción",
+    "error_title_too_long": "El título debe tener como máximo {max} caracteres",
     "error_target_language_required": "El idioma de destino es obligatorio",
     "error_source_language_required": "El idioma de origen es obligatorio",
     "error_same_languages": "Los idiomas de origen y destino deben ser distintos",

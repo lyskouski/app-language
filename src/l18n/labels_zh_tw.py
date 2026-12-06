@@ -83,6 +83,7 @@ labels_zh_tw = {
     "error_translation_response": "翻譯服務傳回非預期的回應",
     "error_translation_http": "翻譯失敗（HTTP {status}）",
     "error_translation_empty": "找不到翻譯",
+    "error_title_too_long": "標題最多 {max} 個字元",
     "error_target_language_required": "需要目標語言",
     "error_source_language_required": "需要來源語言",
     "error_same_languages": "來源語言和目標語言必須不同",

@@ -83,6 +83,7 @@ labels_en = {
     "error_translation_response": "Unexpected response from the translation service",
     "error_translation_http": "Translation failed (HTTP {status})",
     "error_translation_empty": "No translation found",
+    "error_title_too_long": "Title must be at most {max} characters",
     "error_target_language_required": "Target language is required",
     "error_source_language_required": "Source language is required",
     "error_same_languages": "Source and target languages must be different",

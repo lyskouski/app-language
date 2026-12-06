@@ -83,6 +83,7 @@ labels_ru = {
     "error_translation_response": "Неожиданный ответ сервиса перевода",
     "error_translation_http": "Не удалось перевести (HTTP {status})",
     "error_translation_empty": "Перевод не найден",
+    "error_title_too_long": "Название должно быть не длиннее {max} символов",
     "error_target_language_required": "Требуется целевой язык",
     "error_source_language_required": "Требуется исходный язык",
     "error_same_languages": "Исходный и целевой языки должны различаться",

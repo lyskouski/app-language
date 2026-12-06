@@ -83,6 +83,7 @@ labels_fa = {
     "error_translation_response": "پاسخ غیرمنتظره از سرویس ترجمه",
     "error_translation_http": "ترجمه ناموفق بود (HTTP {status})",
     "error_translation_empty": "ترجمه‌ای پیدا نشد",
+    "error_title_too_long": "عنوان باید حداکثر {max} نویسه باشد",
     "error_target_language_required": "زبان مقصد الزامی است",
     "error_source_language_required": "زبان مبدأ الزامی است",
     "error_same_languages": "زبان مبدأ و مقصد باید متفاوت باشند",

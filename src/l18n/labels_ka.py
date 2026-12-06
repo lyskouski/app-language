@@ -83,6 +83,7 @@ labels_ka = {
     "error_translation_response": "თარგმნის სერვისის მოულოდნელი პასუხი",
     "error_translation_http": "თარგმნა ვერ მოხერხდა (HTTP {status})",
     "error_translation_empty": "თარგმანი ვერ მოიძებნა",
+    "error_title_too_long": "სათაური უნდა შეიცავდეს მაქსიმუმ {max} სიმბოლოს",
     "error_target_language_required": "სამიზნე ენა სავალდებულოა",
     "error_source_language_required": "საწყისი ენა სავალდებულოა",
     "error_same_languages": "საწყისი და სამიზნე ენები უნდა განსხვავდებოდეს",

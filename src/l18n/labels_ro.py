@@ -83,6 +83,7 @@ labels_ro = {
     "error_translation_response": "Răspuns neașteptat de la serviciul de traducere",
     "error_translation_http": "Traducerea a eșuat (HTTP {status})",
     "error_translation_empty": "Nu s-a găsit nicio traducere",
+    "error_title_too_long": "Titlul poate avea cel mult {max} de caractere",
     "error_target_language_required": "Limba țintă este obligatorie",
     "error_source_language_required": "Limba sursă este obligatorie",
     "error_same_languages": "Limba sursă și limba țintă trebuie să difere",

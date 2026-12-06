@@ -83,6 +83,7 @@ labels_ar = {
     "error_translation_response": "استجابة غير متوقعة من خدمة الترجمة",
     "error_translation_http": "فشلت الترجمة (HTTP {status})",
     "error_translation_empty": "لم يتم العثور على ترجمة",
+    "error_title_too_long": "يجب ألا يزيد العنوان عن {max} حرفًا",
     "error_target_language_required": "اللغة الهدف مطلوبة",
     "error_source_language_required": "اللغة المصدر مطلوبة",
     "error_same_languages": "يجب أن تختلف اللغة المصدر عن اللغة الهدف",

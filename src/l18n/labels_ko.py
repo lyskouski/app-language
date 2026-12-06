@@ -83,6 +83,7 @@ labels_ko = {
     "error_translation_response": "번역 서비스에서 예기치 않은 응답을 받았습니다",
     "error_translation_http": "번역 실패 (HTTP {status})",
     "error_translation_empty": "번역을 찾을 수 없습니다",
+    "error_title_too_long": "제목은 최대 {max}자까지 입력할 수 있습니다",
     "error_target_language_required": "대상 언어가 필요합니다",
     "error_source_language_required": "원본 언어가 필요합니다",
     "error_same_languages": "원본 언어와 대상 언어는 달라야 합니다",

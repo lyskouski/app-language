@@ -83,6 +83,7 @@ labels_tr = {
     "error_translation_response": "Çeviri hizmetinden beklenmeyen yanıt",
     "error_translation_http": "Çeviri başarısız (HTTP {status})",
     "error_translation_empty": "Çeviri bulunamadı",
+    "error_title_too_long": "Başlık en fazla {max} karakter olmalıdır",
     "error_target_language_required": "Hedef dil gerekli",
     "error_source_language_required": "Kaynak dil gerekli",
     "error_same_languages": "Kaynak ve hedef diller farklı olmalı",

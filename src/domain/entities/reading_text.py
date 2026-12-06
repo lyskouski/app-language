@@ -6,6 +6,8 @@ from typing import Optional
 
 from domain.errors import LocalizedError
 
+MAX_TITLE_LENGTH = 80
+
 
 @dataclass
 class ReadingText:
@@ -29,6 +31,8 @@ class ReadingText:
     def __post_init__(self):
         if not self.title or not self.title.strip():
             raise LocalizedError('error_empty_title')
+        if len(self.title.strip()) > MAX_TITLE_LENGTH:
+            raise LocalizedError('error_title_too_long', max=MAX_TITLE_LENGTH)
         if not self.content or not self.content.strip():
             raise LocalizedError('error_empty_text')
         if not self.format or not self.format.strip():

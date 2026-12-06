@@ -83,6 +83,7 @@ labels_cs = {
     "error_translation_response": "Neočekávaná odpověď překladové služby",
     "error_translation_http": "Překlad se nezdařil (HTTP {status})",
     "error_translation_empty": "Překlad nenalezen",
+    "error_title_too_long": "Název může mít nejvýše {max} znaků",
     "error_target_language_required": "Cílový jazyk je povinný",
     "error_source_language_required": "Zdrojový jazyk je povinný",
     "error_same_languages": "Zdrojový a cílový jazyk se musí lišit",

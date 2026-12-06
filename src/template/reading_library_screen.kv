@@ -1,4 +1,5 @@
 #:kivy 2.1.0
+#:import MAX_TITLE_LENGTH domain.entities.reading_text.MAX_TITLE_LENGTH
 
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
@@ -27,7 +28,9 @@
             TextInput:
                 text: root.title_text
                 multiline: False
-                hint_text: app._('reading_title_label', app.locale)
+                hint_text: app._('reading_title_label', app.locale) + ' ({}/{})'.format(len(root.title_text), MAX_TITLE_LENGTH)
+                # Typed and pasted text is cut to the remaining room
+                input_filter: lambda text, from_undo: text[:max(0, MAX_TITLE_LENGTH - len(self.text) + len(self.selection_text))]
                 on_text: root.title_text = self.text
             TextInput:
                 text: root.description_text
@@ -88,12 +91,14 @@
             text_size: self.width - dp(24), None
             halign: 'center'
         RecycleView:
+            id: texts_view
             viewclass: 'ReadingTextCard'
             data: root.texts
             size_hint_y: 1 if root.texts else None
             height: 0
             RecycleBoxLayout:
-                default_size: None, dp(96)
+                # Cards grow with wrapped titles (up to MAX_TITLE_LENGTH characters)
+                default_size: None, None
                 default_size_hint: 1, None
                 size_hint_y: None
                 height: self.minimum_height
@@ -105,6 +110,8 @@
     orientation: 'horizontal'
     padding: [dp(12), dp(8)]
     spacing: dp(8)
+    # Height comes from the data (ReadingLibraryScreen.card_height): the title wraps up to 80 characters
+    size_hint_y: None
     on_release: app.root.get_screen('reading_library_screen').open_text(root.text_id)
     canvas.before:
         Color:
@@ -136,25 +143,30 @@
                 size: self.size
                 radius: [dp(8)]
     BoxLayout:
+        id: text_column
         orientation: 'vertical'
+        size_hint_y: None
+        height: self.minimum_height
+        pos_hint: {'center_y': 0.5}
+        spacing: dp(2)
         Label:
             text: root.title
             bold: True
             font_size: sp(16)
-            shorten: True
-            shorten_from: 'right'
-            text_size: self.size
+            text_size: self.width, None
+            size_hint_y: None
+            height: self.texture_size[1]
             halign: 'left'
-            valign: 'middle'
         Label:
             text: root.description or root.source_name
             font_size: sp(13)
             color: app.theme_color('md3_on_surface_variant', app.theme_version)
             shorten: True
             shorten_from: 'right'
-            text_size: self.size
+            text_size: self.width, None
+            size_hint_y: None
+            height: self.texture_size[1]
             halign: 'left'
-            valign: 'middle'
         # Reading completeness: furthest page reached of all pages
         BoxLayout:
             size_hint_y: None

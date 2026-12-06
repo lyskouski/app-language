@@ -83,6 +83,7 @@ labels_ja = {
     "error_translation_response": "翻訳サービスから予期しない応答がありました",
     "error_translation_http": "翻訳に失敗しました（HTTP {status}）",
     "error_translation_empty": "翻訳が見つかりません",
+    "error_title_too_long": "タイトルは {max} 文字以内で入力してください",
     "error_target_language_required": "学習する言語が必要です",
     "error_source_language_required": "元の言語が必要です",
     "error_same_languages": "元の言語と学習する言語は異なる必要があります",

@@ -83,6 +83,7 @@ labels_id = {
     "error_translation_response": "Respons tak terduga dari layanan terjemahan",
     "error_translation_http": "Terjemahan gagal (HTTP {status})",
     "error_translation_empty": "Terjemahan tidak ditemukan",
+    "error_title_too_long": "Judul maksimal {max} karakter",
     "error_target_language_required": "Bahasa target wajib diisi",
     "error_source_language_required": "Bahasa sumber wajib diisi",
     "error_same_languages": "Bahasa sumber dan target harus berbeda",

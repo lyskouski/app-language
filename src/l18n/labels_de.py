@@ -83,6 +83,7 @@ labels_de = {
     "error_translation_response": "Unerwartete Antwort des Übersetzungsdienstes",
     "error_translation_http": "Übersetzung fehlgeschlagen (HTTP {status})",
     "error_translation_empty": "Keine Übersetzung gefunden",
+    "error_title_too_long": "Der Titel darf höchstens {max} Zeichen lang sein",
     "error_target_language_required": "Zielsprache ist erforderlich",
     "error_source_language_required": "Ausgangssprache ist erforderlich",
     "error_same_languages": "Ausgangs- und Zielsprache müssen sich unterscheiden",

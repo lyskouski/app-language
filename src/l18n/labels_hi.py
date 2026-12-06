@@ -83,6 +83,7 @@ labels_hi = {
     "error_translation_response": "अनुवाद सेवा से अनपेक्षित प्रतिक्रिया",
     "error_translation_http": "अनुवाद विफल (HTTP {status})",
     "error_translation_empty": "कोई अनुवाद नहीं मिला",
+    "error_title_too_long": "शीर्षक अधिकतम {max} वर्णों का होना चाहिए",
     "error_target_language_required": "लक्ष्य भाषा आवश्यक है",
     "error_source_language_required": "स्रोत भाषा आवश्यक है",
     "error_same_languages": "स्रोत और लक्ष्य भाषाएँ अलग होनी चाहिए",

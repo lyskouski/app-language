@@ -83,6 +83,7 @@ labels_nl = {
     "error_translation_response": "Onverwacht antwoord van de vertaaldienst",
     "error_translation_http": "Vertalen mislukt (HTTP {status})",
     "error_translation_empty": "Geen vertaling gevonden",
+    "error_title_too_long": "De titel mag maximaal {max} tekens bevatten",
     "error_target_language_required": "Doeltaal is verplicht",
     "error_source_language_required": "Brontaal is verplicht",
     "error_same_languages": "Bron- en doeltaal moeten verschillen",

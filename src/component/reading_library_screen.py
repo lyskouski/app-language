@@ -5,6 +5,8 @@ import threading
 
 from kivy.app import App
 from kivy.clock import Clock
+from kivy.core.text import Label as CoreLabel
+from kivy.metrics import dp, sp
 from kivy.properties import BooleanProperty, ListProperty, NumericProperty, StringProperty
 from kivy.uix.behaviors import ButtonBehavior
 from kivy.uix.boxlayout import BoxLayout
@@ -39,6 +41,11 @@ class ReadingLibraryScreen(Screen):
         self.vocabulary_source = vocabulary_source or ''
         self.status_text = ''
 
+    def on_kv_post(self, base_widget):
+        # Wrapped titles change their height with the list width (rotation, window resize)
+        self._resize_trigger = Clock.create_trigger(lambda dt: self._update_card_heights(), 0.1)
+        self.ids.texts_view.bind(width=lambda *_: self._resize_trigger())
+
     def on_enter(self):
         self.load_texts()
 
@@ -63,6 +70,28 @@ class ReadingLibraryScreen(Screen):
             }
             for index, item in enumerate(items)
         ]
+        self._update_card_heights()
+
+    def _update_card_heights(self):
+        width = self.ids.texts_view.width if 'texts_view' in self.ids else 0
+        texts = [dict(text, height=self.card_height(text['title'], width)) for text in self.texts]
+        if [t['height'] for t in texts] != [t.get('height') for t in self.texts]:
+            self.texts = texts
+
+    @staticmethod
+    def card_height(title: str, list_width: float) -> float:
+        """Card height for a title wrapped in the text column of a card (see reading_library_screen.kv)."""
+        # list padding 2*12, card padding 2*12, badge 52, delete button 40, spacing 2*8
+        text_width = max(dp(80), list_width - dp(24 + 24 + 52 + 40 + 16))
+        label = CoreLabel(
+            text=title, font_size=sp(16), bold=True, text_size=(text_width, None),
+            font_name=App.get_running_app().font_for_text(title),
+        )
+        label.refresh()
+        title_height = label.texture.height if label.texture else sp(20)
+        # description line, progress row (18), spacing (2*2) and card padding (2*8)
+        rest = sp(13) * 1.25 + dp(18) + dp(4) + dp(16)
+        return max(dp(96), title_height + rest)
 
     def file_hint(self):
         return ', '.join(self._service().file_patterns())

@@ -4,7 +4,7 @@
 import os
 from typing import List, Optional
 
-from domain.entities.reading_text import ReadingText
+from domain.entities.reading_text import MAX_TITLE_LENGTH, ReadingText
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.errors import LocalizedError
 from domain.repositories.reading_text_repository import IReadingTextRepository
@@ -48,7 +48,7 @@ class ReadingService:
         document = self._parsers.parse(path)
         text = ReadingText(
             category_id=int(category_id),
-            title=(title or '').strip() or document.suggested_title,
+            title=self.fit_title((title or '').strip() or document.suggested_title),
             description=description,
             format=document.format,
             source_name=os.path.basename(path),
@@ -72,6 +72,17 @@ class ReadingService:
 
     def delete_text(self, text_id: int) -> int:
         return self._texts.delete(int(text_id))
+
+    @staticmethod
+    def fit_title(title: str) -> str:
+        """Shorten a title to MAX_TITLE_LENGTH characters, at a word boundary when possible."""
+        title = ' '.join((title or '').split())
+        if len(title) <= MAX_TITLE_LENGTH:
+            return title
+        cut = title[:MAX_TITLE_LENGTH - 1]
+        if ' ' in cut[MAX_TITLE_LENGTH // 2:]:
+            cut = cut.rsplit(' ', 1)[0]
+        return cut.rstrip(' ,.;:-') + '…'
 
     @classmethod
     def paginate(cls, content: str, page_size: int = 0) -> List[str]:

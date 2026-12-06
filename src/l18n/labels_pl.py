@@ -83,6 +83,7 @@ labels_pl = {
     "error_translation_response": "Nieoczekiwana odpowiedź usługi tłumaczenia",
     "error_translation_http": "Tłumaczenie nie powiodło się (HTTP {status})",
     "error_translation_empty": "Nie znaleziono tłumaczenia",
+    "error_title_too_long": "Tytuł może mieć najwyżej {max} znaków",
     "error_target_language_required": "Język docelowy jest wymagany",
     "error_source_language_required": "Język źródłowy jest wymagany",
     "error_same_languages": "Język źródłowy i docelowy muszą się różnić",

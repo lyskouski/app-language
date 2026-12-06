@@ -7,6 +7,7 @@ import pytest
 
 from application.services.reading_service import ReadingService
 from domain.entities.reading_text import ReadingText
+from domain.errors import LocalizedError
 from domain.services.document_parser import UnsupportedDocumentFormatError
 from domain.services.document_parser_registry import DocumentParserRegistry
 from domain.services.translator import ITranslator, TranslationError
@@ -53,6 +54,23 @@ def service(db, translator):
         translator,
         SQLiteVocabularyRepository(db),
     )
+
+
+def test_title_length_is_limited():
+    ReadingText(title="T" * 80, format="txt", category_id=1, content="x")
+    with pytest.raises(LocalizedError) as error:
+        ReadingText(title="T" * 81, format="txt", category_id=1, content="x")
+    assert error.value.key == "error_title_too_long"
+    assert str(error.value) == "Title must be at most 80 characters"
+
+
+def test_fit_title():
+    long_title = "Die Verwandlung und andere Erzählungen aus dem Nachlass des Schriftstellers Franz Kafka"
+    fitted = ReadingService.fit_title(long_title)
+    assert len(fitted) <= 80 and fitted.endswith("…")
+    assert fitted == "Die Verwandlung und andere Erzählungen aus dem Nachlass des Schriftstellers…"
+    assert ReadingService.fit_title("  Short   title ") == "Short title"
+    assert len(ReadingService.fit_title("x" * 200)) == 80  # no spaces: hard cut
 
 
 def test_completeness_of_entity():
@@ -269,6 +287,14 @@ class TestReadingService:
         assert service.list_texts(category_id)[0].completeness == pytest.approx(1 / pages)
         service.save_progress(text.id, pages + 5, pages)  # out of range: last page
         assert service.list_texts(category_id)[0].completeness == 1.0
+
+    def test_import_shortens_long_titles(self, service, category_id, tmp_path):
+        path = tmp_path / ("very long file name " * 6).strip().replace(" ", "_")
+        path = path.with_suffix(".txt")
+        path.write_text("Text.", encoding="utf-8")
+        assert len(service.import_document(category_id, str(path)).title) <= 80
+        typed = service.import_document(category_id, str(path), "word " * 30)
+        assert len(typed.title) <= 80 and typed.title.endswith("…")
 
     def test_import_rejects_empty_and_missing_files(self, service, category_id, tmp_path):
         empty = tmp_path / "empty.txt"

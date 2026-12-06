@@ -83,6 +83,7 @@ labels_uk = {
     "error_translation_response": "Неочікувана відповідь сервісу перекладу",
     "error_translation_http": "Не вдалося перекласти (HTTP {status})",
     "error_translation_empty": "Переклад не знайдено",
+    "error_title_too_long": "Назва має бути не довшою за {max} символів",
     "error_target_language_required": "Потрібна цільова мова",
     "error_source_language_required": "Потрібна вихідна мова",
     "error_same_languages": "Вихідна і цільова мови мають відрізнятися",

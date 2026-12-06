@@ -83,6 +83,7 @@ labels_uz = {
     "error_translation_response": "Tarjima xizmatidan kutilmagan javob",
     "error_translation_http": "Tarjima amalga oshmadi (HTTP {status})",
     "error_translation_empty": "Tarjima topilmadi",
+    "error_title_too_long": "Sarlavha koʻpi bilan {max} ta belgidan iborat boʻlishi kerak",
     "error_target_language_required": "Maqsad tili talab qilinadi",
     "error_source_language_required": "Manba tili talab qilinadi",
     "error_same_languages": "Manba va maqsad tillari har xil boʻlishi kerak",

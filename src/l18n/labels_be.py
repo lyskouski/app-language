@@ -83,6 +83,7 @@ labels_be = {
     "error_translation_response": "Нечаканы адказ сэрвісу перакладу",
     "error_translation_http": "Не ўдалося перакласці (HTTP {status})",
     "error_translation_empty": "Пераклад не знойдзены",
+    "error_title_too_long": "Назва павінна быць не даўжэй за {max} сімвалаў",
     "error_target_language_required": "Патрэбна мэтавая мова",
     "error_source_language_required": "Патрэбна зыходная мова",
     "error_same_languages": "Зыходная і мэтавая мовы павінны адрознівацца",
