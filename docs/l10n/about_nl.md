@@ -2,6 +2,8 @@ Tlum: app om talen te leren
 
 Trefwoorden: talen leren, woordenschat, flashcards, uitspraak, woordenboek, lezen, e-reader, vertaling, spelling, open source
 
+Korte beschrijving: Leer talen op jouw manier: lees boeken en vertaal woorden met één tik, oefen met kaarten en schrijfoefeningen, train je uitspraak en maak je eigen woordenboeken.
+
 Tlum is een opensource, platformonafhankelijke app om talen te leren. Met natuurlijke
 taalverwerking spoort de app precies op waar je uitspraak nog tekortschiet, en met machine learning
 breid je je woordenschat moeiteloos uit.

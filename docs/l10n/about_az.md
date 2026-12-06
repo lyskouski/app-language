@@ -2,6 +2,8 @@ Tlum: Dil Öyrənmə Tətbiqi
 
 Açar sözlər: dil öyrənmə, lüğət ehtiyatı, kartlar, tələffüz, lüğət, oxu, e-kitab oxuyucu, tərcümə, orfoqrafiya, açıq mənbə
 
+Qısa təsvir: Dilləri öz üsulunuzla öyrənin: kitab oxuyun və sözləri bir toxunuşla tərcümə edin, kartlar və yazı məşqləri ilə çalışın, tələffüzünüzü inkişaf etdirin və öz lüğətlərinizi yaradın.
+
 Tlum açıq mənbəli, çoxplatformalı dil öyrənmə tətbiqidir. O, tələffüzünüzdəki boşluqları dəqiq
 müəyyən etmək üçün təbii dil emalından, lüğət biliyinizi artırmaq üçün isə maşın öyrənməsindən
 istifadə edir.

@@ -2,6 +2,8 @@ Tlum: Aplikasi Belajar Bahasa
 
 Kata kunci: belajar bahasa, kosakata, kartu hafalan, pelafalan, kamus, membaca, pembaca e-book, terjemahan, ejaan, sumber terbuka
 
+Deskripsi singkat: Belajar bahasa dengan cara Anda: baca buku dan terjemahkan kata dengan sekali ketuk, berlatih dengan kartu dan latihan menulis, latih pelafalan, dan buat kamus Anda sendiri.
+
 Tlum adalah aplikasi belajar bahasa sumber terbuka dan lintas platform. Aplikasi ini
 memanfaatkan pemrosesan bahasa alami untuk menemukan kelemahan pelafalan Anda secara tepat, serta
 pembelajaran mesin untuk meningkatkan penguasaan kosakata Anda.

@@ -2,6 +2,8 @@ Tlum: aplicação para aprender línguas
 
 Palavras-chave: aprender línguas, vocabulário, cartões de memorização, pronúncia, dicionário, leitura, leitor de ebooks, tradução, ortografia, código aberto
 
+Descrição curta: Aprenda línguas à sua maneira: leia livros e traduza palavras com um toque, pratique com cartões e exercícios de escrita, treine a pronúncia e crie os seus próprios dicionários.
+
 O Tlum é uma aplicação de código aberto e multiplataforma para aprender línguas. Recorre ao
 processamento de linguagem natural para identificar com precisão as lacunas na sua pronúncia e à
 aprendizagem automática para reforçar o seu domínio do vocabulário.

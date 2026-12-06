@@ -2,6 +2,8 @@ Tlum: app per imparare le lingue
 
 Parole chiave: imparare le lingue, vocabolario, flashcard, pronuncia, dizionario, lettura, lettore di ebook, traduzione, ortografia, open source
 
+Descrizione breve: Impara le lingue a modo tuo: leggi libri e traduci le parole con un tocco, esercitati con schede ed esercizi di scrittura, allena la pronuncia e crea i tuoi dizionari.
+
 Tlum è un'applicazione open source e multipiattaforma per imparare le lingue. Sfrutta
 l'elaborazione del linguaggio naturale per individuare con precisione le lacune nella tua pronuncia
 e l'apprendimento automatico per potenziare la padronanza del lessico.

@@ -2,6 +2,8 @@ Tlum: Language Learning Application
 
 Keywords: language learning, vocabulary, flashcards, pronunciation, dictionary, reading, ebook reader, translation, spelling, open source
 
+Short description: Learn languages your way: read books and translate words in a tap, practise with flashcards and writing exercises, train your pronunciation and build your own dictionaries.
+
 Tlum is an open-source, cross-platform language learning application. It uses natural language
 processing to pinpoint gaps in your pronunciation and machine learning to boost your vocabulary
 proficiency.
