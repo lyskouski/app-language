@@ -47,11 +47,11 @@ class VocabularyAddScreen(Screen):
 
         # Validate required fields
         if not self.origin_text or not self.translation_text:
-            self.status_text = "Origin and translation are required"
+            self.status_text = app._('error_origin_translation_required', app.locale)
             return
 
         if not app.locale_from or not app.locale_to:
-            self.status_text = "Please select a language pair first"
+            self.status_text = app._('error_language_pair_not_selected', app.locale)
             return
 
         try:
@@ -81,10 +81,10 @@ class VocabularyAddScreen(Screen):
             app.next_screen('main_screen')
 
         except ValueError as e:
-            self.status_text = str(e)
+            self.status_text = app.error_text(e)
             print(f"ERROR: {e}")
         except Exception as e:
-            self.status_text = f"Failed to add vocabulary item: {e}"
+            self.status_text = app._('error_vocabulary_add_failed', app.locale).format(details=app.error_text(e))
             print(f"Error adding vocabulary item: {e}")
 
     def cancel(self):

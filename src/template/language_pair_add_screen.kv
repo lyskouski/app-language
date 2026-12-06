@@ -113,7 +113,7 @@
                         multiline: False
                         size_hint_y: 1
                         font_size: sp(14)
-                        hint_text: "e.g., assets/images/language/pair_logo.png"
+                        hint_text: app._('hint_example', app.locale).format(example='assets/images/language/pair_logo.png')
                         on_text: root.logo_path_text = self.text
 
         # Action buttons

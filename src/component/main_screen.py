@@ -154,8 +154,7 @@ class RootWidget(BoxLayout):
 
             # Check if this is a game (has route_path) - Level 3 → Game screen
             if (info.route_path != ''):
-                # Navigate to the specific game screen
-                self._go_to_loading_then(info.route_path)
+                self.play_game(info)
                 return
 
             next_level = {'main': 'categories', 'categories': 'games'}.get(self.navigation_level)
@@ -180,6 +179,13 @@ class RootWidget(BoxLayout):
     def play_game(self, info):
         """Load vocabulary and navigate to a game screen."""
         try:
+            # Category-scoped games (e.g. Reading) need no study set: open them directly
+            target = self._get_screen(info.route_path)
+            if target is not None and hasattr(target, 'open_for_category'):
+                target.open_for_category(self.selected_category_id, info.source)
+                self._get_app().next_screen(info.route_path)
+                return
+
             self._go_to_loading_then(info.route_path)
         except Exception as e:
             print(f"ERROR in play_game: {e}")

@@ -8,6 +8,7 @@ from typing import Dict
 from infrastructure.persistence.sqlite_vocabulary_repository import SQLiteVocabularyRepository
 from infrastructure.persistence.sqlite_config_repository import SQLiteConfigRepository
 from domain.entities.vocabulary_item import VocabularyItem
+from domain.errors import LocalizedError
 
 EXPORT_FORMAT_VERSION = '1.0'
 
@@ -74,7 +75,7 @@ class LanguagePairIOService:
         """
         pair = self._config_repo.get_language_pair(locale_from, locale_to)
         if pair is None:
-            raise ValueError(f"Language pair {locale_from}-{locale_to} not found")
+            raise LocalizedError('error_language_pair_not_found', pair=f"{locale_from}-{locale_to}")
 
         categories_raw = self._config_repo.get_dictionaries_for_language_pair(locale_from, locale_to)
         categories = [
@@ -134,10 +135,10 @@ class LanguagePairIOService:
 
         Raises:
             ValueError: If the file format is invalid
-            FileNotFoundError: If the file does not exist
+            LocalizedError: If the file does not exist
         """
         if not os.path.exists(file_path):
-            raise FileNotFoundError(f"Import file not found: {file_path}")
+            raise LocalizedError('error_file_not_found', path=file_path)
 
         with open(file_path, 'r', encoding='utf-8') as fh:
             payload = json.load(fh)
@@ -194,7 +195,7 @@ class LanguagePairIOService:
         required = {'locale_from', 'locale_to'}
         missing = required - set(payload.keys())
         if missing:
-            raise ValueError(f"Invalid import file: missing fields {missing}")
+            raise LocalizedError('error_invalid_import_file', fields=', '.join(sorted(missing)))
 
     def _upsert_category(self, locale_from: str, locale_to: str, cat: Dict) -> None:
         """Insert category if it does not already exist for this language pair."""

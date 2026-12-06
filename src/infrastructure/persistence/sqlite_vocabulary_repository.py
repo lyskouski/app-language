@@ -5,6 +5,7 @@ from typing import List, Optional
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.repositories.vocabulary_repository import IVocabularyRepository
 from infrastructure.persistence.database_connection import DatabaseConnection
+from domain.errors import LocalizedError
 
 
 class SQLiteVocabularyRepository(IVocabularyRepository):
@@ -182,8 +183,8 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
                     item_key = (normalized_category, normalized_origin)
 
                     if item_key in seen_keys:
-                        raise ValueError(
-                            f"Duplicate word in category '{item.category or ''}': {item.origin}"
+                        raise LocalizedError(
+                            'error_duplicate_word_in_file', category=item.category or '', word=item.origin
                         )
 
                     seen_keys.add(item_key)
@@ -216,8 +217,8 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
                             ).fetchone()
 
                         if existing is not None:
-                            raise ValueError(
-                                f"Word already exists in category '{item.category or ''}': {item.origin}"
+                            raise LocalizedError(
+                                'error_word_exists', category=item.category or '', word=item.origin
                             )
 
                 # Insert new items

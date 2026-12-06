@@ -81,6 +81,8 @@ from component.vocabulary_add_screen import VocabularyAddScreen
 from component.category_add_screen import CategoryAddScreen
 from component.language_pair_add_screen import LanguagePairAddScreen
 from component.language_pair_io_screen import LanguagePairExportScreen, LanguagePairImportScreen
+from component.reading_library_screen import ReadingLibraryScreen
+from component.reader_screen import ReaderScreen
 from l18n.script_fonts import font_for_text
 
 # Clean Architecture imports
@@ -224,6 +226,10 @@ class MainApp(App):
     def _(self, key, locale):
         """Translate a key to the specified locale."""
         return self._localization_service.translate(key, locale)
+
+    def error_text(self, error: Exception) -> str:
+        """Message of an error in the interface locale (see domain.errors.LocalizedError)."""
+        return self._localization_service.translate_error(error, self.locale)
 
     def update_locale(self, locale):
         """Update the interface locale."""
@@ -372,7 +378,9 @@ class MainApp(App):
             (CategoryAddScreen, 'category_add_screen'),
             (LanguagePairAddScreen, 'language_pair_add_screen'),
             (LanguagePairExportScreen, 'language_pair_export_screen'),
-            (LanguagePairImportScreen, 'language_pair_import_screen')
+            (LanguagePairImportScreen, 'language_pair_import_screen'),
+            (ReadingLibraryScreen, 'reading_library_screen'),
+            (ReaderScreen, 'reader_screen')
         ]
         for cls, name in screens:
             self._load_screen(sm, cls, name)

@@ -50,11 +50,11 @@
                         size_hint_y: None
                         height: app.theme.md3_textinput_height
                         font_size: sp(18)
-                        hint_text: "e.g., verbs, dictionary, numbers, articulation"
+                        hint_text: app._('category_name_hint', app.locale)
                         on_text: root.category_name_text = self.text
                     Label:
                         id: category_name_hint
-                        text: "This name will be used to identify vocabulary items for this category"
+                        text: app._('category_name_help', app.locale)
                         font_size: sp(12)
                         size_hint_y: None
                         height: max(20, self.texture_size[1])

@@ -8,33 +8,40 @@ Replaces JSON file-based configuration with SQLite storage.
 
 from typing import List, Dict, Optional
 from infrastructure.persistence.database_connection import DatabaseConnection
+from domain.errors import LocalizedError
 
 # Predefined game types available for ALL categories
 # Each game mode is available for every category, using the category as vocabulary source
 GAME_TYPES = [
     {
+        'i18n_key': 'game_reading',
+        'route_screen': 'reading_library_screen',
+        'icon_path': 'assets/images/game/reading.png',
+        'display_order': 0
+    },
+    {
         'i18n_key': 'game_cards',
         'route_screen': 'card_screen',
         'icon_path': 'assets/images/game/card.png',
-        'display_order': 0
+        'display_order': 1
     },
     {
         'i18n_key': 'game_harmonica',
         'route_screen': 'dictionary_screen',
         'icon_path': 'assets/images/game/dictionary.png',
-        'display_order': 1
+        'display_order': 2
     },
     {
         'i18n_key': 'game_harmonica_acoustic',
         'route_screen': 'phonetics_screen',
         'icon_path': 'assets/images/game/phonetics.png',
-        'display_order': 2
+        'display_order': 3
     },
     {
         'i18n_key': 'game_articulation',
         'route_screen': 'articulation_screen',
         'icon_path': 'assets/images/game/articulation.png',
-        'display_order': 3
+        'display_order': 4
     }
 ]
 
@@ -196,7 +203,7 @@ class SQLiteConfigRepository:
 
         existing = self.get_language_pair(normalized_from, normalized_to)
         if existing is not None:
-            raise ValueError(f"Language pair already exists: {normalized_from}-{normalized_to}")
+            raise LocalizedError('error_language_pair_exists', pair=f"{normalized_from}-{normalized_to}")
 
         try:
             cursor = self._db.execute(
@@ -377,7 +384,7 @@ class SQLiteConfigRepository:
         normalized_category_name = category_name.strip()
 
         if not normalized_category_name:
-            raise ValueError("Category name is required")
+            raise LocalizedError('error_category_name_required')
 
         # Get language pair ID
         row = self._db.fetchone(
@@ -386,7 +393,7 @@ class SQLiteConfigRepository:
         )
 
         if not row:
-            raise ValueError(f"Language pair not found: {locale_from}-{locale_to}")
+            raise LocalizedError('error_language_pair_not_found', pair=f"{locale_from}-{locale_to}")
 
         language_pair_id = row['id']
 
@@ -398,7 +405,7 @@ class SQLiteConfigRepository:
         )
 
         if duplicate:
-            raise ValueError(f"Category already exists: {normalized_category_name}")
+            raise LocalizedError('error_category_exists', name=normalized_category_name)
 
         try:
             cursor = self._db.execute(
@@ -436,7 +443,7 @@ class SQLiteConfigRepository:
         )
 
         if not row:
-            raise ValueError(f"Language pair not found: {locale_from}-{locale_to}")
+            raise LocalizedError('error_language_pair_not_found', pair=f"{locale_from}-{locale_to}")
 
         language_pair_id = row['id']
 

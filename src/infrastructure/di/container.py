@@ -30,6 +30,7 @@ from application.services.resource_service import LocalizationService
 from application.services.media_service import MediaService, KivyAudioPlaybackBackend
 from application.services.recorder_service import RecorderService, IRecorderController
 from application.services.theme_service import ThemeService
+from application.services.reading_service import ReadingService
 
 # Infrastructure - SQLite-based repositories
 from infrastructure.persistence.database_connection import get_database, DatabaseConnection
@@ -39,6 +40,12 @@ from infrastructure.persistence.ini_settings_repository import IniSettingsReposi
 from infrastructure.persistence.kivy_resource_repository import KivyResourceRepository
 from infrastructure.ml.sqlite_ml_vocabulary_profiler import SQLiteMLVocabularyProfiler
 from infrastructure.ui.material3_theme_provider import Material3ThemeProvider
+from infrastructure.persistence.sqlite_reading_text_repository import SQLiteReadingTextRepository
+from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
+from infrastructure.translation.google_translator import GoogleTranslator
+from domain.services.document_parser_registry import DocumentParserRegistry
+from domain.services.translator import ITranslator
+from domain.repositories.reading_text_repository import IReadingTextRepository
 
 class DependencyContainer:
     """
@@ -289,6 +296,36 @@ class DependencyContainer:
         return self._get_or_create(
             'theme_service',
             lambda: ThemeService(Material3ThemeProvider())
+        )
+
+    def reading_text_repository(self) -> IReadingTextRepository:
+        """Get repository of texts imported for reading."""
+        return self._get_or_create(
+            'reading_text_repository',
+            lambda: SQLiteReadingTextRepository(self._db)
+        )
+
+    def document_parser_registry(self) -> DocumentParserRegistry:
+        """Get document parsers by file format (register new formats here)."""
+        return self._get_or_create(
+            'document_parser_registry',
+            lambda: DocumentParserRegistry([PlainTextDocumentParser()])
+        )
+
+    def translator(self) -> ITranslator:
+        """Get translator instance."""
+        return self._get_or_create('translator', lambda: GoogleTranslator())
+
+    def reading_service(self) -> ReadingService:
+        """Get reading service instance."""
+        return self._get_or_create(
+            'reading_service',
+            lambda: ReadingService(
+                self.reading_text_repository(),
+                self.document_parser_registry(),
+                self.translator(),
+                self.vocabulary_repository(),
+            )
         )
 
     def setup_kivy_resources(self):

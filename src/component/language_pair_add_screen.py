@@ -104,19 +104,19 @@ class LanguagePairAddScreen(Screen):
 
         # Validate required fields
         if not locale_from:
-            self.status_text = "Source language is required"
+            self.status_text = app._('error_source_language_required', app.locale)
             return
 
         if not locale_to:
-            self.status_text = "Target language is required"
+            self.status_text = app._('error_target_language_required', app.locale)
             return
 
         if not name:
-            self.status_text = "Name is required"
+            self.status_text = app._('error_name_required', app.locale)
             return
 
         if locale_from == locale_to:
-            self.status_text = "Source and target languages must be different"
+            self.status_text = app._('error_same_languages', app.locale)
             return
 
         try:
@@ -124,7 +124,7 @@ class LanguagePairAddScreen(Screen):
             config_repo = app._container.config_repository()
 
             if config_repo.get_language_pair(locale_from, locale_to) is not None:
-                self.status_text = f"Language pair already exists: {locale_from}-{locale_to}"
+                self.status_text = app._('error_language_pair_exists', app.locale).format(pair=f"{locale_from}-{locale_to}")
                 return
 
             # Add language pair to database
@@ -143,10 +143,10 @@ class LanguagePairAddScreen(Screen):
             app.next_screen('main_screen')
 
         except ValueError as e:
-            self.status_text = str(e)
+            self.status_text = app.error_text(e)
             print(f"ERROR: {e}")
         except Exception as e:
-            self.status_text = f"Failed to save language pair: {e}"
+            self.status_text = app._('error_language_pair_save_failed', app.locale).format(details=app.error_text(e))
             print(f"ERROR saving language pair: {e}")
             import traceback
             traceback.print_exc()

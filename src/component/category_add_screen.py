@@ -34,11 +34,11 @@ class CategoryAddScreen(Screen):
 
         # Validate required fields
         if not category_name:
-            self.status_text = "Category name is required"
+            self.status_text = app._('error_category_name_required', app.locale)
             return
 
         if not app.locale_from or not app.locale_to:
-            self.status_text = "Please select a language pair first"
+            self.status_text = app._('error_language_pair_not_selected', app.locale)
             return
 
         try:
@@ -59,10 +59,10 @@ class CategoryAddScreen(Screen):
             app.next_screen('main_screen')
 
         except ValueError as e:
-            self.status_text = str(e)
+            self.status_text = app.error_text(e)
             print(f"ERROR: {e}")
         except Exception as e:
-            self.status_text = f"Failed to save category: {e}"
+            self.status_text = app._('error_category_save_failed', app.locale).format(details=app.error_text(e))
             print(f"ERROR saving category: {e}")
             import traceback
             traceback.print_exc()

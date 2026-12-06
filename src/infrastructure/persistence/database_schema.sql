@@ -82,6 +82,22 @@ CREATE TABLE IF NOT EXISTS game_categories (
     UNIQUE(language_pair_id, category_name)
 );
 
+-- Texts imported for reading practice (game "Reading"), scoped to a category
+CREATE TABLE IF NOT EXISTS reading_texts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    category_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT,
+    format TEXT NOT NULL,             -- Source document format (e.g., 'txt')
+    source_name TEXT,                 -- Original file name
+    content TEXT NOT NULL,            -- Extracted plain text
+    position INTEGER DEFAULT 0,       -- Last opened page
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES game_categories(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_reading_texts_category ON reading_texts(category_id);
+
 
 -- Database metadata and versioning
 CREATE TABLE IF NOT EXISTS db_metadata (

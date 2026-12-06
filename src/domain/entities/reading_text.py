@@ -1,0 +1,36 @@
+# Copyright 2026 The terCAD team. All rights reserved.
+# Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
+
+from dataclasses import dataclass
+from typing import Optional
+
+from domain.errors import LocalizedError
+
+
+@dataclass
+class ReadingText:
+    """
+    Domain Entity representing a text imported for reading practice.
+
+    The text belongs to a category (dictionary) of a language pair; words picked
+    while reading are added to that category.
+    """
+    title: str
+    content: str
+    format: str
+    category_id: int
+    description: str = ''
+    source_name: str = ''
+    position: int = 0
+    id: Optional[int] = None
+
+    def __post_init__(self):
+        if not self.title or not self.title.strip():
+            raise LocalizedError('error_empty_title')
+        if not self.content or not self.content.strip():
+            raise LocalizedError('error_empty_text')
+        if not self.format or not self.format.strip():
+            raise LocalizedError('error_empty_format')
+        self.title = self.title.strip()
+        self.description = (self.description or '').strip()
+        self.format = self.format.strip().lower()

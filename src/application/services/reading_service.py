@@ -1,0 +1,114 @@
+# Copyright 2026 The terCAD team. All rights reserved.
+# Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
+
+import os
+from typing import List, Optional
+
+from domain.entities.reading_text import ReadingText
+from domain.entities.vocabulary_item import VocabularyItem
+from domain.errors import LocalizedError
+from domain.repositories.reading_text_repository import IReadingTextRepository
+from domain.repositories.vocabulary_repository import IVocabularyRepository
+from domain.services.translator import ITranslator
+from domain.services.document_parser_registry import DocumentParserRegistry
+
+
+class ReadingService:
+    """
+    Application service for the "Reading" game: importing documents, reading them,
+    translating selected fragments and adding them to the category dictionary.
+    """
+
+    PAGE_SIZE = 3000
+
+    def __init__(
+        self,
+        text_repository: IReadingTextRepository,
+        parser_registry: DocumentParserRegistry,
+        translator: ITranslator,
+        vocabulary_repository: IVocabularyRepository,
+    ):
+        self._texts = text_repository
+        self._parsers = parser_registry
+        self._translator = translator
+        self._vocabulary = vocabulary_repository
+
+    # ===== Documents =====
+
+    def file_patterns(self) -> List[str]:
+        return self._parsers.file_patterns()
+
+    def import_document(self, category_id: int, file_path: str, title: str = '', description: str = '') -> ReadingText:
+        path = (file_path or '').strip()
+        if not path:
+            raise LocalizedError('error_file_path_required')
+        if not os.path.isfile(path):
+            raise LocalizedError('error_file_not_found', path=path)
+
+        document = self._parsers.parse(path)
+        text = ReadingText(
+            category_id=int(category_id),
+            title=(title or '').strip() or document.suggested_title,
+            description=description,
+            format=document.format,
+            source_name=os.path.basename(path),
+            content=document.content,
+        )
+        self._texts.add(text)
+        return text
+
+    def list_texts(self, category_id: int) -> List[ReadingText]:
+        return self._texts.list_by_category(int(category_id))
+
+    def get_text(self, text_id: int) -> Optional[ReadingText]:
+        return self._texts.get(int(text_id))
+
+    def save_position(self, text_id: int, position: int) -> None:
+        self._texts.update_position(int(text_id), max(0, int(position)))
+
+    def delete_text(self, text_id: int) -> int:
+        return self._texts.delete(int(text_id))
+
+    @classmethod
+    def paginate(cls, content: str, page_size: int = 0) -> List[str]:
+        """Split text into pages at paragraph (or line, or word) boundaries near `page_size`."""
+        page_size = page_size or cls.PAGE_SIZE
+        pages = []
+        rest = (content or '').strip()
+        while len(rest) > page_size:
+            window = rest[:page_size]
+            cut = -1
+            for separator in ('\n\n', '\n', '. ', ' '):
+                cut = window.rfind(separator)
+                if cut > page_size // 2:
+                    cut += len(separator)
+                    break
+                cut = -1
+            if cut <= 0:
+                cut = page_size
+            pages.append(rest[:cut].strip())
+            rest = rest[cut:].strip()
+        if rest or not pages:
+            pages.append(rest)
+        return pages
+
+    # ===== Translation & dictionary =====
+
+    def translate(self, phrase: str, locale_from: str, locale_to: str) -> str:
+        """Translate a fragment of the text (written in `locale_to`) into `locale_from`."""
+        return self._translator.translate(phrase, locale_to, locale_from)
+
+    def add_to_dictionary(self, locale_from: str, locale_to: str, category: str, phrase: str, translation: str) -> None:
+        """Add a word or phrase of the learned language with its translation to a category."""
+        item = VocabularyItem(
+            origin=self.normalize_phrase(phrase),
+            translation=(translation or '').strip(),
+            category=(category or '').strip() or None,
+        )
+        self._vocabulary.save_vocabulary_items(locale_from, locale_to, [item], replace=False)
+
+    @staticmethod
+    def normalize_phrase(phrase: str) -> str:
+        """Collapse whitespace and strip surrounding punctuation of a selection."""
+        collapsed = ' '.join((phrase or '').split())
+        return collapsed.strip(' \t\n.,;:!?…"\'«»„“”‘’()[]{}—–-')

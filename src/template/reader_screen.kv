@@ -1,0 +1,153 @@
+#:kivy 2.1.0
+
+# Copyright 2026 The terCAD team. All rights reserved.
+# Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
+
+<ReaderScreen>:
+    FloatLayout:
+        BoxLayout:
+            orientation: 'vertical'
+            pos: self.parent.pos
+            size: self.parent.size
+
+            ActionBar:
+                height: app.theme.md3_button_height
+                ActionView:
+                    use_separator: True
+                    ActionPrevious:
+                        with_previous: True
+                        on_release: root.go_back()
+                        title: root.title
+
+            Label:
+                text: app._('reading_select_hint', app.locale)
+                font_size: sp(12)
+                size_hint_y: None
+                height: dp(24)
+                color: app.theme_color('md3_on_surface_variant', app.theme_version)
+
+            # Read-only text: double tap selects a word, drag (or long press with handles) selects a phrase
+            TextInput:
+                id: reader
+                text: root.page_text
+                readonly: True
+                keyboard_mode: 'managed'
+                use_bubble: False
+                multiline: True
+                size_hint_y: 1
+                height: 0
+                font_size: sp(18)
+                line_spacing: dp(4)
+                padding: [dp(16), dp(12), dp(16), dp(12)]
+                # Bound to theme_version so the theme rule does not repaint it on mode switch
+                background_color: app.theme_color('md3_surface', app.theme_version)
+                selection_color: app.theme_color('md3_primary', app.theme_version)[:3] + [0.35]
+
+            # Reserves room so the last lines are not hidden behind the translation panel
+            Widget:
+                size_hint_y: None
+                height: panel.height if root.panel_visible else 0
+
+            # Pages: Previous | n / N | Next
+            BottomBar:
+                id: bottom_bar
+                BottomBarItem:
+                    icon: 0xF004D
+                    text: '' if app.is_portrait else app._('button_previous', app.locale)
+                    disabled: root.page_index <= 0
+                    on_release: root.previous_page()
+                Label:
+                    text: '{} / {}'.format(root.page_index + 1, max(root.page_count, 1))
+                    color: app.theme_color('md3_on_primary', app.theme_version)
+                BottomBarItem:
+                    icon: 0xF0054
+                    text: '' if app.is_portrait else app._('button_next', app.locale)
+                    disabled: root.page_index + 1 >= root.page_count
+                    on_release: root.next_page()
+
+        # Bottom sheet with the translation of the selected fragment
+        BoxLayout:
+            id: panel
+            orientation: 'vertical'
+            size_hint: 1, None
+            height: self.minimum_height
+            x: root.x
+            y: bottom_bar.top if root.panel_visible else root.y - self.height - dp(20)
+            opacity: 1 if root.panel_visible else 0
+            disabled: not root.panel_visible
+            padding: [dp(16), dp(10), dp(16), dp(10)]
+            spacing: dp(6)
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.18
+                RoundedRectangle:
+                    pos: self.x, self.y + dp(2)
+                    size: self.size
+                    radius: [dp(16), dp(16), 0, 0]
+                Color:
+                    rgba: app.theme_color('md3_surface_container', app.theme_version)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(16), dp(16), 0, 0]
+
+            BoxLayout:
+                size_hint_y: None
+                height: max(dp(36), phrase_label.texture_size[1])
+                spacing: dp(8)
+                Label:
+                    id: phrase_label
+                    text: root.selected_phrase
+                    bold: True
+                    font_size: sp(17)
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    pos_hint: {'center_y': 0.5}
+                    halign: 'left'
+                Button:
+                    markup: True
+                    text: app.icon_label(0xF0156, '', True)
+                    size_hint: None, None
+                    size: dp(36), dp(36)
+                    pos_hint: {'top': 1}
+                    on_release: root.hide_panel()
+
+            Label:
+                text: root.translation_text
+                font_size: sp(16)
+                text_size: self.width, None
+                size_hint_y: None
+                height: self.texture_size[1] if root.translation_text else 0
+                halign: 'left'
+                color: app.theme_color('md3_on_surface', app.theme_version)
+
+            Label:
+                text: root.panel_status
+                font_size: sp(13)
+                text_size: self.width, None
+                size_hint_y: None
+                height: self.texture_size[1] if root.panel_status else 0
+                halign: 'left'
+                color: app.theme_color('md3_primary', app.theme_version)
+
+            BoxLayout:
+                size_hint_y: None
+                height: app.theme.md3_button_height
+                spacing: dp(8)
+                Widget:
+                Button:
+                    markup: True
+                    text: app.icon_label(0xF0450, app._('button_retry', app.locale), app.is_portrait)
+                    size_hint_x: None
+                    width: (self.texture_size[0] + dp(24)) if (not root.is_translating and not root.translation_text) else 0
+                    opacity: 1 if (not root.is_translating and not root.translation_text) else 0
+                    disabled: root.is_translating or bool(root.translation_text)
+                    on_release: root.retry_translation()
+                Button:
+                    markup: True
+                    text: app.icon_label(0xF012C if root.is_added else 0xF0415, app._('reading_add_to_dictionary', app.locale), False)
+                    size_hint_x: None
+                    width: self.texture_size[0] + dp(32)
+                    disabled: root.is_translating or not root.translation_text or root.is_added
+                    on_release: root.add_to_dictionary()

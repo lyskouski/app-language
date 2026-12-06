@@ -2,6 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from domain.repositories.resource_repository import IResourceRepository
+from domain.errors import LocalizedError
 from l18n.labels import labels
 
 
@@ -21,6 +22,12 @@ class LocalizationService:
         """
         locale_labels = self._labels.get(locale, self._labels.get('EN', {}))
         return locale_labels.get(key, f'[{key}]')
+
+    def translate_error(self, error: Exception, locale: str) -> str:
+        """Render an error for the user: localized for LocalizedError, raw message otherwise."""
+        if isinstance(error, LocalizedError):
+            return error.render(lambda key: self.translate(key, locale))
+        return str(error)
 
     def get_available_locales(self) -> list:
         """Get list of available locales."""

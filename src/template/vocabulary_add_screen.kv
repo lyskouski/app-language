@@ -165,7 +165,7 @@
                         size_hint_y: None
                         height: app.theme.md3_textinput_height
                         font_size: sp(16)
-                        hint_text: "e.g., assets/audio/word.mp3"
+                        hint_text: app._('hint_example', app.locale).format(example='assets/audio/word.mp3')
                         on_text: root.sound_path_text = self.text
 
                 # Image Path - Optional
@@ -189,7 +189,7 @@
                         size_hint_y: None
                         height: app.theme.md3_textinput_height
                         font_size: sp(16)
-                        hint_text: "e.g., assets/images/word.png"
+                        hint_text: app._('hint_example', app.locale).format(example='assets/images/word.png')
                         on_text: root.image_path_text = self.text
 
         # Buttons

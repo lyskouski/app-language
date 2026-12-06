@@ -49,21 +49,27 @@ def _target_path(screen) -> str:
     return screen.app_file_path if screen.use_app_folder else screen.file_path
 
 
-def _open_portal_chooser(screen, save_mode: bool):
+def _open_portal_chooser(screen, save_mode: bool, patterns=("*.json",)):
     def on_result(path):
         if path:
             Clock.schedule_once(lambda dt: setattr(screen, "file_path", path), 0)
 
+    app = App.get_running_app()
     if save_mode:
         default_name = os.path.basename(screen.file_path) or "language_pair.json"
-        portal_file_chooser.save_file("Save file", default_name, on_result)
+        portal_file_chooser.save_file(app._("chooser_save_file", app.locale), default_name, on_result)
     else:
-        portal_file_chooser.open_file("Choose file", on_result)
+        portal_file_chooser.open_file(app._("chooser_choose_file", app.locale), on_result, tuple(patterns))
 
 
-def _open_file_chooser(screen, dir_mode: bool, path_attr: str = "file_path", base_dir: str = ""):
+def choose_file(screen, patterns, path_attr: str = "file_path"):
+    """Let the user pick an existing file matching `patterns` (e.g. ['*.txt']) into `screen.<path_attr>`."""
+    _open_file_chooser(screen, dir_mode=False, path_attr=path_attr, patterns=patterns)
+
+
+def _open_file_chooser(screen, dir_mode: bool, path_attr: str = "file_path", base_dir: str = "", patterns=("*.json",)):
     if path_attr == "file_path" and portal_file_chooser.is_available():
-        _open_portal_chooser(screen, save_mode=dir_mode)
+        _open_portal_chooser(screen, save_mode=dir_mode, patterns=patterns)
         return
 
     base_dir = base_dir or _get_download_dir()
@@ -75,7 +81,7 @@ def _open_file_chooser(screen, dir_mode: bool, path_attr: str = "file_path", bas
     chooser = FileChooserListView(
         path=start_dir,
         dirselect=dir_mode,
-        filters=[] if dir_mode else ["*.json"],
+        filters=[] if dir_mode else list(patterns),
     )
 
     box = BoxLayout(orientation="vertical", spacing=4, padding=8)
@@ -90,7 +96,7 @@ def _open_file_chooser(screen, dir_mode: bool, path_attr: str = "file_path", bas
     box.add_widget(btn_row)
 
     popup = Popup(
-        title="Choose folder" if dir_mode else "Choose file",
+        title=app._("chooser_choose_folder" if dir_mode else "chooser_choose_file", app.locale),
         content=box,
         size_hint=(0.9, 0.85),
     )
@@ -146,12 +152,13 @@ class LanguagePairExportScreen(Screen):
         Clock.schedule_once(lambda dt: self._run_export(), 0)
 
     def _run_export(self):
+        app = App.get_running_app()
         try:
             target = _target_path(self)
             count = _get_service().export_language_pair(self.locale_from, self.locale_to, target)
-            self.status_text = f"Exported {count} words to:\n{target}"
+            self.status_text = app._("status_export_done", app.locale).format(count=count, path=target)
         except Exception as exc:
-            self.status_text = f"Export failed: {exc}"
+            self.status_text = app._("error_export_failed", app.locale).format(details=app.error_text(exc))
         finally:
             self.is_busy = False
 
@@ -188,15 +195,16 @@ class LanguagePairImportScreen(Screen):
         Clock.schedule_once(lambda dt: self._run_import(), 0)
 
     def _run_import(self):
+        app = App.get_running_app()
         try:
             result = _get_service().import_language_pair(_target_path(self), merge=self.merge_import)
-            self.status_text = (
-                f"Imported {result['vocabulary_imported']} words, "
-                f"{result['categories_imported']} categories "
-                f"({result['locale_from']}-{result['locale_to']})"
+            self.status_text = app._("status_import_done", app.locale).format(
+                words=result['vocabulary_imported'],
+                categories=result['categories_imported'],
+                pair=f"{result['locale_from']}-{result['locale_to']}",
             )
         except Exception as exc:
-            self.status_text = f"Import failed: {exc}"
+            self.status_text = app._("error_import_failed", app.locale).format(details=app.error_text(exc))
         finally:
             self.is_busy = False
 
