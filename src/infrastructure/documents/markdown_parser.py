@@ -49,7 +49,7 @@ class MarkdownDocumentParser(PlainTextDocumentParser):
 
     @property
     def extensions(self) -> Tuple[str, ...]:
-        return ('.md')
+        return ('.md',)
 
     def parse(self, file_path: str) -> ParsedDocument:
         document = super().parse(file_path)

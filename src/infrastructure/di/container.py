@@ -310,8 +310,18 @@ class DependencyContainer:
         """Get document parsers by file format (register new formats here)."""
         return self._get_or_create(
             'document_parser_registry',
-            lambda: DocumentParserRegistry([PlainTextDocumentParser(), MarkdownDocumentParser()])
+            self._create_document_parser_registry
         )
+
+    @staticmethod
+    def _create_document_parser_registry() -> DocumentParserRegistry:
+        registry = DocumentParserRegistry([PlainTextDocumentParser(), MarkdownDocumentParser()])
+        try:
+            from infrastructure.documents.pdf_parser import PdfDocumentParser
+            registry.register(PdfDocumentParser())
+        except ImportError as e:
+            print(f"⚠️  PDF reading disabled (pypdf unavailable): {e}")
+        return registry
 
     def translator(self) -> ITranslator:
         """Get translator instance."""

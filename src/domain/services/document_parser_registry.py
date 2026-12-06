@@ -23,7 +23,10 @@ class DocumentParserRegistry:
             self.register(parser)
 
     def register(self, parser: IDocumentParser) -> None:
-        for extension in parser.extensions:
+        extensions = parser.extensions
+        if isinstance(extensions, str):  # ('.md') instead of ('.md',)
+            extensions = (extensions,)
+        for extension in extensions:
             self._parsers[extension.lower()] = parser
 
     def supported_extensions(self) -> List[str]:

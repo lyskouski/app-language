@@ -1,6 +1,8 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import threading
+
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.properties import BooleanProperty, ListProperty, NumericProperty, StringProperty
@@ -72,25 +74,31 @@ class ReadingLibraryScreen(Screen):
             return
         self.is_busy = True
         self.status_text = ''
-        Clock.schedule_once(lambda dt: self._run_import(), 0)
+        # Large documents (e.g. PDF books) take seconds to parse: keep the UI responsive
+        args = (self.category_id, self.file_path, self.title_text, self.description_text)
+        threading.Thread(target=self._run_import, args=args, daemon=True).start()
 
-    def _run_import(self):
-        app = App.get_running_app()
+    def _run_import(self, category_id, file_path, title, description):
         try:
-            if not self.category_id:
+            if not category_id:
                 raise LocalizedError('error_category_not_selected')
-            self._service().import_document(
-                int(self.category_id), self.file_path, self.title_text, self.description_text
-            )
-            self.title_text = ''
-            self.description_text = ''
-            self.file_path = ''
-            self.status_text = app._('reading_imported', app.locale)
-            self.load_texts()
+            self._service().import_document(int(category_id), file_path, title, description)
+            error = None
         except Exception as e:
-            self.status_text = app.error_text(e)
-        finally:
-            self.is_busy = False
+            error = e
+        Clock.schedule_once(lambda dt: self._on_import_finished(error), 0)
+
+    def _on_import_finished(self, error):
+        app = App.get_running_app()
+        self.is_busy = False
+        if error is not None:
+            self.status_text = app.error_text(error)
+            return
+        self.title_text = ''
+        self.description_text = ''
+        self.file_path = ''
+        self.status_text = app._('reading_imported', app.locale)
+        self.load_texts()
 
     def open_text(self, text_id):
         app = App.get_running_app()

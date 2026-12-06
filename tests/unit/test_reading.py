@@ -154,11 +154,11 @@ class TestMarkdownParser:
             FakeTranslator(),
             SQLiteVocabularyRepository(db),
         )
-        path = tmp_path / "book.markdown"
+        path = tmp_path / "book.md"
         path.write_text("# Buch\n\n*Text*", encoding="utf-8")
         text = service.import_document(category_id, str(path))
         assert (text.title, text.format, service.get_text(text.id).content) == ("Buch", "md", "Buch\n\nText")
-        assert service.file_patterns() == ["*.markdown", "*.md", "*.txt"]
+        assert service.file_patterns() == ["*.md", "*.txt"]
 
 
 class TestDocumentParserRegistry:
@@ -169,6 +169,14 @@ class TestDocumentParserRegistry:
         assert registry.is_supported(str(path))
         assert registry.parse(str(path)).content == "text"
         assert registry.file_patterns() == ["*.txt"]
+
+    def test_accepts_single_extension_string(self):
+        class SingleExtensionParser(PlainTextDocumentParser):
+            @property
+            def extensions(self):
+                return '.text'
+
+        assert DocumentParserRegistry([SingleExtensionParser()]).file_patterns() == ["*.text"]
 
     def test_rejects_unknown_format(self, tmp_path):
         registry = DocumentParserRegistry([PlainTextDocumentParser()])

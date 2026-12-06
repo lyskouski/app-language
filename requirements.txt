@@ -10,6 +10,8 @@ python-for-android
 # Cython 2.9.x required by buildozer 1.5.1.dev0 (depends on cython<3.0)
 cython>=0.29.0,<3.0
 pydub==0.25.1
+# Text extraction of PDF documents (Reading game); pure Python, no native extensions
+pypdf==7.2.0
 # Pin numpy to 1.x series (1.26.4 is last 1.x release before 2.0.0 which requires meson-python)
 # NumPy 2.x (June 2024+) incompatible with many tools due to meson-python build system
 numpy>=1.24.0,<2.0.0

@@ -42,7 +42,7 @@ version = 0.0.1
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
 # NumPy needed for ML vocabulary profiler (sqlite_ml_vocabulary_profiler.py)
-requirements = python3,kivy,requests,pydub,numpy
+requirements = python3,kivy,requests,pydub,numpy,pypdf
 
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
