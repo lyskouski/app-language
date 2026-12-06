@@ -109,6 +109,7 @@ labels_pl = {
     "error_empty_text": "Tekst nie może być pusty",
     "error_empty_format": "Format tekstu nie może być pusty",
     "error_duplicate_word_in_file": "Powtórzone słowo w kategorii „{category}”: {word}",
+    "error_document_unreadable": "Nie można odczytać pliku",
     "error_document_no_text": "Nie znaleziono tekstu w dokumencie",
     "error_category_save_failed": "Nie udało się zapisać kategorii: {details}",
     "error_category_not_selected": "Nie wybrano kategorii",

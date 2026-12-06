@@ -109,6 +109,7 @@ labels_az = {
     "error_empty_text": "Mətn boş ola bilməz",
     "error_empty_format": "Mətn formatı boş ola bilməz",
     "error_duplicate_word_in_file": "\"{category}\" kateqoriyasında təkrarlanan söz: {word}",
+    "error_document_unreadable": "Faylı oxumaq mümkün deyil",
     "error_document_no_text": "Sənəddə mətn tapılmadı",
     "error_category_save_failed": "Kateqoriya saxlanılmadı: {details}",
     "error_category_not_selected": "Kateqoriya seçilməyib",

@@ -45,6 +45,7 @@ from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
 from infrastructure.documents.markdown_parser import MarkdownDocumentParser
 from infrastructure.documents.epub_parser import EpubDocumentParser
 from infrastructure.documents.html_parser import HtmlDocumentParser
+from infrastructure.documents.fb2_parser import Fb2DocumentParser
 from infrastructure.translation.google_translator import GoogleTranslator
 from domain.services.document_parser_registry import DocumentParserRegistry
 from domain.services.translator import ITranslator
@@ -322,6 +323,7 @@ class DependencyContainer:
             MarkdownDocumentParser(),
             HtmlDocumentParser(),
             EpubDocumentParser(),
+            Fb2DocumentParser(),
         ])
         try:
             from infrastructure.documents.pdf_parser import PdfDocumentParser

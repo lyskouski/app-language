@@ -109,6 +109,7 @@ labels_ro = {
     "error_empty_text": "Textul nu poate fi gol",
     "error_empty_format": "Formatul textului nu poate fi gol",
     "error_duplicate_word_in_file": "Cuvânt duplicat în categoria „{category}”: {word}",
+    "error_document_unreadable": "Fișierul nu poate fi citit",
     "error_document_no_text": "Nu s-a găsit text în document",
     "error_category_save_failed": "Categoria nu a putut fi salvată: {details}",
     "error_category_not_selected": "Nu este selectată nicio categorie",

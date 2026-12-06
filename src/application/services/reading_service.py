@@ -38,6 +38,9 @@ class ReadingService:
     def file_patterns(self) -> List[str]:
         return self._parsers.file_patterns()
 
+    def format_names(self) -> List[str]:
+        return self._parsers.format_names()
+
     def import_document(self, category_id: int, file_path: str, title: str = '', description: str = '') -> ReadingText:
         path = (file_path or '').strip()
         if not path:

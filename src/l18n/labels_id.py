@@ -109,6 +109,7 @@ labels_id = {
     "error_empty_text": "Teks tidak boleh kosong",
     "error_empty_format": "Format teks tidak boleh kosong",
     "error_duplicate_word_in_file": "Kata ganda dalam kategori \"{category}\": {word}",
+    "error_document_unreadable": "Berkas tidak dapat dibaca",
     "error_document_no_text": "Tidak ada teks dalam dokumen",
     "error_category_save_failed": "Gagal menyimpan kategori: {details}",
     "error_category_not_selected": "Kategori belum dipilih",

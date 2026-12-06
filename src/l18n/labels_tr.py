@@ -109,6 +109,7 @@ labels_tr = {
     "error_empty_text": "Metin boş olamaz",
     "error_empty_format": "Metin biçimi boş olamaz",
     "error_duplicate_word_in_file": "\"{category}\" kategorisinde yinelenen kelime: {word}",
+    "error_document_unreadable": "Dosya okunamıyor",
     "error_document_no_text": "Belgede metin bulunamadı",
     "error_category_save_failed": "Kategori kaydedilemedi: {details}",
     "error_category_not_selected": "Kategori seçilmedi",

@@ -36,6 +36,10 @@ class DocumentParserRegistry:
         """Glob patterns for file choosers (e.g. ['*.txt'])."""
         return [f'*{extension}' for extension in self.supported_extensions()]
 
+    def format_names(self) -> List[str]:
+        """Short names of the supported formats (e.g. ['EPUB', 'TXT'])."""
+        return sorted({parser.format.upper() for parser in self._parsers.values()})
+
     def is_supported(self, file_path: str) -> bool:
         return self._extension(file_path) in self._parsers
 
@@ -50,6 +54,8 @@ class DocumentParserRegistry:
             )
         return parser.parse(file_path)
 
-    @staticmethod
-    def _extension(file_path: str) -> str:
-        return os.path.splitext(file_path)[1].lower()
+    def _extension(self, file_path: str) -> str:
+        """Longest registered extension the file name ends with ('.fb2.zip' before '.zip')."""
+        name = os.path.basename(file_path).lower()
+        matches = [extension for extension in self._parsers if name.endswith(extension)]
+        return max(matches, key=len) if matches else os.path.splitext(name)[1]

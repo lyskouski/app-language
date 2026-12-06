@@ -75,7 +75,7 @@ class TestHtmlParser:
 
     def test_registered_in_container(self, tmp_path):
         registry = DependencyContainer(str(tmp_path)).document_parser_registry()
-        assert registry.file_patterns() == ["*.epub", "*.htm", "*.html", "*.md", "*.pdf", "*.txt", "*.xhtml"]
+        assert {"*.htm", "*.html", "*.xhtml"} <= set(registry.file_patterns())
         path = tmp_path / "page.HTM"
         path.write_text(PAGE, encoding="utf-8")
         assert registry.parse(str(path)).format == "html"

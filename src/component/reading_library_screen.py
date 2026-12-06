@@ -94,7 +94,7 @@ class ReadingLibraryScreen(Screen):
         return max(dp(96), title_height + rest)
 
     def file_hint(self):
-        return ', '.join(self._service().file_patterns())
+        return ', '.join(self._service().format_names())
 
     def browse(self):
         choose_file(self, self._service().file_patterns())

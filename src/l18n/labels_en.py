@@ -109,6 +109,7 @@ labels_en = {
     "error_empty_text": "Text content cannot be empty",
     "error_empty_format": "Text format cannot be empty",
     "error_duplicate_word_in_file": "Duplicate word in category \"{category}\": {word}",
+    "error_document_unreadable": "The file cannot be read",
     "error_document_no_text": "No text found in the document",
     "error_category_save_failed": "Failed to save category: {details}",
     "error_category_not_selected": "Category is not selected",

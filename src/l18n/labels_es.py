@@ -109,6 +109,7 @@ labels_es = {
     "error_empty_text": "El texto no puede estar vacío",
     "error_empty_format": "El formato del texto no puede estar vacío",
     "error_duplicate_word_in_file": "Palabra duplicada en la categoría «{category}»: {word}",
+    "error_document_unreadable": "No se puede leer el archivo",
     "error_document_no_text": "No se encontró texto en el documento",
     "error_category_save_failed": "No se pudo guardar la categoría: {details}",
     "error_category_not_selected": "No se ha seleccionado ninguna categoría",

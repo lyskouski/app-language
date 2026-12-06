@@ -109,6 +109,7 @@ labels_ko = {
     "error_empty_text": "텍스트를 비워 둘 수 없습니다",
     "error_empty_format": "텍스트 형식을 비워 둘 수 없습니다",
     "error_duplicate_word_in_file": "\"{category}\" 카테고리에 중복된 단어: {word}",
+    "error_document_unreadable": "파일을 읽을 수 없습니다",
     "error_document_no_text": "문서에서 텍스트를 찾을 수 없습니다",
     "error_category_save_failed": "카테고리를 저장하지 못했습니다: {details}",
     "error_category_not_selected": "카테고리가 선택되지 않았습니다",

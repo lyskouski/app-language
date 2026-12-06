@@ -109,6 +109,7 @@ labels_ru = {
     "error_empty_text": "Текст не может быть пустым",
     "error_empty_format": "Формат текста не может быть пустым",
     "error_duplicate_word_in_file": "Слово повторяется в категории «{category}»: {word}",
+    "error_document_unreadable": "Не удалось прочитать файл",
     "error_document_no_text": "В документе не найден текст",
     "error_category_save_failed": "Не удалось сохранить категорию: {details}",
     "error_category_not_selected": "Категория не выбрана",
