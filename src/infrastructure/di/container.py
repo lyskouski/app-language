@@ -344,6 +344,8 @@ class DependencyContainer:
         try:
             from infrastructure.documents.pdf_parser import PdfDocumentParser
             registry.register(PdfDocumentParser())
+            from infrastructure.documents.azw4_parser import Azw4DocumentParser
+            registry.register(Azw4DocumentParser())  # Print Replica: embedded PDF
         except ImportError as e:
             print(f"⚠️  PDF reading disabled (pypdf unavailable): {e}")
         return registry

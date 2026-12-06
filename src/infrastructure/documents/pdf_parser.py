@@ -4,7 +4,7 @@
 import logging
 import os
 import re
-from typing import List, Tuple
+from typing import BinaryIO, List, Tuple, Union
 
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
@@ -45,8 +45,12 @@ class PdfDocumentParser(IDocumentParser):
         return ('.pdf',)
 
     def parse(self, file_path: str) -> ParsedDocument:
+        return self.parse_pdf(file_path, file_path)
+
+    def parse_pdf(self, source: Union[str, BinaryIO], file_path: str) -> ParsedDocument:
+        """Parse a PDF from a path or a binary stream (a PDF embedded in another file)."""
         try:
-            reader = PdfReader(file_path)
+            reader = PdfReader(source)
             if reader.is_encrypted and not reader.decrypt(''):
                 raise LocalizedError('error_pdf_encrypted')
             pages = [page.extract_text() or '' for page in reader.pages]

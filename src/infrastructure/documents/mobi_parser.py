@@ -136,7 +136,7 @@ class MobiDocumentParser(IDocumentParser):
                 raise MobiFormatError("File too large")
             with open(file_path, 'rb') as stream:
                 data = stream.read()
-            records, kind = self._records(data)
+            records, kind = self.records(data)
             text, title, is_html = self._book(records, kind)
         except LocalizedError:
             raise
@@ -157,7 +157,7 @@ class MobiDocumentParser(IDocumentParser):
     # ===== Palm database =====
 
     @staticmethod
-    def _records(data: bytes) -> Tuple[List[bytes], bytes]:
+    def records(data: bytes) -> Tuple[List[bytes], bytes]:
         if len(data) < 78:
             raise MobiFormatError("File too short")
         kind = data[60:68]
@@ -182,15 +182,10 @@ class MobiDocumentParser(IDocumentParser):
         if encryption:
             raise LocalizedError('error_document_protected')
         is_mobi = kind == b'BOOKMOBI' and header[16:20] == b'MOBI'
-        encoding, title, extra_flags, huff = 'cp1252', '', 0, None
+        encoding, extra_flags, huff = self.encoding(header) if is_mobi else 'cp1252', 0, None
+        title = self.title(header, kind)
         if is_mobi:
             header_length = struct.unpack_from('>I', header, 20)[0]
-            if struct.unpack_from('>I', header, 28)[0] == 65001:
-                encoding = 'utf-8'
-            name_offset, name_length = struct.unpack_from('>II', header, 0x54)
-            title = header[name_offset:name_offset + name_length].decode(encoding, errors='replace')
-            if len(header) >= 0x84 and struct.unpack_from('>I', header, 0x80)[0] & 0x40:
-                title = self._exth_title(header, 16 + header_length, encoding) or title
             if header_length >= 0xE4 and len(header) >= 0xF4:
                 extra_flags = struct.unpack_from('>H', header, 0xF2)[0]
             if compression == _HUFF_CDIC:
@@ -215,7 +210,24 @@ class MobiDocumentParser(IDocumentParser):
             if total > MAX_TEXT_SIZE:
                 raise MobiFormatError("Text too large")
         raw = b''.join(parts)[:text_length] if text_length else b''.join(parts)
-        return raw.decode(encoding, errors='replace'), ' '.join(title.split()), is_mobi
+        return raw.decode(encoding, errors='replace'), title, is_mobi
+
+    @staticmethod
+    def encoding(header: bytes) -> str:
+        return 'utf-8' if struct.unpack_from('>I', header, 28)[0] == 65001 else 'cp1252'
+
+    @classmethod
+    def title(cls, header: bytes, kind: bytes) -> str:
+        """Book title from the MOBI header of record 0: EXTH "updated title", else the full name."""
+        if kind != b'BOOKMOBI' or header[16:20] != b'MOBI':
+            return ''
+        encoding = cls.encoding(header)
+        header_length = struct.unpack_from('>I', header, 20)[0]
+        name_offset, name_length = struct.unpack_from('>II', header, 0x54)
+        title = header[name_offset:name_offset + name_length].decode(encoding, errors='replace')
+        if len(header) >= 0x84 and struct.unpack_from('>I', header, 0x80)[0] & 0x40:
+            title = cls._exth_title(header, 16 + header_length, encoding) or title
+        return ' '.join(title.split())
 
     @staticmethod
     def _trailing_size(record: bytes, flags: int) -> int:
