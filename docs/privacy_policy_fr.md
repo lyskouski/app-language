@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-Date d'entrée en vigueur : 2026-10-17
+Date d'entrée en vigueur : 2026-12-06
 
 Merci d'utiliser Tlum, une application d'apprentissage des langues développée par l'équipe terCAD (l'« Application »).
 Cette politique de confidentialité explique comment l'Application traite vos données et protège votre vie privée. Nous
@@ -27,18 +27,33 @@ prochain démarrage de l'Application.
 Vous pouvez refuser ou révoquer l'accès au microphone à tout moment dans les réglages de votre appareil. Seule la
 fonction d'entraînement à la prononciation sera alors indisponible.
 
-## Synthèse vocale (Google Traduction)
+## Synthèse vocale
 
-Si un mot ou une expression de votre vocabulaire ne dispose pas de fichier audio fourni, l'Application peut en générer
-la prononciation grâce au service de synthèse vocale de Google Traduction. Dans ce cas, l'Application envoie
-**uniquement le mot ou l'expression et son code de langue** à Google (`translate.google.com`). L'audio reçu est stocké
-sur votre appareil afin que la même requête ne soit pas répétée.
+Si un mot ou une expression de votre vocabulaire ne dispose pas de fichier audio fourni,
+l'Application peut en générer la prononciation grâce à un service de synthèse vocale hébergé sur un
+serveur externe. Dans ce cas, l'Application envoie **uniquement le mot ou l'expression et son code
+de langue** au serveur externe. L'audio reçu est stocké sur votre appareil afin que la même requête
+ne soit pas répétée.
 
-Comme pour toute requête sur Internet, Google reçoit des informations techniques telles que l'adresse IP de votre
-appareil. Ces données sont traitées par Google conformément aux
-[Règles de confidentialité de Google](https://policies.google.com/privacy?hl=fr). Aucune autre information provenant de
-l'Application n'est envoyée avec ces requêtes. Si vous préférez ne pas utiliser ce service, gardez votre appareil hors
-ligne pendant l'apprentissage ou utilisez un vocabulaire qui comprend déjà des fichiers audio.
+Comme pour toute requête sur Internet, le serveur externe reçoit des informations techniques telles
+que l'adresse IP de votre appareil, qui sont traitées conformément à la politique de confidentialité
+de son exploitant. Aucune autre information provenant de l'Application n'est envoyée avec ces
+requêtes. Si vous préférez ne pas utiliser ce service, gardez votre appareil hors ligne pendant
+l'apprentissage ou utilisez un vocabulaire qui comprend déjà des fichiers audio.
+
+## Traduction
+
+Lorsque vous touchez deux fois un mot ou sélectionnez une expression pendant la lecture,
+l'Application peut la traduire grâce à un service de traduction hébergé sur un serveur externe. Dans
+ce cas, l'Application envoie **uniquement le mot ou l'expression sélectionné et les codes des
+langues source et cible** au serveur externe. La traduction s'affiche à l'écran et n'est enregistrée
+sur votre appareil que si vous l'ajoutez à votre dictionnaire.
+
+Comme pour toute requête sur Internet, le serveur externe reçoit des informations techniques telles
+que l'adresse IP de votre appareil, qui sont traitées conformément à la politique de confidentialité
+de son exploitant. Aucune autre information provenant de l'Application, y compris le reste du texte
+que vous lisez, n'est envoyée avec ces requêtes. Si vous préférez ne pas utiliser ce service, ne
+demandez pas de traduction ou gardez votre appareil hors ligne pendant la lecture.
 
 ## Stockage et sécurité des données
 
@@ -60,7 +75,7 @@ l'Application.
 L'Application ne demande que les autorisations nécessaires à son fonctionnement :
 
 - **Microphone** : pour enregistrer votre voix lors de l'entraînement à la prononciation (voir ci-dessus).
-- **Internet** : pour générer l'audio de prononciation (voir ci-dessus).
+- **Internet** : pour générer l'audio de prononciation et traduire le texte sélectionné (voir ci-dessus).
 - **Stockage** (anciennes versions d'Android uniquement) : pour enregistrer et ouvrir les fichiers d'import/export que
   vous choisissez.
 
@@ -69,9 +84,10 @@ de votre appareil.
 
 ## Services tiers
 
-En dehors du service de synthèse vocale décrit ci-dessus, l'Application n'envoie aucune donnée à des tiers.
-L'Application peut contenir des liens vers des pages ou services externes qui ne sont pas exploités par nous. Nous vous
-encourageons à consulter les politiques de confidentialité de tout service tiers auquel vous accédez via l'Application.
+En dehors des services de synthèse vocale et de traduction décrits ci-dessus, l'Application n'envoie
+aucune donnée à des tiers. L'Application peut contenir des liens vers des pages ou services externes
+qui ne sont pas exploités par nous. Nous vous encourageons à consulter les politiques de
+confidentialité de tout service tiers auquel vous accédez via l'Application.
 
 ## Confidentialité des enfants
 

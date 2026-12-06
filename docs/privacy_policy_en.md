@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: 2026-10-17
+Effective date: 2026-12-06
 
 Thank you for using Tlum, a language learning application developed by the terCAD team (the
 "App"). This Privacy Policy explains how the App handles your data and protects your privacy.
@@ -28,19 +28,31 @@ automatically the next time the App starts.
 You can deny or revoke microphone access at any time in your device settings. Only the
 pronunciation practice feature will be unavailable.
 
-## Text-to-Speech (Google Translate)
+## Text-to-Speech
 
 If a word or phrase in your vocabulary has no bundled audio file, the App can generate its
-pronunciation using the text-to-speech service of Google Translate. In that case, the App
-sends **only the word or phrase and its language code** to Google (`translate.google.com`).
+pronunciation using a text-to-speech service on an external server. In that case, the App
+sends **only the word or phrase and its language code** to the external server.
 The audio received is stored on your device so the same request is not repeated.
 
-As with any internet request, Google receives technical information such as your device's IP
-address. This data is processed by Google under the
-[Google Privacy Policy](https://policies.google.com/privacy).
+As with any internet request, the external server receives technical information such as your
+device's IP address, which is processed under the privacy policy of its operator.
 No other information from the App is sent with these requests. If you prefer not to use this
 service, keep your device offline while studying or use vocabulary that already includes
 audio files.
+
+## Translation
+
+When you double-tap a word or select a phrase while reading, the App can translate it using a
+translation service on an external server. In that case, the App sends **only the selected word or
+phrase and the codes of the source and target languages** to the external server. The translation is
+shown on your screen and is saved on your device only if you add it to your dictionary.
+
+As with any internet request, the external server receives technical information such as your
+device's IP address, which is processed under the privacy policy of its operator. No other
+information from the App, including the rest of the text you are reading, is sent with these
+requests. If you prefer not to use this service, do not request translations or keep your device
+offline while reading.
 
 ## Data Storage and Security
 
@@ -60,17 +72,17 @@ the App, by clearing the App's data in your device settings, or by uninstalling 
 The App requests only the permissions it needs to work:
 
 - **Microphone**: to record your voice for pronunciation practice (see above).
-- **Internet**: to generate pronunciation audio (see above).
+- **Internet**: to generate pronunciation audio and translate selected text (see above).
 - **Storage**: to save and open the import/export files you choose.
 
 The App does not use your camera, location, contacts or any other personal data on your device.
 
 ## Third-Party Services
 
-Apart from the text-to-speech service described above, the App does not send data to third
-parties. The App may contain links to external pages or services that are not operated by us.
-We encourage you to review the privacy policies of any third-party services you access
-through the App.
+Apart from the text-to-speech and translation services described above, the App does not send data
+to third parties. The App may contain links to external pages or services that are not operated by
+us. We encourage you to review the privacy policies of any third-party services you access through
+the App.
 
 ## Children's Privacy
 

@@ -1,6 +1,6 @@
 # Política de privacidad
 
-Fecha de entrada en vigor: 2026-10-17
+Fecha de entrada en vigor: 2026-12-06
 
 Gracias por utilizar Tlum, una aplicación de aprendizaje de idiomas desarrollada por el equipo de
 terCAD (la «Aplicación»). La presente Política de privacidad explica cómo trata la Aplicación sus
@@ -29,19 +29,33 @@ automáticamente la próxima vez que se inicia la Aplicación.
 Puede denegar o revocar el acceso al micrófono en cualquier momento desde los ajustes de su
 dispositivo. Únicamente la función de práctica de pronunciación dejará de estar disponible.
 
-## Conversión de texto a voz (Google Translate)
+## Conversión de texto a voz
 
 Si una palabra o frase de su vocabulario no dispone de un archivo de audio incluido, la Aplicación
-puede generar su pronunciación mediante el servicio de conversión de texto a voz de Google
-Translate. En ese caso, la Aplicación envía **únicamente la palabra o frase y su código de
-idioma** a Google (`translate.google.com`). El audio recibido se almacena en su dispositivo para
-que no se repita la misma solicitud.
+puede generar su pronunciación mediante un servicio de conversión de texto a voz en un servidor
+externo. En ese caso, la Aplicación envía **únicamente la palabra o frase y su código de idioma** al
+servidor externo. El audio recibido se almacena en su dispositivo para que no se repita la misma
+solicitud.
 
-Como ocurre con cualquier solicitud a través de Internet, Google recibe información técnica, como
-la dirección IP de su dispositivo. Google trata estos datos de conformidad con la [Política de
-privacidad de Google](https://policies.google.com/privacy?hl=es). Con estas solicitudes no se envía
-ninguna otra información de la Aplicación. Si prefiere no utilizar este servicio, mantenga su
-dispositivo sin conexión mientras estudia o utilice vocabulario que ya incluya archivos de audio.
+Como ocurre con cualquier solicitud a través de Internet, el servidor externo recibe información
+técnica, como la dirección IP de su dispositivo, que se trata de conformidad con la política de
+privacidad de su operador. Con estas solicitudes no se envía ninguna otra información de la
+Aplicación. Si prefiere no utilizar este servicio, mantenga su dispositivo sin conexión mientras
+estudia o utilice vocabulario que ya incluya archivos de audio.
+
+## Traducción
+
+Cuando toca dos veces una palabra o selecciona una frase mientras lee, la Aplicación puede
+traducirla mediante un servicio de traducción en un servidor externo. En ese caso, la Aplicación
+envía **únicamente la palabra o frase seleccionada y los códigos de los idiomas de origen y de
+destino** al servidor externo. La traducción se muestra en su pantalla y solo se guarda en su
+dispositivo si la añade a su diccionario.
+
+Como ocurre con cualquier solicitud a través de Internet, el servidor externo recibe información
+técnica, como la dirección IP de su dispositivo, que se trata de conformidad con la política de
+privacidad de su operador. Con estas solicitudes no se envía ninguna otra información de la
+Aplicación, tampoco el resto del texto que está leyendo. Si prefiere no utilizar este servicio, no
+solicite traducciones o mantenga su dispositivo sin conexión mientras lee.
 
 ## Almacenamiento y seguridad de los datos
 
@@ -63,7 +77,7 @@ desinstalando la Aplicación.
 La Aplicación solicita únicamente los permisos que necesita para funcionar:
 
 - **Micrófono**: para grabar su voz para la práctica de pronunciación (véase más arriba).
-- **Internet**: para generar el audio de pronunciación (véase más arriba).
+- **Internet**: para generar el audio de pronunciación y traducir el texto seleccionado (véase más arriba).
 - **Almacenamiento** (solo en versiones antiguas de Android): para guardar y abrir los archivos de importación/exportación que usted
   elija.
 
@@ -72,10 +86,10 @@ dispositivo.
 
 ## Servicios de terceros
 
-Aparte del servicio de conversión de texto a voz descrito anteriormente, la Aplicación no envía
-datos a terceros. La Aplicación puede contener enlaces a páginas o servicios externos que no son
-operados por nosotros. Le recomendamos que revise las políticas de privacidad de cualquier
-servicio de terceros al que acceda a través de la Aplicación.
+Aparte de los servicios de conversión de texto a voz y de traducción descritos anteriormente, la
+Aplicación no envía datos a terceros. La Aplicación puede contener enlaces a páginas o servicios
+externos que no son operados por nosotros. Le recomendamos que revise las políticas de privacidad de
+cualquier servicio de terceros al que acceda a través de la Aplicación.
 
 ## Privacidad de los menores
 

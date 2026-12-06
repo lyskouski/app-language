@@ -1,6 +1,6 @@
 # Maxfiylik siyosati
 
-Kuchga kirish sanasi: 2026-10-17
+Kuchga kirish sanasi: 2026-12-06
 
 terCAD jamoasi tomonidan ishlab chiqilgan til oʻrganish ilovasi Tlum’dan (“Ilova”)
 foydalanayotganingiz uchun tashakkur. Ushbu Maxfiylik siyosati Ilova maʼlumotlaringizga qanday
@@ -29,20 +29,31 @@ ishga tushirilganda avtomatik ravishda oʻchiriladi.
 Siz istalgan vaqtda qurilma sozlamalarida mikrofonga ruxsat berishni rad etishingiz yoki uni bekor
 qilishingiz mumkin. Bunda faqat talaffuz mashqi funksiyasi ishlamay qoladi.
 
-## Matnni nutqqa aylantirish (Google Translate)
+## Matnni nutqqa aylantirish
 
 Agar lugʻatingizdagi soʻz yoki ibora uchun Ilova bilan birga keladigan audio fayl boʻlmasa, Ilova
-uning talaffuzini Google Translate’ning matnni nutqqa aylantirish xizmati yordamida yaratishi
-mumkin. Bunday holda Ilova Google’ga (`translate.google.com`) **faqat soʻz yoki iborani va uning
-til kodini** yuboradi. Olingan audio xuddi shu soʻrov takrorlanmasligi uchun qurilmangizda
-saqlanadi.
+uning talaffuzini tashqi serverdagi matnni nutqqa aylantirish xizmati yordamida yaratishi mumkin.
+Bunday holda Ilova tashqi serverga **faqat soʻz yoki iborani va uning til kodini** yuboradi. Olingan
+audio xuddi shu soʻrov takrorlanmasligi uchun qurilmangizda saqlanadi.
 
-Har qanday internet soʻrovida boʻlgani kabi, Google qurilmangizning IP manzili kabi texnik
-maʼlumotlarni oladi. Ushbu maʼlumotlar Google tomonidan [Google Maxfiylik
-siyosati](https://policies.google.com/privacy?hl=uz) asosida qayta ishlanadi. Ushbu soʻrovlar bilan
-birga Ilovadan boshqa hech qanday maʼlumot yuborilmaydi. Agar bu xizmatdan foydalanishni
-istamasangiz, oʻqish vaqtida qurilmangizni oflayn holatda saqlang yoki allaqachon audio fayllarni
-oʻz ichiga olgan lugʻatdan foydalaning.
+Har qanday internet soʻrovida boʻlgani kabi, tashqi server qurilmangizning IP manzili kabi texnik
+maʼlumotlarni oladi va ular uning operatori maxfiylik siyosati asosida qayta ishlanadi. Ushbu
+soʻrovlar bilan birga Ilovadan boshqa hech qanday maʼlumot yuborilmaydi. Agar bu xizmatdan
+foydalanishni istamasangiz, oʻqish vaqtida qurilmangizni oflayn holatda saqlang yoki allaqachon
+audio fayllarni oʻz ichiga olgan lugʻatdan foydalaning.
+
+## Tarjima
+
+Oʻqish vaqtida soʻzga ikki marta bossangiz yoki iborani belgilasangiz, Ilova uni tashqi serverdagi
+tarjima xizmati yordamida tarjima qilishi mumkin. Bunday holda Ilova tashqi serverga **faqat
+belgilangan soʻz yoki iborani hamda manba va maqsad tillarning kodlarini** yuboradi. Tarjima
+ekraningizda koʻrsatiladi va faqat uni lugʻatingizga qoʻshsangiz qurilmangizda saqlanadi.
+
+Har qanday internet soʻrovida boʻlgani kabi, tashqi server qurilmangizning IP manzili kabi texnik
+maʼlumotlarni oladi va ular uning operatori maxfiylik siyosati asosida qayta ishlanadi. Ushbu
+soʻrovlar bilan birga Ilovadan boshqa hech qanday maʼlumot, jumladan siz oʻqiyotgan matnning qolgan
+qismi yuborilmaydi. Agar bu xizmatdan foydalanishni istamasangiz, tarjima soʻramang yoki oʻqish
+vaqtida qurilmangizni oflayn holatda saqlang.
 
 ## Maʼlumotlarni saqlash va xavfsizlik
 
@@ -64,7 +75,7 @@ maʼlumotlaringizni oʻchirishingiz mumkin.
 Ilova faqat ishlashi uchun zarur boʻlgan ruxsatnomalarni soʻraydi:
 
 - **Mikrofon**: talaffuz mashqi uchun ovozingizni yozib olish maqsadida (yuqoriga qarang).
-- **Internet**: talaffuz audiosini yaratish maqsadida (yuqoriga qarang).
+- **Internet**: talaffuz audiosini yaratish va belgilangan matnni tarjima qilish maqsadida (yuqoriga qarang).
 - **Xotira** (faqat Androidning eski versiyalarida): siz tanlagan import/eksport fayllarini saqlash va ochish maqsadida.
 
 Ilova qurilmangizdagi kamera, joylashuv, kontaktlar yoki boshqa hech qanday shaxsiy maʼlumotlardan
@@ -72,10 +83,10 @@ foydalanmaydi.
 
 ## Uchinchi tomon xizmatlari
 
-Yuqorida tavsiflangan matnni nutqqa aylantirish xizmatidan tashqari, Ilova uchinchi tomonlarga
-maʼlumot yubormaydi. Ilovada biz tomonidan boshqarilmaydigan tashqi sahifalar yoki xizmatlarga
-havolalar boʻlishi mumkin. Ilova orqali foydalanadigan har qanday uchinchi tomon xizmatlarining
-maxfiylik siyosatlari bilan tanishib chiqishingizni tavsiya qilamiz.
+Yuqorida tavsiflangan matnni nutqqa aylantirish va tarjima xizmatlaridan tashqari, Ilova uchinchi
+tomonlarga maʼlumot yubormaydi. Ilovada biz tomonidan boshqarilmaydigan tashqi sahifalar yoki
+xizmatlarga havolalar boʻlishi mumkin. Ilova orqali foydalanadigan har qanday uchinchi tomon
+xizmatlarining maxfiylik siyosatlari bilan tanishib chiqishingizni tavsiya qilamiz.
 
 ## Bolalar maxfiyligi
 

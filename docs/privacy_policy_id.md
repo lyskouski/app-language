@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-Tanggal berlaku: 2026-10-17
+Tanggal berlaku: 2026-12-06
 
 Terima kasih telah menggunakan Tlum, aplikasi pembelajaran bahasa yang dikembangkan oleh tim
 terCAD (“Aplikasi”). Kebijakan Privasi ini menjelaskan cara Aplikasi menangani data Anda dan
@@ -28,20 +28,32 @@ saat Aplikasi dijalankan berikutnya.
 Anda dapat menolak atau mencabut akses mikrofon kapan saja di pengaturan perangkat Anda. Hanya
 fitur latihan pengucapan yang tidak akan tersedia.
 
-## Teks ke Ucapan (Google Translate)
+## Teks ke Ucapan
 
 Jika suatu kata atau frasa dalam kosakata Anda tidak memiliki file audio bawaan, Aplikasi dapat
-menghasilkan pengucapannya menggunakan layanan teks ke ucapan dari Google Translate. Dalam hal
-ini, Aplikasi mengirimkan **hanya kata atau frasa tersebut beserta kode bahasanya** ke Google
-(`translate.google.com`). Audio yang diterima disimpan di perangkat Anda agar permintaan yang sama
-tidak diulang.
+menghasilkan pengucapannya menggunakan layanan teks ke ucapan di server eksternal. Dalam hal ini,
+Aplikasi mengirimkan **hanya kata atau frasa tersebut beserta kode bahasanya** ke server eksternal.
+Audio yang diterima disimpan di perangkat Anda agar permintaan yang sama tidak diulang.
 
-Seperti halnya setiap permintaan internet, Google menerima informasi teknis seperti alamat IP
-perangkat Anda. Data ini diproses oleh Google berdasarkan [Kebijakan Privasi
-Google](https://policies.google.com/privacy?hl=id). Tidak ada informasi lain dari Aplikasi yang
-dikirimkan bersama permintaan tersebut. Jika Anda memilih untuk tidak menggunakan layanan ini,
-biarkan perangkat Anda dalam keadaan offline selama belajar atau gunakan kosakata yang sudah
-menyertakan file audio.
+Seperti halnya setiap permintaan internet, server eksternal menerima informasi teknis seperti alamat
+IP perangkat Anda, yang diproses berdasarkan kebijakan privasi operatornya. Tidak ada informasi lain
+dari Aplikasi yang dikirimkan bersama permintaan tersebut. Jika Anda memilih untuk tidak menggunakan
+layanan ini, biarkan perangkat Anda dalam keadaan offline selama belajar atau gunakan kosakata yang
+sudah menyertakan file audio.
+
+## Terjemahan
+
+Saat Anda mengetuk dua kali sebuah kata atau memilih frasa ketika membaca, Aplikasi dapat
+menerjemahkannya menggunakan layanan terjemahan di server eksternal. Dalam hal ini, Aplikasi
+mengirimkan **hanya kata atau frasa yang dipilih beserta kode bahasa sumber dan bahasa target** ke
+server eksternal. Terjemahan ditampilkan di layar Anda dan hanya disimpan di perangkat Anda jika
+Anda menambahkannya ke kamus Anda.
+
+Seperti halnya setiap permintaan internet, server eksternal menerima informasi teknis seperti alamat
+IP perangkat Anda, yang diproses berdasarkan kebijakan privasi operatornya. Tidak ada informasi lain
+dari Aplikasi, termasuk sisa teks yang sedang Anda baca, yang dikirimkan bersama permintaan
+tersebut. Jika Anda memilih untuk tidak menggunakan layanan ini, jangan meminta terjemahan atau
+biarkan perangkat Anda dalam keadaan offline selama membaca.
 
 ## Penyimpanan dan Keamanan Data
 
@@ -63,16 +75,16 @@ pemasangan Aplikasi.
 Aplikasi hanya meminta izin yang diperlukan agar dapat berfungsi:
 
 - **Mikrofon**: untuk merekam suara Anda untuk latihan pengucapan (lihat di atas).
-- **Internet**: untuk menghasilkan audio pengucapan (lihat di atas).
+- **Internet**: untuk menghasilkan audio pengucapan dan menerjemahkan teks yang dipilih (lihat di atas).
 - **Penyimpanan** (hanya versi Android lama): untuk menyimpan dan membuka file impor/ekspor yang Anda pilih.
 
 Aplikasi tidak menggunakan kamera, lokasi, kontak, atau data pribadi lainnya di perangkat Anda.
 
 ## Layanan Pihak Ketiga
 
-Selain layanan teks ke ucapan yang dijelaskan di atas, Aplikasi tidak mengirimkan data kepada
-pihak ketiga. Aplikasi mungkin berisi tautan ke halaman atau layanan eksternal yang tidak
-dioperasikan oleh kami. Kami menganjurkan Anda untuk meninjau kebijakan privasi dari setiap
+Selain layanan teks ke ucapan dan terjemahan yang dijelaskan di atas, Aplikasi tidak mengirimkan
+data kepada pihak ketiga. Aplikasi mungkin berisi tautan ke halaman atau layanan eksternal yang
+tidak dioperasikan oleh kami. Kami menganjurkan Anda untuk meninjau kebijakan privasi dari setiap
 layanan pihak ketiga yang Anda akses melalui Aplikasi.
 
 ## Privasi Anak-Anak

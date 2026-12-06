@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-Gültig ab: 2026-10-17
+Gültig ab: 2026-12-06
 
 Vielen Dank, dass Sie Tlum verwenden, eine Sprachlern-Anwendung des terCAD-Teams (die „App“). Diese
 Datenschutzerklärung erläutert, wie die App mit Ihren Daten umgeht und Ihre Privatsphäre schützt. Wir verpflichten uns,
@@ -26,17 +26,33 @@ gelöscht.
 Sie können den Mikrofonzugriff jederzeit in den Einstellungen Ihres Geräts verweigern oder widerrufen. Nur die Funktion
 zum Aussprachetraining ist dann nicht verfügbar.
 
-## Sprachausgabe (Google Übersetzer)
+## Sprachausgabe
 
-Wenn für ein Wort oder eine Wendung in Ihrem Wortschatz keine mitgelieferte Audiodatei vorhanden ist, kann die App die
-Aussprache mit der Sprachausgabe von Google Übersetzer erzeugen. In diesem Fall sendet die App **ausschließlich das Wort
-bzw. die Wendung und den Sprachcode** an Google (`translate.google.com`). Die empfangene Audiodatei wird auf Ihrem Gerät
-gespeichert, damit dieselbe Anfrage nicht erneut gestellt wird.
+Wenn für ein Wort oder eine Wendung in Ihrem Wortschatz keine mitgelieferte Audiodatei vorhanden
+ist, kann die App die Aussprache mit einem Sprachausgabedienst auf einem externen Server erzeugen.
+In diesem Fall sendet die App **ausschließlich das Wort bzw. die Wendung und den Sprachcode** an den
+externen Server. Die empfangene Audiodatei wird auf Ihrem Gerät gespeichert, damit dieselbe Anfrage
+nicht erneut gestellt wird.
 
-Wie bei jeder Internetanfrage erhält Google technische Informationen wie die IP-Adresse Ihres Geräts. Diese Daten werden
-von Google gemäß der [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de) verarbeitet. Mit
-diesen Anfragen werden keine weiteren Informationen aus der App übermittelt. Wenn Sie diesen Dienst nicht nutzen möchten,
-lassen Sie Ihr Gerät beim Lernen offline oder verwenden Sie Wortschatz, der bereits Audiodateien enthält.
+Wie bei jeder Internetanfrage erhält der externe Server technische Informationen wie die IP-Adresse
+Ihres Geräts, die gemäß der Datenschutzerklärung seines Betreibers verarbeitet werden. Mit diesen
+Anfragen werden keine weiteren Informationen aus der App übermittelt. Wenn Sie diesen Dienst nicht
+nutzen möchten, lassen Sie Ihr Gerät beim Lernen offline oder verwenden Sie Wortschatz, der bereits
+Audiodateien enthält.
+
+## Übersetzung
+
+Wenn Sie beim Lesen doppelt auf ein Wort tippen oder eine Wendung markieren, kann die App sie mit
+einem Übersetzungsdienst auf einem externen Server übersetzen. In diesem Fall sendet die App
+**ausschließlich das markierte Wort bzw. die markierte Wendung und die Codes der Ausgangs- und
+Zielsprache** an den externen Server. Die Übersetzung wird auf Ihrem Bildschirm angezeigt und nur
+dann auf Ihrem Gerät gespeichert, wenn Sie sie Ihrem Wörterbuch hinzufügen.
+
+Wie bei jeder Internetanfrage erhält der externe Server technische Informationen wie die IP-Adresse
+Ihres Geräts, die gemäß der Datenschutzerklärung seines Betreibers verarbeitet werden. Mit diesen
+Anfragen werden keine weiteren Informationen aus der App übermittelt, auch nicht der restliche Text,
+den Sie lesen. Wenn Sie diesen Dienst nicht nutzen möchten, fordern Sie keine Übersetzungen an oder
+lassen Sie Ihr Gerät beim Lesen offline.
 
 ## Datenspeicherung und Sicherheit
 
@@ -56,7 +72,7 @@ der App in den Einstellungen Ihres Geräts löschen oder die App deinstallieren.
 Die App fordert nur die Berechtigungen an, die sie für ihre Funktion benötigt:
 
 - **Mikrofon**: zur Aufnahme Ihrer Stimme für das Aussprachetraining (siehe oben).
-- **Internet**: zur Erzeugung von Aussprache-Audio (siehe oben).
+- **Internet**: zur Erzeugung von Aussprache-Audio und zur Übersetzung markierter Textstellen (siehe oben).
 - **Speicher** (nur ältere Android-Versionen): zum Speichern und Öffnen der von Ihnen gewählten Import-/Exportdateien.
 
 Die App verwendet weder Ihre Kamera noch Ihren Standort, Ihre Kontakte oder andere personenbezogene Daten auf Ihrem
@@ -64,9 +80,10 @@ Gerät.
 
 ## Dienste Dritter
 
-Abgesehen von der oben beschriebenen Sprachausgabe übermittelt die App keine Daten an Dritte. Die App kann Links zu
-externen Seiten oder Diensten enthalten, die nicht von uns betrieben werden. Wir empfehlen Ihnen, die
-Datenschutzerklärungen aller Dienste Dritter zu lesen, die Sie über die App aufrufen.
+Abgesehen von der oben beschriebenen Sprachausgabe und dem Übersetzungsdienst übermittelt die App
+keine Daten an Dritte. Die App kann Links zu externen Seiten oder Diensten enthalten, die nicht von
+uns betrieben werden. Wir empfehlen Ihnen, die Datenschutzerklärungen aller Dienste Dritter zu
+lesen, die Sie über die App aufrufen.
 
 ## Datenschutz für Kinder
 

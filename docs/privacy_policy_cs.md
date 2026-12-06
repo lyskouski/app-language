@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů
 
-Datum účinnosti: 2026-10-17
+Datum účinnosti: 2026-12-06
 
 Děkujeme, že používáte Tlum, aplikaci pro výuku jazyků vyvinutou týmem terCAD (dále jen
 „Aplikace“). Tyto Zásady ochrany osobních údajů vysvětlují, jak Aplikace nakládá s vašimi údaji a
@@ -28,19 +28,31 @@ při příštím spuštění Aplikace.
 Přístup k mikrofonu můžete kdykoli odepřít nebo odvolat v nastavení svého zařízení. Nedostupná
 bude pouze funkce nácviku výslovnosti.
 
-## Převod textu na řeč (Google Translate)
+## Převod textu na řeč
 
 Pokud pro slovo nebo frázi ve vaší slovní zásobě není k dispozici přiložený zvukový soubor, může
-Aplikace vygenerovat jeho výslovnost pomocí služby převodu textu na řeč Google Translate. V
-takovém případě Aplikace odesílá společnosti Google (`translate.google.com`) **pouze dané slovo
-nebo frázi a kód jazyka**. Přijatý zvukový záznam se uloží ve vašem zařízení, aby se stejný
-požadavek neopakoval.
+Aplikace vygenerovat jeho výslovnost pomocí služby převodu textu na řeč na externím serveru. V
+takovém případě Aplikace odesílá na externí server **pouze dané slovo nebo frázi a kód jazyka**.
+Přijatý zvukový záznam se uloží ve vašem zařízení, aby se stejný požadavek neopakoval.
 
-Stejně jako u každého internetového požadavku obdrží Google technické informace, jako je IP adresa
-vašeho zařízení. Tyto údaje zpracovává Google v souladu se [Zásadami ochrany soukromí
-Google](https://policies.google.com/privacy?hl=cs). S těmito požadavky nejsou z Aplikace odesílány žádné
-další informace. Pokud tuto službu nechcete používat, ponechte zařízení během studia offline nebo
-používejte slovní zásobu, která již zvukové soubory obsahuje.
+Stejně jako u každého internetového požadavku obdrží externí server technické informace, jako je IP
+adresa vašeho zařízení, které se zpracovávají v souladu se zásadami ochrany soukromí jeho
+provozovatele. S těmito požadavky nejsou z Aplikace odesílány žádné další informace. Pokud tuto
+službu nechcete používat, ponechte zařízení během studia offline nebo používejte slovní zásobu,
+která již zvukové soubory obsahuje.
+
+## Překlad
+
+Když při čtení dvakrát klepnete na slovo nebo označíte frázi, může je Aplikace přeložit pomocí
+překladatelské služby na externím serveru. V takovém případě Aplikace odesílá na externí server
+**pouze označené slovo nebo frázi a kódy zdrojového a cílového jazyka**. Překlad se zobrazí na
+obrazovce a do vašeho zařízení se uloží pouze tehdy, když jej přidáte do svého slovníku.
+
+Stejně jako u každého internetového požadavku obdrží externí server technické informace, jako je IP
+adresa vašeho zařízení, které se zpracovávají v souladu se zásadami ochrany soukromí jeho
+provozovatele. S těmito požadavky nejsou z Aplikace odesílány žádné další informace, ani zbytek
+textu, který čtete. Pokud tuto službu nechcete používat, nežádejte o překlad nebo mějte zařízení
+během čtení offline.
 
 ## Ukládání a zabezpečení údajů
 
@@ -61,15 +73,15 @@ vymazáním dat Aplikace v nastavení zařízení nebo odinstalováním Aplikace
 Aplikace požaduje pouze oprávnění nezbytná pro svou činnost:
 
 - **Mikrofon**: k nahrávání vašeho hlasu při nácviku výslovnosti (viz výše).
-- **Internet**: ke generování zvukových záznamů výslovnosti (viz výše).
+- **Internet**: ke generování zvukových záznamů výslovnosti a k překladu označeného textu (viz výše).
 - **Úložiště** (pouze starší verze Androidu): k ukládání a otevírání vámi zvolených souborů pro import/export.
 
 Aplikace nepoužívá fotoaparát, polohu, kontakty ani žádné jiné osobní údaje ve vašem zařízení.
 
 ## Služby třetích stran
 
-Kromě výše popsané služby převodu textu na řeč Aplikace neodesílá údaje třetím stranám. Aplikace
-může obsahovat odkazy na externí stránky nebo služby, které neprovozujeme. Doporučujeme vám
+Kromě výše popsaných služeb převodu textu na řeč a překladu Aplikace neodesílá údaje třetím stranám.
+Aplikace může obsahovat odkazy na externí stránky nebo služby, které neprovozujeme. Doporučujeme vám
 seznámit se se zásadami ochrany osobních údajů všech služeb třetích stran, k nimž prostřednictvím
 Aplikace přistupujete.
 

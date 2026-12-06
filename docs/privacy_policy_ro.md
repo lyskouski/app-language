@@ -1,6 +1,6 @@
 # Politica de confidențialitate
 
-Data intrării în vigoare: 2026-10-17
+Data intrării în vigoare: 2026-12-06
 
 Vă mulțumim că utilizați Tlum, o aplicație pentru învățarea limbilor străine dezvoltată de echipa
 terCAD („Aplicația”). Prezenta Politică de confidențialitate explică modul în care Aplicația
@@ -29,20 +29,33 @@ partajate. Înregistrările temporare sunt șterse automat la următoarea pornir
 Puteți refuza sau revoca oricând accesul la microfon din setările dispozitivului. Doar funcția de
 exersare a pronunției va deveni indisponibilă.
 
-## Conversia textului în vorbire (Google Translate)
+## Conversia textului în vorbire
 
-Dacă un cuvânt sau o expresie din vocabularul dumneavoastră nu are un fișier audio inclus,
-Aplicația poate genera pronunția acestuia folosind serviciul de conversie a textului în vorbire al
-Google Translate. În acest caz, Aplicația trimite către Google (`translate.google.com`) **numai
-cuvântul sau expresia și codul limbii**. Fișierul audio primit este stocat pe dispozitivul
-dumneavoastră, astfel încât aceeași solicitare să nu fie repetată.
+Dacă un cuvânt sau o expresie din vocabularul dumneavoastră nu are un fișier audio inclus, Aplicația
+poate genera pronunția acestuia folosind un serviciu de conversie a textului în vorbire de pe un
+server extern. În acest caz, Aplicația trimite către serverul extern **numai cuvântul sau expresia
+și codul limbii**. Fișierul audio primit este stocat pe dispozitivul dumneavoastră, astfel încât
+aceeași solicitare să nu fie repetată.
 
-Ca în cazul oricărei solicitări prin internet, Google primește informații tehnice, cum ar fi
-adresa IP a dispozitivului dumneavoastră. Aceste date sunt prelucrate de Google în conformitate cu
-[Politica de confidențialitate Google](https://policies.google.com/privacy?hl=ro). Nicio altă informație
-din Aplicație nu este trimisă împreună cu aceste solicitări. Dacă preferați să nu utilizați acest
-serviciu, păstrați dispozitivul offline în timp ce studiați sau utilizați un vocabular care
-include deja fișiere audio.
+Ca în cazul oricărei solicitări prin internet, serverul extern primește informații tehnice, cum ar
+fi adresa IP a dispozitivului dumneavoastră, care sunt prelucrate în conformitate cu politica de
+confidențialitate a operatorului său. Nicio altă informație din Aplicație nu este trimisă împreună
+cu aceste solicitări. Dacă preferați să nu utilizați acest serviciu, păstrați dispozitivul offline
+în timp ce studiați sau utilizați un vocabular care include deja fișiere audio.
+
+## Traducere
+
+Când atingeți de două ori un cuvânt sau selectați o expresie în timpul lecturii, Aplicația o poate
+traduce folosind un serviciu de traducere de pe un server extern. În acest caz, Aplicația trimite
+către serverul extern **numai cuvântul sau expresia selectată și codurile limbii sursă și ale limbii
+țintă**. Traducerea este afișată pe ecran și este stocată pe dispozitivul dumneavoastră numai dacă o
+adăugați în dicționarul dumneavoastră.
+
+Ca în cazul oricărei solicitări prin internet, serverul extern primește informații tehnice, cum ar
+fi adresa IP a dispozitivului dumneavoastră, care sunt prelucrate în conformitate cu politica de
+confidențialitate a operatorului său. Nicio altă informație din Aplicație, inclusiv restul textului
+pe care îl citiți, nu este trimisă împreună cu aceste solicitări. Dacă preferați să nu utilizați
+acest serviciu, nu solicitați traduceri sau păstrați dispozitivul offline în timpul lecturii.
 
 ## Stocarea și securitatea datelor
 
@@ -63,7 +76,7 @@ Aplicației, ștergând datele Aplicației din setările dispozitivului sau dezi
 Aplicația solicită numai permisiunile de care are nevoie pentru a funcționa:
 
 - **Microfon**: pentru a vă înregistra vocea în cadrul exersării pronunției (a se vedea mai sus).
-- **Internet**: pentru a genera fișiere audio de pronunție (a se vedea mai sus).
+- **Internet**: pentru a genera fișiere audio de pronunție și a traduce textul selectat (a se vedea mai sus).
 - **Stocare** (doar versiunile mai vechi de Android): pentru a salva și a deschide fișierele de import/export pe care le alegeți.
 
 Aplicația nu utilizează camera, locația, contactele sau alte date personale de pe dispozitivul
@@ -71,10 +84,10 @@ dumneavoastră.
 
 ## Servicii terțe
 
-Cu excepția serviciului de conversie a textului în vorbire descris mai sus, Aplicația nu trimite
-date către terți. Aplicația poate conține linkuri către pagini sau servicii externe care nu sunt
-operate de noi. Vă încurajăm să consultați politicile de confidențialitate ale oricăror servicii
-terțe pe care le accesați prin intermediul Aplicației.
+Cu excepția serviciilor de conversie a textului în vorbire și de traducere descrise mai sus,
+Aplicația nu trimite date către terți. Aplicația poate conține linkuri către pagini sau servicii
+externe care nu sunt operate de noi. Vă încurajăm să consultați politicile de confidențialitate ale
+oricăror servicii terțe pe care le accesați prin intermediul Aplicației.
 
 ## Confidențialitatea copiilor
 

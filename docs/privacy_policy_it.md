@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-Data di entrata in vigore: 2026-10-17
+Data di entrata in vigore: 2026-12-06
 
 Grazie per aver scelto Tlum, un'applicazione per l'apprendimento delle lingue sviluppata dal team
 terCAD (l'«App»). La presente Informativa sulla privacy spiega in che modo l'App tratta i Suoi
@@ -28,19 +28,33 @@ temporanee vengono eliminate automaticamente al successivo avvio dell'App.
 Può negare o revocare l'accesso al microfono in qualsiasi momento dalle impostazioni del Suo
 dispositivo. In tal caso, solo la funzione di esercitazione della pronuncia non sarà disponibile.
 
-## Sintesi vocale (Google Translate)
+## Sintesi vocale
 
 Se una parola o una frase del Suo vocabolario non dispone di un file audio incluso, l'App può
-generarne la pronuncia utilizzando il servizio di sintesi vocale di Google Translate. In tal caso,
-l'App invia a Google (`translate.google.com`) **esclusivamente la parola o la frase e il relativo
-codice della lingua**. L'audio ricevuto viene memorizzato sul Suo dispositivo, in modo che la
-stessa richiesta non venga ripetuta.
+generarne la pronuncia utilizzando un servizio di sintesi vocale su un server esterno. In tal caso,
+l'App invia al server esterno **esclusivamente la parola o la frase e il relativo codice della
+lingua**. L'audio ricevuto viene memorizzato sul Suo dispositivo, in modo che la stessa richiesta
+non venga ripetuta.
 
-Come per qualsiasi richiesta tramite Internet, Google riceve informazioni tecniche, come
-l'indirizzo IP del Suo dispositivo. Tali dati sono trattati da Google ai sensi delle [Norme sulla
-privacy di Google](https://policies.google.com/privacy?hl=it). Nessun'altra informazione dell'App viene
-inviata con queste richieste. Se preferisce non utilizzare questo servizio, mantenga il Suo
-dispositivo offline durante lo studio oppure utilizzi un vocabolario che includa già i file audio.
+Come per qualsiasi richiesta tramite Internet, il server esterno riceve informazioni tecniche, come
+l'indirizzo IP del Suo dispositivo, che sono trattate ai sensi dell'informativa sulla privacy del
+relativo gestore. Nessun'altra informazione dell'App viene inviata con queste richieste. Se
+preferisce non utilizzare questo servizio, mantenga il Suo dispositivo offline durante lo studio
+oppure utilizzi un vocabolario che includa già i file audio.
+
+## Traduzione
+
+Quando durante la lettura tocca due volte una parola o seleziona una frase, l'App può tradurla
+utilizzando un servizio di traduzione su un server esterno. In tal caso, l'App invia al server
+esterno **esclusivamente la parola o la frase selezionata e i codici della lingua di origine e di
+destinazione**. La traduzione viene mostrata sullo schermo ed è memorizzata sul Suo dispositivo solo
+se la aggiunge al Suo dizionario.
+
+Come per qualsiasi richiesta tramite Internet, il server esterno riceve informazioni tecniche, come
+l'indirizzo IP del Suo dispositivo, che sono trattate ai sensi dell'informativa sulla privacy del
+relativo gestore. Nessun'altra informazione dell'App, compreso il resto del testo che sta leggendo,
+viene inviata con queste richieste. Se preferisce non utilizzare questo servizio, non richieda
+traduzioni oppure mantenga il Suo dispositivo offline durante la lettura.
 
 ## Archiviazione e sicurezza dei dati
 
@@ -62,7 +76,7 @@ disinstallando l'App.
 L'App richiede esclusivamente le autorizzazioni necessarie al suo funzionamento:
 
 - **Microfono**: per registrare la Sua voce per l'esercitazione della pronuncia (vedere sopra).
-- **Internet**: per generare l'audio della pronuncia (vedere sopra).
+- **Internet**: per generare l'audio della pronuncia e tradurre il testo selezionato (vedere sopra).
 - **Archiviazione** (solo nelle versioni precedenti di Android): per salvare e aprire i file di importazione/esportazione da Lei scelti.
 
 L'App non utilizza la Sua fotocamera, la Sua posizione, i Suoi contatti né alcun altro dato
@@ -70,9 +84,10 @@ personale presente sul Suo dispositivo.
 
 ## Servizi di terze parti
 
-Ad eccezione del servizio di sintesi vocale sopra descritto, l'App non invia dati a terze parti.
-L'App può contenere link a pagine o servizi esterni non gestiti da noi. La invitiamo a consultare
-le informative sulla privacy di qualsiasi servizio di terze parti a cui accede tramite l'App.
+Ad eccezione dei servizi di sintesi vocale e di traduzione sopra descritti, l'App non invia dati a
+terze parti. L'App può contenere link a pagine o servizi esterni non gestiti da noi. La invitiamo a
+consultare le informative sulla privacy di qualsiasi servizio di terze parti a cui accede tramite
+l'App.
 
 ## Privacy dei minori
 

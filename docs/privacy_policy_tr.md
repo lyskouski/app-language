@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-Yürürlük tarihi: 2026-10-17
+Yürürlük tarihi: 2026-12-06
 
 terCAD ekibi tarafından geliştirilen bir dil öğrenme uygulaması olan Tlum'u (“Uygulama”)
 kullandığınız için teşekkür ederiz. Bu Gizlilik Politikası, Uygulamanın verilerinizi nasıl
@@ -28,19 +28,30 @@ otomatik olarak silinir.
 Mikrofon erişimini istediğiniz zaman cihaz ayarlarınızdan reddedebilir veya geri alabilirsiniz. Bu
 durumda yalnızca telaffuz alıştırması özelliği kullanılamaz hâle gelir.
 
-## Metin Okuma (Google Translate)
+## Metin Okuma
 
-Kelime dağarcığınızdaki bir kelime veya ifade için Uygulamayla birlikte gelen bir ses dosyası
-yoksa, Uygulama bunun telaffuzunu Google Translate'in metin okuma hizmetini kullanarak
-oluşturabilir. Bu durumda Uygulama, Google'a (`translate.google.com`) **yalnızca kelimeyi veya
-ifadeyi ve dil kodunu** gönderir. Alınan ses, aynı isteğin tekrarlanmaması için cihazınızda
-saklanır.
+Kelime dağarcığınızdaki bir kelime veya ifade için Uygulamayla birlikte gelen bir ses dosyası yoksa,
+Uygulama bunun telaffuzunu harici bir sunucudaki metin okuma hizmetini kullanarak oluşturabilir. Bu
+durumda Uygulama, harici sunucuya **yalnızca kelimeyi veya ifadeyi ve dil kodunu** gönderir. Alınan
+ses, aynı isteğin tekrarlanmaması için cihazınızda saklanır.
 
-Her internet isteğinde olduğu gibi Google, cihazınızın IP adresi gibi teknik bilgileri alır. Bu
-veriler Google tarafından [Google Gizlilik Politikası](https://policies.google.com/privacy?hl=tr)
-kapsamında işlenir. Bu isteklerle birlikte Uygulamadan başka hiçbir bilgi gönderilmez. Bu hizmeti
-kullanmamayı tercih ederseniz, çalışırken cihazınızı çevrimdışı tutun veya halihazırda ses
-dosyaları içeren kelime dağarcığı kullanın.
+Her internet isteğinde olduğu gibi harici sunucu, cihazınızın IP adresi gibi teknik bilgileri alır
+ve bu bilgiler sunucuyu işleten tarafın gizlilik politikası kapsamında işlenir. Bu isteklerle
+birlikte Uygulamadan başka hiçbir bilgi gönderilmez. Bu hizmeti kullanmamayı tercih ederseniz,
+çalışırken cihazınızı çevrimdışı tutun veya halihazırda ses dosyaları içeren kelime dağarcığı
+kullanın.
+
+## Çeviri
+
+Okurken bir kelimeye çift dokunduğunuzda veya bir ifade seçtiğinizde, Uygulama bunu harici bir
+sunucudaki çeviri hizmetini kullanarak çevirebilir. Bu durumda Uygulama, harici sunucuya **yalnızca
+seçilen kelimeyi veya ifadeyi ve kaynak ile hedef dillerin kodlarını** gönderir. Çeviri ekranınızda
+gösterilir ve yalnızca sözlüğünüze eklerseniz cihazınızda saklanır.
+
+Her internet isteğinde olduğu gibi harici sunucu, cihazınızın IP adresi gibi teknik bilgileri alır
+ve bu bilgiler sunucuyu işleten tarafın gizlilik politikası kapsamında işlenir. Okuduğunuz metnin
+geri kalanı da dahil olmak üzere, bu isteklerle birlikte Uygulamadan başka hiçbir bilgi gönderilmez.
+Bu hizmeti kullanmamayı tercih ederseniz, çeviri istemeyin veya okurken cihazınızı çevrimdışı tutun.
 
 ## Veri Depolama ve Güvenlik
 
@@ -62,7 +73,7 @@ silebilirsiniz.
 Uygulama yalnızca çalışması için gerekli olan izinleri ister:
 
 - **Mikrofon**: telaffuz alıştırması için sesinizi kaydetmek amacıyla (yukarıya bakınız).
-- **İnternet**: telaffuz sesi oluşturmak amacıyla (yukarıya bakınız).
+- **İnternet**: telaffuz sesi oluşturmak ve seçilen metni çevirmek amacıyla (yukarıya bakınız).
 - **Depolama** (yalnızca eski Android sürümlerinde): seçtiğiniz içe/dışa aktarma dosyalarını kaydetmek ve açmak amacıyla.
 
 Uygulama, cihazınızdaki kameranızı, konumunuzu, kişilerinizi veya diğer kişisel verilerinizi
@@ -70,9 +81,10 @@ kullanmaz.
 
 ## Üçüncü Taraf Hizmetleri
 
-Yukarıda açıklanan metin okuma hizmeti dışında Uygulama üçüncü taraflara veri göndermez. Uygulama,
-tarafımızca işletilmeyen harici sayfalara veya hizmetlere bağlantılar içerebilir. Uygulama
-aracılığıyla eriştiğiniz üçüncü taraf hizmetlerinin gizlilik politikalarını incelemenizi öneririz.
+Yukarıda açıklanan metin okuma ve çeviri hizmetleri dışında Uygulama üçüncü taraflara veri
+göndermez. Uygulama, tarafımızca işletilmeyen harici sayfalara veya hizmetlere bağlantılar
+içerebilir. Uygulama aracılığıyla eriştiğiniz üçüncü taraf hizmetlerinin gizlilik politikalarını
+incelemenizi öneririz.
 
 ## Çocukların Gizliliği
 

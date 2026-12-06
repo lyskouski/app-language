@@ -1,6 +1,6 @@
 # Polityka prywatności
 
-Data wejścia w życie: 2026-10-17
+Data wejścia w życie: 2026-12-06
 
 Dziękujemy za korzystanie z Tlum – aplikacji do nauki języków stworzonej przez zespół terCAD („Aplikacja”). Niniejsza
 Polityka prywatności wyjaśnia, w jaki sposób Aplikacja postępuje z Twoimi danymi i chroni Twoją prywatność. Zobowiązujemy
@@ -25,18 +25,32 @@ wysyłane ani udostępniane. Tymczasowe nagrania są automatycznie usuwane przy 
 W każdej chwili możesz odmówić dostępu do mikrofonu lub go cofnąć w ustawieniach urządzenia. Niedostępna będzie wtedy
 jedynie funkcja ćwiczenia wymowy.
 
-## Synteza mowy (Tłumacz Google)
+## Synteza mowy
 
-Jeśli dla słowa lub wyrażenia z Twojego słownictwa nie ma dołączonego pliku audio, Aplikacja może wygenerować jego wymowę
-za pomocą usługi syntezy mowy Tłumacza Google. W takim przypadku Aplikacja wysyła do Google (`translate.google.com`)
-**wyłącznie to słowo lub wyrażenie oraz kod języka**. Otrzymany plik audio jest zapisywany na Twoim urządzeniu, aby to
-samo zapytanie nie było powtarzane.
+Jeśli dla słowa lub wyrażenia z Twojego słownictwa nie ma dołączonego pliku audio, Aplikacja może
+wygenerować jego wymowę za pomocą usługi syntezy mowy na serwerze zewnętrznym. W takim przypadku
+Aplikacja wysyła do serwera zewnętrznego **wyłącznie to słowo lub wyrażenie oraz kod języka**.
+Otrzymany plik audio jest zapisywany na Twoim urządzeniu, aby to samo zapytanie nie było powtarzane.
 
-Jak w przypadku każdego zapytania internetowego, Google otrzymuje informacje techniczne, takie jak adres IP Twojego
-urządzenia. Dane te są przetwarzane przez Google zgodnie z
-[Polityką prywatności Google](https://policies.google.com/privacy?hl=pl). Wraz z tymi zapytaniami nie są przesyłane
-żadne inne informacje z Aplikacji. Jeśli nie chcesz korzystać z tej usługi, podczas nauki pozostaw urządzenie w trybie
-offline lub korzystaj ze słownictwa, które zawiera już pliki audio.
+Jak w przypadku każdego zapytania internetowego, serwer zewnętrzny otrzymuje informacje techniczne,
+takie jak adres IP Twojego urządzenia, które są przetwarzane zgodnie z polityką prywatności jego
+operatora. Wraz z tymi zapytaniami nie są przesyłane żadne inne informacje z Aplikacji. Jeśli nie
+chcesz korzystać z tej usługi, podczas nauki pozostaw urządzenie w trybie offline lub korzystaj ze
+słownictwa, które zawiera już pliki audio.
+
+## Tłumaczenie
+
+Gdy podczas czytania stukniesz dwukrotnie słowo lub zaznaczysz wyrażenie, Aplikacja może je
+przetłumaczyć za pomocą usługi tłumaczeniowej na serwerze zewnętrznym. W takim przypadku Aplikacja
+wysyła do serwera zewnętrznego **wyłącznie zaznaczone słowo lub wyrażenie oraz kody języka
+źródłowego i docelowego**. Tłumaczenie jest wyświetlane na ekranie i zapisywane na Twoim urządzeniu
+tylko wtedy, gdy dodasz je do swojego słownika.
+
+Jak w przypadku każdego zapytania internetowego, serwer zewnętrzny otrzymuje informacje techniczne,
+takie jak adres IP Twojego urządzenia, które są przetwarzane zgodnie z polityką prywatności jego
+operatora. Wraz z tymi zapytaniami nie są przesyłane żadne inne informacje z Aplikacji, w tym
+pozostała część czytanego tekstu. Jeśli nie chcesz korzystać z tej usługi, nie wysyłaj próśb o
+tłumaczenie lub pozostaw urządzenie w trybie offline podczas czytania.
 
 ## Przechowywanie i bezpieczeństwo danych
 
@@ -56,7 +70,7 @@ Aplikacji w ustawieniach urządzenia lub odinstalowując Aplikację.
 Aplikacja prosi wyłącznie o uprawnienia niezbędne do działania:
 
 - **Mikrofon**: do nagrywania Twojego głosu podczas ćwiczenia wymowy (patrz wyżej).
-- **Internet**: do generowania nagrań wymowy (patrz wyżej).
+- **Internet**: do generowania nagrań wymowy i tłumaczenia zaznaczonego tekstu (patrz wyżej).
 - **Pamięć** (tylko starsze wersje Androida): do zapisywania i otwierania wybranych przez Ciebie plików
   importu/eksportu.
 
@@ -64,9 +78,10 @@ Aplikacja nie korzysta z aparatu, lokalizacji, kontaktów ani żadnych innych da
 
 ## Usługi stron trzecich
 
-Poza opisaną wyżej usługą syntezy mowy Aplikacja nie przesyła danych stronom trzecim. Aplikacja może zawierać linki do
-zewnętrznych stron lub usług, które nie są przez nas prowadzone. Zachęcamy do zapoznania się z politykami prywatności
-wszelkich usług stron trzecich, z których korzystasz za pośrednictwem Aplikacji.
+Poza opisanymi wyżej usługami syntezy mowy i tłumaczenia Aplikacja nie przesyła danych stronom
+trzecim. Aplikacja może zawierać linki do zewnętrznych stron lub usług, które nie są przez nas
+prowadzone. Zachęcamy do zapoznania się z politykami prywatności wszelkich usług stron trzecich, z
+których korzystasz za pośrednictwem Aplikacji.
 
 ## Prywatność dzieci
 

@@ -1,6 +1,6 @@
 # Məxfilik Siyasəti
 
-Qüvvəyə minmə tarixi: 2026-10-17
+Qüvvəyə minmə tarixi: 2026-12-06
 
 terCAD komandası tərəfindən hazırlanmış dil öyrənmə tətbiqi olan Tlum-dan (“Tətbiq”) istifadə
 etdiyiniz üçün təşəkkür edirik. Bu Məxfilik Siyasəti Tətbiqin məlumatlarınızla necə davrandığını
@@ -29,18 +29,31 @@ avtomatik olaraq silinir.
 Siz istənilən vaxt cihazınızın parametrlərində mikrofona girişi rədd edə və ya ləğv edə
 bilərsiniz. Bu zaman yalnız tələffüz məşqi funksiyası əlçatan olmayacaq.
 
-## Mətnin nitqə çevrilməsi (Google Translate)
+## Mətnin nitqə çevrilməsi
 
 Lüğətinizdəki söz və ya ifadə üçün Tətbiqlə birlikdə gələn səs faylı yoxdursa, Tətbiq onun
-tələffüzünü Google Translate-in mətni nitqə çevirmə xidmətindən istifadə etməklə yarada bilər. Bu
-halda Tətbiq Google-a (`translate.google.com`) **yalnız söz və ya ifadəni və onun dil kodunu**
-göndərir. Alınan səs eyni sorğunun təkrarlanmaması üçün cihazınızda saxlanılır.
+tələffüzünü xarici serverdəki mətni nitqə çevirmə xidmətindən istifadə etməklə yarada bilər. Bu
+halda Tətbiq xarici serverə **yalnız söz və ya ifadəni və onun dil kodunu** göndərir. Alınan səs
+eyni sorğunun təkrarlanmaması üçün cihazınızda saxlanılır.
 
-Hər hansı internet sorğusunda olduğu kimi, Google cihazınızın IP ünvanı kimi texniki məlumatları
-alır. Bu məlumatlar Google tərəfindən [Google Məxfilik
-Siyasəti](https://policies.google.com/privacy?hl=az) əsasında emal olunur. Bu sorğularla birlikdə
-Tətbiqdən heç bir başqa məlumat göndərilmir. Bu xidmətdən istifadə etmək istəmirsinizsə, öyrənmə
-zamanı cihazınızı oflayn rejimdə saxlayın və ya artıq səs faylları olan lüğətdən istifadə edin.
+Hər hansı internet sorğusunda olduğu kimi, xarici server cihazınızın IP ünvanı kimi texniki
+məlumatları alır və bu məlumatlar onun operatorunun məxfilik siyasəti əsasında emal olunur. Bu
+sorğularla birlikdə Tətbiqdən heç bir başqa məlumat göndərilmir. Bu xidmətdən istifadə etmək
+istəmirsinizsə, öyrənmə zamanı cihazınızı oflayn rejimdə saxlayın və ya artıq səs faylları olan
+lüğətdən istifadə edin.
+
+## Tərcümə
+
+Oxu zamanı sözə iki dəfə toxunduqda və ya ifadəni seçdikdə, Tətbiq onu xarici serverdəki tərcümə
+xidmətindən istifadə etməklə tərcümə edə bilər. Bu halda Tətbiq xarici serverə **yalnız seçilmiş söz
+və ya ifadəni, həmçinin mənbə və hədəf dillərin kodlarını** göndərir. Tərcümə ekranınızda göstərilir
+və yalnız onu lüğətinizə əlavə etdikdə cihazınızda saxlanılır.
+
+Hər hansı internet sorğusunda olduğu kimi, xarici server cihazınızın IP ünvanı kimi texniki
+məlumatları alır və bu məlumatlar onun operatorunun məxfilik siyasəti əsasında emal olunur. Bu
+sorğularla birlikdə Tətbiqdən heç bir başqa məlumat, o cümlədən oxuduğunuz mətnin qalan hissəsi
+göndərilmir. Bu xidmətdən istifadə etmək istəmirsinizsə, tərcümə istəməyin və ya oxu zamanı
+cihazınızı oflayn rejimdə saxlayın.
 
 ## Məlumatların saxlanması və təhlükəsizliyi
 
@@ -62,7 +75,7 @@ məlumatlarınızı silə bilərsiniz.
 Tətbiq yalnız işləməsi üçün lazım olan icazələri tələb edir:
 
 - **Mikrofon**: tələffüz məşqi üçün səsinizi yazmaq məqsədilə (yuxarıya baxın).
-- **İnternet**: tələffüz səsini yaratmaq məqsədilə (yuxarıya baxın).
+- **İnternet**: tələffüz səsini yaratmaq və seçilmiş mətni tərcümə etmək məqsədilə (yuxarıya baxın).
 - **Yaddaş** (yalnız köhnə Android versiyalarında): seçdiyiniz idxal/ixrac fayllarını saxlamaq və açmaq məqsədilə.
 
 Tətbiq cihazınızdakı kameradan, məkandan, kontaktlardan və ya hər hansı digər şəxsi məlumatlardan
@@ -70,10 +83,10 @@ istifadə etmir.
 
 ## Üçüncü tərəf xidmətləri
 
-Yuxarıda təsvir edilmiş mətni nitqə çevirmə xidməti istisna olmaqla, Tətbiq üçüncü tərəflərə
-məlumat göndərmir. Tətbiqdə bizim tərəfimizdən idarə olunmayan xarici səhifələrə və ya xidmətlərə
-keçidlər ola bilər. Tətbiq vasitəsilə daxil olduğunuz istənilən üçüncü tərəf xidmətlərinin
-məxfilik siyasətləri ilə tanış olmağınızı tövsiyə edirik.
+Yuxarıda təsvir edilmiş mətni nitqə çevirmə və tərcümə xidmətləri istisna olmaqla, Tətbiq üçüncü
+tərəflərə məlumat göndərmir. Tətbiqdə bizim tərəfimizdən idarə olunmayan xarici səhifələrə və ya
+xidmətlərə keçidlər ola bilər. Tətbiq vasitəsilə daxil olduğunuz istənilən üçüncü tərəf
+xidmətlərinin məxfilik siyasətləri ilə tanış olmağınızı tövsiyə edirik.
 
 ## Uşaqların məxfiliyi
 

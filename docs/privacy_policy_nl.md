@@ -1,6 +1,6 @@
 # Privacybeleid
 
-Ingangsdatum: 2026-10-17
+Ingangsdatum: 2026-12-06
 
 Hartelijk dank voor het gebruik van Tlum, een applicatie voor het leren van talen, ontwikkeld door
 het terCAD-team (de "App"). Dit privacybeleid legt uit hoe de App met uw gegevens omgaat en uw
@@ -29,19 +29,33 @@ verwijderd wanneer de App de volgende keer wordt gestart.
 U kunt de toegang tot de microfoon op elk moment weigeren of intrekken in de instellingen van uw
 apparaat. Alleen de functie voor uitspraakoefening is dan niet beschikbaar.
 
-## Tekst-naar-spraak (Google Translate)
+## Tekst-naar-spraak
 
 Als er voor een woord of zin in uw woordenschat geen meegeleverd audiobestand is, kan de App de
-uitspraak ervan genereren met de tekst-naar-spraakdienst van Google Translate. In dat geval stuurt
-de App **uitsluitend het woord of de zin en de bijbehorende taalcode** naar Google
-(`translate.google.com`). De ontvangen audio wordt op uw apparaat opgeslagen, zodat hetzelfde
-verzoek niet opnieuw wordt verstuurd.
+uitspraak ervan genereren met een tekst-naar-spraakdienst op een externe server. In dat geval stuurt
+de App **uitsluitend het woord of de zin en de bijbehorende taalcode** naar de externe server. De
+ontvangen audio wordt op uw apparaat opgeslagen, zodat hetzelfde verzoek niet opnieuw wordt
+verstuurd.
 
-Zoals bij elk verzoek via internet ontvangt Google technische informatie, zoals het IP-adres van
-uw apparaat. Deze gegevens worden door Google verwerkt overeenkomstig het [Privacybeleid van
-Google](https://policies.google.com/privacy?hl=nl). Er wordt geen andere informatie uit de App met deze
-verzoeken meegestuurd. Als u deze dienst liever niet gebruikt, houd uw apparaat dan offline
-tijdens het studeren of gebruik woordenschat die al audiobestanden bevat.
+Zoals bij elk verzoek via internet ontvangt de externe server technische informatie, zoals het
+IP-adres van uw apparaat, die wordt verwerkt overeenkomstig het privacybeleid van de beheerder
+ervan. Er wordt geen andere informatie uit de App met deze verzoeken meegestuurd. Als u deze dienst
+liever niet gebruikt, houd uw apparaat dan offline tijdens het studeren of gebruik woordenschat die
+al audiobestanden bevat.
+
+## Vertaling
+
+Wanneer u tijdens het lezen twee keer op een woord tikt of een zin selecteert, kan de App deze
+vertalen met een vertaaldienst op een externe server. In dat geval stuurt de App **uitsluitend het
+geselecteerde woord of de geselecteerde zin en de codes van de bron- en doeltaal** naar de externe
+server. De vertaling wordt op uw scherm getoond en wordt alleen op uw apparaat opgeslagen als u deze
+aan uw woordenboek toevoegt.
+
+Zoals bij elk verzoek via internet ontvangt de externe server technische informatie, zoals het
+IP-adres van uw apparaat, die wordt verwerkt overeenkomstig het privacybeleid van de beheerder
+ervan. Er wordt geen andere informatie uit de App met deze verzoeken meegestuurd, ook niet de rest
+van de tekst die u leest. Als u deze dienst liever niet gebruikt, vraag dan geen vertalingen aan of
+houd uw apparaat offline tijdens het lezen.
 
 ## Gegevensopslag en beveiliging
 
@@ -63,7 +77,7 @@ App te verwijderen.
 De App vraagt uitsluitend de machtigingen aan die nodig zijn om te functioneren:
 
 - **Microfoon**: om uw stem op te nemen voor uitspraakoefening (zie hierboven).
-- **Internet**: om uitspraakaudio te genereren (zie hierboven).
+- **Internet**: om uitspraakaudio te genereren en geselecteerde tekst te vertalen (zie hierboven).
 - **Opslag** (alleen oudere Android-versies): om de door u gekozen import-/exportbestanden op te slaan en te openen.
 
 De App maakt geen gebruik van uw camera, locatie, contacten of andere persoonlijke gegevens op uw
@@ -71,10 +85,10 @@ apparaat.
 
 ## Diensten van derden
 
-Afgezien van de hierboven beschreven tekst-naar-spraakdienst stuurt de App geen gegevens naar
-derden. De App kan links bevatten naar externe pagina's of diensten die niet door ons worden
-beheerd. Wij raden u aan het privacybeleid te lezen van alle diensten van derden die u via de App
-gebruikt.
+Afgezien van de hierboven beschreven tekst-naar-spraak- en vertaaldiensten stuurt de App geen
+gegevens naar derden. De App kan links bevatten naar externe pagina's of diensten die niet door ons
+worden beheerd. Wij raden u aan het privacybeleid te lezen van alle diensten van derden die u via de
+App gebruikt.
 
 ## Privacy van kinderen
 
