@@ -112,6 +112,7 @@ labels_hi = {
     "error_document_unreadable": "फ़ाइल पढ़ी नहीं जा सकती",
     "error_document_protected": "यह दस्तावेज़ पासवर्ड से सुरक्षित है",
     "error_document_no_text": "दस्तावेज़ में कोई पाठ नहीं मिला",
+    "error_djvu_no_text": "DjVu में कोई पाठ नहीं मिला (स्कैन किए गए पृष्ठ समर्थित नहीं हैं)",
     "error_category_save_failed": "श्रेणी सहेजी नहीं जा सकी: {details}",
     "error_category_not_selected": "कोई श्रेणी नहीं चुनी गई",
     "error_category_name_required": "श्रेणी का नाम आवश्यक है",

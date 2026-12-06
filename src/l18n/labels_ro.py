@@ -112,6 +112,7 @@ labels_ro = {
     "error_document_unreadable": "Fișierul nu poate fi citit",
     "error_document_protected": "Acest document este protejat cu parolă",
     "error_document_no_text": "Nu s-a găsit text în document",
+    "error_djvu_no_text": "Nu s-a găsit text în DjVu (paginile scanate nu sunt acceptate)",
     "error_category_save_failed": "Categoria nu a putut fi salvată: {details}",
     "error_category_not_selected": "Nu este selectată nicio categorie",
     "error_category_name_required": "Numele categoriei este obligatoriu",

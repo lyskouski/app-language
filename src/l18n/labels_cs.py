@@ -112,6 +112,7 @@ labels_cs = {
     "error_document_unreadable": "Soubor nelze přečíst",
     "error_document_protected": "Tento dokument je chráněn heslem",
     "error_document_no_text": "V dokumentu nebyl nalezen žádný text",
+    "error_djvu_no_text": "V DjVu nebyl nalezen žádný text (naskenované stránky nejsou podporovány)",
     "error_category_save_failed": "Kategorii se nepodařilo uložit: {details}",
     "error_category_not_selected": "Není vybrána kategorie",
     "error_category_name_required": "Název kategorie je povinný",

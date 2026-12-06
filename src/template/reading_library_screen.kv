@@ -17,8 +17,41 @@
                     on_release: root.go_back()
                     title: app._('game_reading', app.locale) + ((' · ' + root.vocabulary_source) if root.vocabulary_source else '')
 
+        # Import progress: swapped in for the form while a document is loaded and processed
+        BoxLayout:
+            id: import_progress
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            padding: [dp(12), dp(16), dp(12), dp(12)]
+            spacing: dp(10)
+
+            Label:
+                text: app._('button_processing', app.locale) + '…  ' + root.busy_file_name
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width, None
+                halign: 'left'
+                shorten: True
+                shorten_from: 'center'
+                color: app.theme_color('md3_on_surface', app.theme_version)
+            ProgressBar:
+                max: 1
+                value: root.busy_progress
+                size_hint_y: None
+                height: dp(12)
+            Label:
+                text: root.busy_elapsed
+                font_size: sp(12)
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width, None
+                halign: 'right'
+                color: app.theme_color('md3_on_surface_variant', app.theme_version)
+
         # Import form: title, description and source file
         BoxLayout:
+            id: import_form
             orientation: 'vertical'
             size_hint_y: None
             height: self.minimum_height
@@ -46,7 +79,7 @@
                 TextInput:
                     text: root.file_path
                     multiline: False
-                    hint_text: app._('lang_pair_file_path', app.locale) + ' (' + root.file_hint() + ')'
+                    hint_text: app._('lang_pair_file_path', app.locale)
                     on_text: root.file_path = self.text
                 Button:
                     text: app._('lang_pair_browse_btn', app.locale)
@@ -63,6 +96,16 @@
                     # A method call on the property (e.g. .strip()) would not be re-evaluated on change
                     disabled: root.is_busy or not root.file_path
                     on_release: root.import_text()
+
+            # Supported formats: a caption that wraps, the list outgrew the field's hint
+            Label:
+                text: root.file_hint()
+                font_size: sp(12)
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width, None
+                halign: 'left'
+                color: app.theme_color('md3_on_surface_variant', app.theme_version)
 
             Label:
                 text: root.status_text

@@ -112,6 +112,7 @@ labels_ka = {
     "error_document_unreadable": "ფაილის წაკითხვა ვერ მოხერხდა",
     "error_document_protected": "ეს დოკუმენტი პაროლით არის დაცული",
     "error_document_no_text": "დოკუმენტში ტექსტი ვერ მოიძებნა",
+    "error_djvu_no_text": "DjVu-ში ტექსტი ვერ მოიძებნა (დასკანერებული გვერდები არ არის მხარდაჭერილი)",
     "error_category_save_failed": "კატეგორიის შენახვა ვერ მოხერხდა: {details}",
     "error_category_not_selected": "კატეგორია არ არის არჩეული",
     "error_category_name_required": "კატეგორიის სახელი სავალდებულოა",

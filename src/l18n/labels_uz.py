@@ -112,6 +112,7 @@ labels_uz = {
     "error_document_unreadable": "Faylni oʻqib boʻlmadi",
     "error_document_protected": "Bu hujjat parol bilan himoyalangan",
     "error_document_no_text": "Hujjatda matn topilmadi",
+    "error_djvu_no_text": "DjVu faylida matn topilmadi (skanerlangan sahifalar qoʻllab-quvvatlanmaydi)",
     "error_category_save_failed": "Kategoriyani saqlab boʻlmadi: {details}",
     "error_category_not_selected": "Kategoriya tanlanmagan",
     "error_category_name_required": "Kategoriya nomi talab qilinadi",

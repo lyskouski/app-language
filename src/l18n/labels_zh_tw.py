@@ -112,6 +112,7 @@ labels_zh_tw = {
     "error_document_unreadable": "無法讀取檔案",
     "error_document_protected": "此文件受密碼保護",
     "error_document_no_text": "文件中找不到文字",
+    "error_djvu_no_text": "DjVu 中找不到文字（不支援掃描頁面）",
     "error_category_save_failed": "無法儲存類別：{details}",
     "error_category_not_selected": "未選擇類別",
     "error_category_name_required": "需要類別名稱",

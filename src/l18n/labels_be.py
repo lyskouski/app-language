@@ -112,6 +112,7 @@ labels_be = {
     "error_document_unreadable": "Не ўдалося прачытаць файл",
     "error_document_protected": "Гэты дакумент абаронены паролем",
     "error_document_no_text": "У дакуменце не знойдзена тэксту",
+    "error_djvu_no_text": "У DjVu не знойдзена тэксту (сканаваныя старонкі не падтрымліваюцца)",
     "error_category_save_failed": "Не ўдалося захаваць катэгорыю: {details}",
     "error_category_not_selected": "Катэгорыя не абраная",
     "error_category_name_required": "Патрэбна назва катэгорыі",

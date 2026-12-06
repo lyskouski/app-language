@@ -112,6 +112,7 @@ labels_ru = {
     "error_document_unreadable": "Не удалось прочитать файл",
     "error_document_protected": "Этот документ защищён паролем",
     "error_document_no_text": "В документе не найден текст",
+    "error_djvu_no_text": "В DjVu не найден текст (сканированные страницы не поддерживаются)",
     "error_category_save_failed": "Не удалось сохранить категорию: {details}",
     "error_category_not_selected": "Категория не выбрана",
     "error_category_name_required": "Требуется название категории",

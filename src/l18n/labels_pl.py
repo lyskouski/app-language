@@ -112,6 +112,7 @@ labels_pl = {
     "error_document_unreadable": "Nie można odczytać pliku",
     "error_document_protected": "Ten dokument jest chroniony hasłem",
     "error_document_no_text": "Nie znaleziono tekstu w dokumencie",
+    "error_djvu_no_text": "Nie znaleziono tekstu w pliku DjVu (skanowane strony nie są obsługiwane)",
     "error_category_save_failed": "Nie udało się zapisać kategorii: {details}",
     "error_category_not_selected": "Nie wybrano kategorii",
     "error_category_name_required": "Nazwa kategorii jest wymagana",

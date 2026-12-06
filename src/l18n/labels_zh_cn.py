@@ -112,6 +112,7 @@ labels_zh_cn = {
     "error_document_unreadable": "无法读取文件",
     "error_document_protected": "此文档受密码保护",
     "error_document_no_text": "文档中未找到文本",
+    "error_djvu_no_text": "DjVu 中未找到文本（不支持扫描页面）",
     "error_category_save_failed": "无法保存类别：{details}",
     "error_category_not_selected": "未选择类别",
     "error_category_name_required": "需要类别名称",

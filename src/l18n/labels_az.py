@@ -112,6 +112,7 @@ labels_az = {
     "error_document_unreadable": "Faylı oxumaq mümkün deyil",
     "error_document_protected": "Bu sənəd parolla qorunur",
     "error_document_no_text": "Sənəddə mətn tapılmadı",
+    "error_djvu_no_text": "DjVu faylında mətn tapılmadı (skan edilmiş səhifələr dəstəklənmir)",
     "error_category_save_failed": "Kateqoriya saxlanılmadı: {details}",
     "error_category_not_selected": "Kateqoriya seçilməyib",
     "error_category_name_required": "Kateqoriya adı tələb olunur",

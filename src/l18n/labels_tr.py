@@ -112,6 +112,7 @@ labels_tr = {
     "error_document_unreadable": "Dosya okunamıyor",
     "error_document_protected": "Bu belge parola korumalı",
     "error_document_no_text": "Belgede metin bulunamadı",
+    "error_djvu_no_text": "DjVu dosyasında metin bulunamadı (taranmış sayfalar desteklenmez)",
     "error_category_save_failed": "Kategori kaydedilemedi: {details}",
     "error_category_not_selected": "Kategori seçilmedi",
     "error_category_name_required": "Kategori adı gerekli",

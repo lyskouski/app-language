@@ -112,6 +112,7 @@ labels_nl = {
     "error_document_unreadable": "Het bestand kan niet worden gelezen",
     "error_document_protected": "Dit document is beveiligd met een wachtwoord",
     "error_document_no_text": "Geen tekst gevonden in het document",
+    "error_djvu_no_text": "Geen tekst gevonden in het DjVu-bestand (gescande pagina's worden niet ondersteund)",
     "error_category_save_failed": "Categorie opslaan mislukt: {details}",
     "error_category_not_selected": "Geen categorie geselecteerd",
     "error_category_name_required": "Categorienaam is verplicht",

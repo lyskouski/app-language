@@ -112,6 +112,7 @@ labels_fr = {
     "error_document_unreadable": "Impossible de lire le fichier",
     "error_document_protected": "Ce document est protégé par un mot de passe",
     "error_document_no_text": "Aucun texte trouvé dans le document",
+    "error_djvu_no_text": "Aucun texte trouvé dans le fichier DjVu (les pages numérisées ne sont pas prises en charge)",
     "error_category_save_failed": "Impossible d'enregistrer la catégorie : {details}",
     "error_category_not_selected": "Aucune catégorie sélectionnée",
     "error_category_name_required": "Le nom de la catégorie est requis",

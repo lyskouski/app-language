@@ -112,6 +112,7 @@ labels_ar = {
     "error_document_unreadable": "تعذرت قراءة الملف",
     "error_document_protected": "هذا المستند محمي بكلمة مرور",
     "error_document_no_text": "لم يتم العثور على نص في المستند",
+    "error_djvu_no_text": "لم يتم العثور على نص في ملف DjVu (الصفحات الممسوحة ضوئيًا غير مدعومة)",
     "error_category_save_failed": "تعذر حفظ الفئة: {details}",
     "error_category_not_selected": "لم يتم اختيار فئة",
     "error_category_name_required": "اسم الفئة مطلوب",

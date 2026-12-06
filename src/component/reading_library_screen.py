@@ -1,7 +1,9 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import os
 import threading
+import time
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -30,7 +32,13 @@ class ReadingLibraryScreen(Screen):
     file_path = StringProperty('')
     status_text = StringProperty('')
     is_busy = BooleanProperty(False)
+    # Shown instead of the form while a document is imported
+    busy_file_name = StringProperty('')
+    busy_elapsed = StringProperty('0:00')
+    busy_progress = NumericProperty(0)  # 0.0 - 1.0, indeterminate sweep
     texts = ListProperty([])
+
+    _BUSY_SWEEP_SECONDS = 1.6
 
     def _service(self):
         return App.get_running_app()._container.reading_service()
@@ -45,6 +53,20 @@ class ReadingLibraryScreen(Screen):
         # Wrapped titles change their height with the list width (rotation, window resize)
         self._resize_trigger = Clock.create_trigger(lambda dt: self._update_card_heights(), 0.1)
         self.ids.texts_view.bind(width=lambda *_: self._resize_trigger())
+        # Only one of form / progress panel is in the layout (a hidden widget would still take touches).
+        # `ids` are weak references: keep the panel that is out of the tree alive
+        self._import_form = self.ids.import_form.__self__
+        self._import_progress = self.ids.import_progress.__self__
+        self._show_panel(self._import_form, self._import_progress)
+
+    @staticmethod
+    def _show_panel(shown, hidden):
+        parent = hidden.parent or shown.parent
+        if hidden.parent is not None:
+            index = parent.children.index(hidden)
+            parent.remove_widget(hidden)
+            if shown.parent is None:
+                parent.add_widget(shown, index=index)
 
     def on_enter(self):
         self.load_texts()
@@ -94,14 +116,36 @@ class ReadingLibraryScreen(Screen):
         return max(dp(96), title_height + rest)
 
     def file_hint(self):
-        return ', '.join(self._service().format_names())
+        return ' · '.join(self._service().format_names())
 
     def browse(self):
         choose_file(self, self._service().file_patterns())
 
+    def on_is_busy(self, _instance, busy):
+        if busy:
+            self._show_panel(self._import_progress, self._import_form)
+        else:
+            self._show_panel(self._import_form, self._import_progress)
+        if busy:
+            self._busy_started = time.monotonic()
+            self.busy_progress = 0
+            self.busy_elapsed = '0:00'
+            self._busy_event = Clock.schedule_interval(self._update_busy, 1 / 30)
+        elif getattr(self, '_busy_event', None) is not None:
+            self._busy_event.cancel()
+            self._busy_event = None
+
+    def _update_busy(self, _dt):
+        elapsed = time.monotonic() - self._busy_started
+        # Parsers report no progress: a repeating sweep shows the import is alive
+        self.busy_progress = (elapsed % self._BUSY_SWEEP_SECONDS) / self._BUSY_SWEEP_SECONDS
+        seconds = int(elapsed)
+        self.busy_elapsed = f'{seconds // 60}:{seconds % 60:02d}'
+
     def import_text(self):
         if self.is_busy:
             return
+        self.busy_file_name = os.path.basename(self.file_path.strip())
         self.is_busy = True
         self.status_text = ''
         # Large documents (e.g. PDF books) take seconds to parse: keep the UI responsive

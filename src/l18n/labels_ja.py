@@ -112,6 +112,7 @@ labels_ja = {
     "error_document_unreadable": "ファイルを読み込めません",
     "error_document_protected": "このドキュメントはパスワードで保護されています",
     "error_document_no_text": "ドキュメントにテキストが見つかりません",
+    "error_djvu_no_text": "DjVu にテキストが見つかりません（スキャンしたページには対応していません）",
     "error_category_save_failed": "カテゴリを保存できませんでした: {details}",
     "error_category_not_selected": "カテゴリが選択されていません",
     "error_category_name_required": "カテゴリ名が必要です",

@@ -112,6 +112,7 @@ labels_ko = {
     "error_document_unreadable": "파일을 읽을 수 없습니다",
     "error_document_protected": "이 문서는 암호로 보호되어 있습니다",
     "error_document_no_text": "문서에서 텍스트를 찾을 수 없습니다",
+    "error_djvu_no_text": "DjVu에서 텍스트를 찾을 수 없습니다 (스캔한 페이지는 지원되지 않음)",
     "error_category_save_failed": "카테고리를 저장하지 못했습니다: {details}",
     "error_category_not_selected": "카테고리가 선택되지 않았습니다",
     "error_category_name_required": "카테고리 이름이 필요합니다",

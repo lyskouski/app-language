@@ -112,6 +112,7 @@ labels_id = {
     "error_document_unreadable": "Berkas tidak dapat dibaca",
     "error_document_protected": "Dokumen ini dilindungi kata sandi",
     "error_document_no_text": "Tidak ada teks dalam dokumen",
+    "error_djvu_no_text": "Tidak ada teks dalam DjVu (halaman hasil pindaian tidak didukung)",
     "error_category_save_failed": "Gagal menyimpan kategori: {details}",
     "error_category_not_selected": "Kategori belum dipilih",
     "error_category_name_required": "Nama kategori wajib diisi",

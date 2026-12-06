@@ -47,6 +47,7 @@ from infrastructure.documents.epub_parser import EpubDocumentParser
 from infrastructure.documents.html_parser import HtmlDocumentParser
 from infrastructure.documents.fb2_parser import Fb2DocumentParser
 from infrastructure.documents.chm_parser import ChmDocumentParser
+from infrastructure.documents.djvu_parser import DjvuDocumentParser
 from infrastructure.documents.doc_parser import DocDocumentParser
 from infrastructure.documents.docx_parser import DocxDocumentParser
 from infrastructure.documents.odt_parser import OdtDocumentParser
@@ -334,6 +335,7 @@ class DependencyContainer:
             OdtDocumentParser(),
             RtfDocumentParser(),
             ChmDocumentParser(),
+            DjvuDocumentParser(),
         ])
         try:
             from infrastructure.documents.pdf_parser import PdfDocumentParser

@@ -112,6 +112,7 @@ labels_uk = {
     "error_document_unreadable": "Не вдалося прочитати файл",
     "error_document_protected": "Цей документ захищено паролем",
     "error_document_no_text": "У документі не знайдено тексту",
+    "error_djvu_no_text": "У DjVu не знайдено тексту (скановані сторінки не підтримуються)",
     "error_category_save_failed": "Не вдалося зберегти категорію: {details}",
     "error_category_not_selected": "Категорію не вибрано",
     "error_category_name_required": "Потрібна назва категорії",

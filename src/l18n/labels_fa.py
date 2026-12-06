@@ -112,6 +112,7 @@ labels_fa = {
     "error_document_unreadable": "خواندن فایل ممکن نیست",
     "error_document_protected": "این سند با رمز عبور محافظت شده است",
     "error_document_no_text": "متنی در سند پیدا نشد",
+    "error_djvu_no_text": "متنی در DjVu پیدا نشد (صفحه‌های اسکن‌شده پشتیبانی نمی‌شوند)",
     "error_category_save_failed": "ذخیرهٔ دسته ناموفق بود: {details}",
     "error_category_not_selected": "دسته‌ای انتخاب نشده است",
     "error_category_name_required": "نام دسته الزامی است",
