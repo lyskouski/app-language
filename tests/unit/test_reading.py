@@ -315,6 +315,25 @@ class TestReadingService:
         with pytest.raises(ValueError, match="already exists"):
             service.add_to_dictionary("EN", "DE", "Books", "haus", "house")
 
+    @pytest.mark.parametrize("phrase, name", [
+        ("Haus", "Haus.mp3"),  # same cache file as the other games
+        ("Straße", "Straße.mp3"),
+        ("guten   Morgen", "guten Morgen.mp3"),
+        ("こんにちは", "こんにちは.mp3"),
+    ])
+    def test_audio_file_name_of_words(self, phrase, name):
+        assert ReadingService.audio_file_name(phrase) == name
+
+    @pytest.mark.parametrize("phrase", [
+        "and/or", "a\\b", "what?", 'say "hi"', "a:b", "x*y", "<tag>", "pipe|d", "..", ".hidden", "end.",
+        "word " * 20, "",
+    ])
+    def test_audio_file_name_of_unsafe_or_long_phrases_is_hashed(self, phrase):
+        name = ReadingService.audio_file_name(phrase)
+        assert name.startswith("phrase_") and name.endswith(".mp3") and len(name) == len("phrase_") + 40 + 4
+        assert ReadingService.audio_file_name(phrase) == name  # stable: the cache is reused
+        assert name != ReadingService.audio_file_name(phrase + "x")
+
     def test_paginate_splits_at_paragraphs(self):
         content = "\n\n".join(["word " * 100] * 10)
         pages = ReadingService.paginate(content, page_size=1200)

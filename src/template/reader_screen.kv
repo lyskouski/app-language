@@ -95,6 +95,16 @@
                 size_hint_y: None
                 height: max(dp(36), phrase_label.texture_size[1])
                 spacing: dp(8)
+                # Pronunciation of the selected fragment (downloaded once, then cached)
+                Button:
+                    markup: True
+                    text: app.icon_label(0xF051F if root.is_loading_sound else 0xF057E, app._('reading_play_sound', app.locale), app.is_portrait)
+                    size_hint: None, None
+                    width: dp(36) if app.is_portrait else self.texture_size[0] + dp(24)
+                    height: dp(36)
+                    pos_hint: {'top': 1}
+                    disabled: root.is_loading_sound or not root.selected_phrase
+                    on_release: root.play_sound()
                 Label:
                     id: phrase_label
                     text: root.selected_phrase

@@ -1,7 +1,9 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import hashlib
 import os
+import re
 from typing import List, Optional
 
 from domain.entities.reading_text import MAX_TITLE_LENGTH, ReadingText
@@ -11,6 +13,10 @@ from domain.repositories.reading_text_repository import IReadingTextRepository
 from domain.repositories.vocabulary_repository import IVocabularyRepository
 from domain.services.translator import ITranslator
 from domain.services.document_parser_registry import DocumentParserRegistry
+
+# Characters that cannot be part of a file name on some platform
+_UNSAFE_FILE_NAME = re.compile(r'[\x00-\x1f<>:"/\\|?*]')
+MAX_AUDIO_NAME_LENGTH = 64
 
 
 class ReadingService:
@@ -124,6 +130,19 @@ class ReadingService:
             category=(category or '').strip() or None,
         )
         self._vocabulary.save_vocabulary_items(locale_from, locale_to, [item], replace=False)
+
+    @staticmethod
+    def audio_file_name(phrase: str) -> str:
+        """
+        Cache file name of the pronunciation of a selected fragment. A word gets the "<word>.mp3"
+        name used by the other games (shared cache); long phrases and names a file system
+        would refuse are hashed.
+        """
+        phrase = ' '.join((phrase or '').split())
+        if (phrase and len(phrase) <= MAX_AUDIO_NAME_LENGTH and not _UNSAFE_FILE_NAME.search(phrase)
+                and not phrase.startswith('.') and not phrase.endswith(('.', ' '))):
+            return f"{phrase}.mp3"
+        return f"phrase_{hashlib.sha1(phrase.encode('utf-8')).hexdigest()}.mp3"
 
     @staticmethod
     def normalize_phrase(phrase: str) -> str:

@@ -15,8 +15,9 @@ MAX_PHRASE_LENGTH = 300
 class ReaderScreen(Screen):
     """
     "Reading" game, second level: paged reader of an imported text.
-    Selecting a word or phrase shows a bottom panel with its translation and
-    an "Add to Dictionary" action for the current category.
+    Selecting a word or phrase shows a bottom panel with its translation, a "Play Sound"
+    action (pronunciation in the learned language) and an "Add to Dictionary" action
+    for the current category.
     """
     text_id = NumericProperty(0)
     title = StringProperty('')
@@ -31,11 +32,13 @@ class ReaderScreen(Screen):
     panel_status = StringProperty('')
     is_translating = BooleanProperty(False)
     is_added = BooleanProperty(False)
+    is_loading_sound = BooleanProperty(False)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._pages = []
         self._request_seq = 0
+        self._media = None  # (language, audio directory, MediaService): one player for the screen
         self._selection_trigger = Clock.create_trigger(self._on_selection_settled, 0.4)
 
     def on_kv_post(self, base_widget):
@@ -146,6 +149,44 @@ class ReaderScreen(Screen):
             self.panel_status = app._('reading_added', app.locale)
         except Exception as e:
             self.panel_status = app.error_text(e)
+
+    # ===== Pronunciation =====
+
+    def _media_service(self, language: str, audio_dir: str):
+        if self._media is None or self._media[:2] != (language, audio_dir):
+            app = App.get_running_app()
+            self._media = (language, audio_dir, app._container.media_service(language, audio_dir))
+        return self._media[2]
+
+    def play_sound(self):
+        """Pronounce the selected fragment: the text is written in the learned language (locale_to)."""
+        app = App.get_running_app()
+        phrase = self.selected_phrase
+        if not phrase or self.is_loading_sound:
+            return
+        media = self._media_service(app.locale_to, app.get_audio_dir())
+        file_name = self._service().audio_file_name(phrase)
+        self.is_loading_sound = True
+
+        def worker():
+            try:
+                path = media.get_audio_file(phrase, file_name)  # cached, or downloaded (seconds)
+            except Exception as e:
+                print(f"[ReaderScreen] Cannot get audio for '{phrase}': {e}")
+                path = None
+            Clock.schedule_once(lambda dt: self._on_sound_ready(phrase, media, path), 0)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_sound_ready(self, phrase: str, media, path):
+        self.is_loading_sound = False
+        if phrase != self.selected_phrase:
+            return  # the panel moved on to another fragment
+        if path:
+            media.play_audio(path)
+        else:
+            app = App.get_running_app()
+            self.panel_status = app._('reading_sound_unavailable', app.locale)
 
     def hide_panel(self):
         self._request_seq += 1
