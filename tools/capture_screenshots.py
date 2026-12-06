@@ -18,6 +18,7 @@ language pairs (*-PL), categories in the interface language and 10 words of the 
 import atexit
 import os
 import shutil
+import sqlite3
 import sys
 import tempfile
 from pathlib import Path
@@ -107,6 +108,16 @@ def init(device, config, locale):
     global _profile_dir
     _profile_dir = tempfile.mkdtemp(prefix='tlum_screenshot_')
     atexit.register(shutil.rmtree, _profile_dir, ignore_errors=True)
+    skip_demo_content(Path(_profile_dir) / 'tlum.db')
+
+
+def skip_demo_content(db_path):
+    # A fresh database is seeded with a demo pair (EN-PL) unless it is marked as seeded
+    with sqlite3.connect(db_path) as conn:
+        conn.execute('CREATE TABLE IF NOT EXISTS db_metadata ('
+                     'key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)')
+        conn.execute("INSERT OR REPLACE INTO db_metadata (key, value) VALUES ('demo_seeded', 'skipped')")
+    conn.close()
 
 
 def get_app():
@@ -174,14 +185,31 @@ def main_row(tester, text):
     return tester.find(lambda w: type(w).__name__ == 'RootItemWidget' and w.text == text)
 
 
+async def scroll_to_row(tester, text):
+    # RecycleView builds widgets only for the visible rows: bring the row into view first
+    # Kivy's Factory loads `kivy.uix.recycleview.__init__`, so isinstance() with an imported class fails
+    view = tester.find(lambda w: type(w).__name__ == 'RecycleView' and any(item.get('text') == text for item in w.data))
+    index = next(i for i, item in enumerate(view.data) if item.get('text') == text)
+    layout = view.children[0]
+    hidden = layout.height - view.height
+    if hidden > 0:
+        row_top = index * layout.height / len(view.data)
+        view.scroll_y = max(0.0, min(1.0, 1 - row_top / hidden))
+    await tester.pump_and_settle()
+    return view
+
+
 def row_button(tester, row, text):
     return tester.find(lambda w: w.parent is row and text in getattr(w, 'text', ''))
 
 
 async def select(tester, text):
+    view = await scroll_to_row(tester, text)
     row = main_row(tester, text)
     # Portrait rows show the icon only
     await tester.tap(row_button(tester, row, SELECT_ICON))
+    # The same view lists the next level: start it from the top
+    view.scroll_y = 1
     await tester.pump_and_settle()
 
 
@@ -253,6 +281,7 @@ gen.inject('4_cards', before=play('game_cards'))
 gen.inject('5_harmonica', before=play('game_harmonica'))
 gen.inject('6_harmonica_acoustic', before=play('game_harmonica_acoustic'))
 gen.inject('7_articulation', before=play('game_articulation'))
+gen.inject('8_reading', before=play('game_reading'))
 
 if __name__ == '__main__':
     gen.run()
