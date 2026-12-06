@@ -43,6 +43,7 @@ from infrastructure.ui.material3_theme_provider import Material3ThemeProvider
 from infrastructure.persistence.sqlite_reading_text_repository import SQLiteReadingTextRepository
 from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
 from infrastructure.documents.markdown_parser import MarkdownDocumentParser
+from infrastructure.documents.mobi_parser import MobiDocumentParser
 from infrastructure.documents.epub_parser import EpubDocumentParser
 from infrastructure.documents.html_parser import HtmlDocumentParser
 from infrastructure.documents.fb2_parser import Fb2DocumentParser
@@ -336,6 +337,7 @@ class DependencyContainer:
             RtfDocumentParser(),
             ChmDocumentParser(),
             DjvuDocumentParser(),
+            MobiDocumentParser(),
         ])
         try:
             from infrastructure.documents.pdf_parser import PdfDocumentParser

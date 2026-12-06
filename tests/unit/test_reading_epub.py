@@ -63,7 +63,7 @@ class TestHtmlToText:
         text = html_to_text("<div><p>A <b>bold</b>\n  word</p><p>x&nbsp;&amp;&lt;y</p>"
                             "<ol><li>one</li></ol><p>line<br>break</p><img alt='Bild'/>"
                             "<table><tr><td>a</td><td>b</td></tr></table><style>.x{}</style></div>")
-        assert text.split("\n\n") == ["A bold word", "x &<y", "• one", "line\nbreak", "Bild", "a b"]
+        assert text.split("\n\n") == ["A bold word", "x &<y", "• one", "line\nbreak", "Bild", "a   b"]
 
     def test_preformatted_text_is_kept(self):
         assert html_to_text("<pre>  a\n    b</pre>") == "a\n    b"

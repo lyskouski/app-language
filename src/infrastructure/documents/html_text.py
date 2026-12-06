@@ -15,6 +15,8 @@ _BLOCKS = {
 _SKIPPED = {'head', 'script', 'style', 'svg', 'math', 'noscript', 'template', 'title'}
 # Marks <br> while source whitespace (including newlines) collapses to single spaces
 _LINE_BREAK = '\u2028'
+# Marks a table cell start: cells of a row are separated by three spaces after whitespace collapses
+_CELL = '\u2063'
 
 
 class _TextExtractor(HTMLParser):
@@ -27,6 +29,11 @@ class _TextExtractor(HTMLParser):
         self._title_parts: List[str] = []
         self._in_title = False
         self._heading_index = None  # paragraph index of the first <h1>
+        # A list item's bullet goes to its first non-empty paragraph: the item's text often sits in
+        # a nested block (<li><p>...</p></li>), and items without text get no bullet
+        self._bullet_pending = False
+        # Inside a table cell, paragraph-level blocks do not break the row's line
+        self._cell_depth = 0
 
     def _close(self):
         text = ''.join(self._current)
@@ -36,8 +43,11 @@ class _TextExtractor(HTMLParser):
         else:
             # \s also matches no-break spaces: they become plain spaces (easier to select and translate)
             text = '\n'.join(re.sub(r'\s+', ' ', line).strip() for line in text.split(_LINE_BREAK))
-        text = text.replace(_LINE_BREAK, '\n').strip()
+        text = re.sub(f'[ ]*{_CELL}[ {_CELL}]*', '   ', text.replace(_LINE_BREAK, '\n')).strip()
         if text:
+            if self._bullet_pending:
+                text = '• ' + text
+                self._bullet_pending = False
             self.paragraphs.append(text)
 
     @property
@@ -58,16 +68,19 @@ class _TextExtractor(HTMLParser):
             self._skip_depth += 1
         elif self._skip_depth:
             return
+        elif tag in _BLOCKS and self._cell_depth and tag not in ('table', 'tr'):
+            self._current.append(' • ' if tag == 'li' else ' ')
         elif tag in _BLOCKS:
             self._close()
             if tag == 'li':
-                self._current.append('• ')
+                self._bullet_pending = True
             elif tag == 'pre':
                 self._pre_depth += 1
         elif tag == 'br':
             self._current.append(_LINE_BREAK)
         elif tag in ('td', 'th'):
-            self._current.append('   ')
+            self._cell_depth += 1
+            self._current.append(_CELL)
         elif tag == 'img':
             alt = dict(attrs).get('alt')
             if alt:
@@ -85,9 +98,17 @@ class _TextExtractor(HTMLParser):
             self._skip_depth = max(0, self._skip_depth - 1)
         elif self._skip_depth:
             return
+        elif tag in ('td', 'th'):
+            self._cell_depth = max(0, self._cell_depth - 1)
+        elif tag in _BLOCKS and self._cell_depth and tag not in ('table', 'tr'):
+            self._current.append(' ')
         elif tag in _BLOCKS:
+            if tag in ('table', 'tr'):
+                self._cell_depth = 0  # unclosed cells end with their row
             self._close()
-            if tag == 'pre':
+            if tag == 'li':
+                self._bullet_pending = False  # an item without text
+            elif tag == 'pre':
                 self._pre_depth = max(0, self._pre_depth - 1)
 
     def handle_data(self, data):
