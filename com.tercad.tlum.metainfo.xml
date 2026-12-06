@@ -81,14 +81,14 @@
   </screenshots>
   <launchable type="desktop-id">com.tercad.tlum.desktop</launchable>
   <releases>
-    <release version="0.7.0" date="2026-11-18">
+    <release version="0.7.1" date="2026-12-06">
       <description translatable="no">
         <ul>
           <li>To the game list added "Reading": read books and texts in the learned language, translate a word or phrase by selection, listen to it, and add it to the dictionary</li>
           <li>Supported text formats: TXT, Markdown, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, AZW3, AZW4, KFX</li>
         </ul>
       </description>
-      <url type="details">https://github.com/lyskouski/app-language/releases/tag/v0.7.0</url>
+      <url type="details">https://github.com/lyskouski/app-language/releases/tag/v0.7.1</url>
     </release>
   </releases>
 </component>
