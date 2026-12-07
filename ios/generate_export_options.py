@@ -12,7 +12,7 @@ import sys
 def main():
     output_path, bundle_id, team_id, profile_name = sys.argv[1:5]
     options = {
-        "method": "app-store",
+        "method": "app-store-connect",
         "teamID": team_id,
         "signingStyle": "manual",
         "provisioningProfiles": {bundle_id: profile_name},
