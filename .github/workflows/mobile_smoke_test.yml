@@ -82,20 +82,23 @@ jobs:
       - name: Smoke-test iOS app in simulator
         run: ./ios/smoke_test.sh ".buildozer/ios/platform/kivy-ios/tlum-ios"
 
-      - name: Upload iOS simulator smoke-test log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-simulator-smoke-log
-          path: ${{ runner.temp }}/tlum-ios-simulator.log
-          if-no-files-found: ignore
-
       - name: Upload iOS simulator screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ios-simulator-smoke-screenshot
           path: ${{ runner.temp }}/tlum_ios_smoke.png
+          if-no-files-found: ignore
+
+      - name: Upload iOS simulator app and crash logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-smoke-diagnostics
+          path: |
+            ${{ runner.temp }}/tlum-ios-simulator.log
+            ${{ runner.temp }}/tlum-ios-simulator.app.log
+            ${{ runner.temp }}/tlum-ios-simulator.crash.log
           if-no-files-found: ignore
 
   android-emulator:

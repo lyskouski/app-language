@@ -83,9 +83,16 @@ xcrun simctl bootstatus "$UDID" -b
 xcrun simctl install "$UDID" "$APP_PATH"
 
 SCREENSHOT="${RUNNER_TEMP:-/tmp}/tlum_ios_smoke.png"
+CRASH_LOG="${RUNNER_TEMP:-/tmp}/tlum-ios-simulator.crash.log"
+APP_LOG="${RUNNER_TEMP:-/tmp}/tlum-ios-simulator.app.log"
+: >"$APP_LOG"
+xcrun simctl spawn "$UDID" log stream --style compact --predicate 'processImagePath CONTAINS "tlum" OR eventMessage CONTAINS "tlum" OR process CONTAINS "tlum"' >"$APP_LOG" 2>&1 &
+LOG_STREAM_PID=$!
+
 python3 - "$UDID" "$BUNDLE_ID" "$LOG" <<'PY'
 import subprocess
 import sys
+import re
 
 udid, bundle_id, log_path = sys.argv[1:4]
 try:
@@ -105,14 +112,25 @@ with open(log_path, "w", encoding="utf-8") as log:
     log.write(output)
 PY
 
-LAUNCH_PID=$(sed -n 's/.*: *\([0-9][0-9]*\)[[:space:]]*$/\1/p' "$LOG" | head -1)
+LAUNCH_PID=$(python3 - "$LOG" <<'PY'
+import re
+import sys
+
+with open(sys.argv[1], "r", encoding="utf-8", errors="replace") as log:
+    output = log.read()
+
+match = re.search(r"(?m)^.*(?::\s*)([0-9]+)\s*$", output)
+if match:
+    print(match.group(1))
+PY
+)
 APP_RUNNING=false
 for attempt in $(seq 1 10); do
   if [ -n "$LAUNCH_PID" ] && xcrun simctl spawn "$UDID" ps -ax -o pid= 2>/dev/null | tr -d ' ' | grep -qx "$LAUNCH_PID"; then
     APP_RUNNING=true
     break
   fi
-  if xcrun simctl spawn "$UDID" ps -ax -o comm= 2>/dev/null | grep -Eq '(^|/)(tlum|Tlum)$'; then
+  if xcrun simctl spawn "$UDID" ps -ax -o comm= 2>/dev/null | grep -Ei '(^|/)(tlum|Tlum)(/tlum)?$'; then
     APP_RUNNING=true
     break
   fi
@@ -120,14 +138,22 @@ for attempt in $(seq 1 10); do
 done
 
 if [ "$APP_RUNNING" != "true" ]; then
+  sleep 2
+  kill "$LOG_STREAM_PID" 2>/dev/null || true
+  wait "$LOG_STREAM_PID" 2>/dev/null || true
   echo "::error::Tlum did not remain running after launch" >&2
   echo "Launch output:" >&2
   cat "$LOG" >&2
+  echo "App log:" >&2
+  cat "$APP_LOG" >&2
+  xcrun simctl spawn "$UDID" log show --last 60s --style compact 2>/dev/null >"$CRASH_LOG" || true
   xcrun simctl spawn "$UDID" log show --last 30s --style compact 2>/dev/null |
-    grep -Ei 'tlum|fatal|crash|exception|python' | tail -100 >&2 || true
+    grep -Ei 'tlum|fatal|crash|exception|python|libpython|exc_|signal' | tail -150 >&2 || true
   exit 1
 fi
 
+kill "$LOG_STREAM_PID" 2>/dev/null || true
+wait "$LOG_STREAM_PID" 2>/dev/null || true
 sleep 3
 xcrun simctl io "$UDID" screenshot "$SCREENSHOT"
 
