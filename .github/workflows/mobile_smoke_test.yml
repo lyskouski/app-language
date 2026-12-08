@@ -67,7 +67,11 @@ jobs:
         env:
           PYTHONHOME: ""
           PYTHONPATH: ""
-        run: buildozer ios debug
+        run: |
+          # The simulator build is intentionally unsigned; it does not need distribution
+          # certificate names, provisioning profiles, or App Store signing secrets.
+          sed -i '' 's/^ios.codesign.allowed = .*/ios.codesign.allowed = False/' buildozer.spec
+          buildozer ios debug
 
       - name: Patch generated Info.plist
         run: |
