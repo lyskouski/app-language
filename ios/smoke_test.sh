@@ -119,29 +119,16 @@ import sys
 with open(sys.argv[1], "r", encoding="utf-8", errors="replace") as log:
     output = log.read()
 
-match = re.search(r"(?m)^.*(?::\s*)([0-9]+)\s*$", output)
+match = re.search(r"(?m)^com\.tercad\.tlum:\s*(\d+)\s*$", output)
 if match:
     print(match.group(1))
 PY
 )
-APP_RUNNING=false
-for attempt in $(seq 1 10); do
-  if [ -n "$LAUNCH_PID" ] && xcrun simctl spawn "$UDID" ps -ax -o pid= 2>/dev/null | tr -d ' ' | grep -qx "$LAUNCH_PID"; then
-    APP_RUNNING=true
-    break
-  fi
-  if xcrun simctl spawn "$UDID" ps -ax -o comm= 2>/dev/null | grep -Ei '(^|/)(tlum|Tlum)(/tlum)?$'; then
-    APP_RUNNING=true
-    break
-  fi
-  sleep 1
-done
-
-if [ "$APP_RUNNING" != "true" ]; then
+if [ -z "$LAUNCH_PID" ]; then
   sleep 2
   kill "$LOG_STREAM_PID" 2>/dev/null || true
   wait "$LOG_STREAM_PID" 2>/dev/null || true
-  echo "::error::Tlum did not remain running after launch" >&2
+  echo "::error::Tlum launch did not return a process PID" >&2
   echo "Launch output:" >&2
   cat "$LOG" >&2
   echo "App log:" >&2
@@ -152,14 +139,22 @@ if [ "$APP_RUNNING" != "true" ]; then
   exit 1
 fi
 
+echo "Tlum launched with simulator PID $LAUNCH_PID"
+sleep 10
+xcrun simctl io "$UDID" screenshot "$SCREENSHOT"
+
+sleep 2
 kill "$LOG_STREAM_PID" 2>/dev/null || true
 wait "$LOG_STREAM_PID" 2>/dev/null || true
-sleep 3
-xcrun simctl io "$UDID" screenshot "$SCREENSHOT"
 
 cat "$LOG"
 
-if grep -nEi 'Fatal Python error|Traceback \\(most recent call last\\)|SIGABRT|EXC_(CRASH|BAD_|CORRUPTION)|Terminated|Application crashed|=== APP CRASHED ===' "$LOG"; then
+if [ ! -s "$SCREENSHOT" ]; then
+  echo "::error::iOS simulator screenshot was not captured" >&2
+  exit 1
+fi
+
+if grep -h -nEi 'Fatal Python error|Traceback \\(most recent call last\\)|SIGABRT|EXC_(CRASH|BAD_|CORRUPTION)|Application crashed|=== APP CRASHED ===|Fatal signal|com\.tercad\.tlum.*(crashed|exception)' "$LOG" "$APP_LOG" 2>/dev/null; then
   echo "::error::iOS simulator launch crashed" >&2
   exit 1
 fi

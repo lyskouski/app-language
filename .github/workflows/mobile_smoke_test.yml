@@ -104,6 +104,7 @@ jobs:
   android-emulator:
     name: Build and launch Android app
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v4
@@ -160,79 +161,54 @@ jobs:
           path: ${{ steps.android_apk.outputs.apk_path }}
           if-no-files-found: error
 
-      - name: Install Android emulator system image
+      - name: Verify Android hardware acceleration
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-            "platform-tools" "emulator" \
-            "platforms;android-35" \
-            "system-images;android-35;google_apis;x86_64"
+          if [ ! -e /dev/kvm ]; then
+            echo "::error::KVM is unavailable; the Android emulator cannot start reliably"
+            exit 1
+          fi
+          echo "KVM is available"
 
-      - name: Smoke-test Android app in emulator
+      - name: Start Android emulator and run smoke test
+        timeout-minutes: 15
+        uses: reactivecircus/android-emulator-runner@v2
         env:
           APK_PATH: ${{ steps.android_apk.outputs.apk_path }}
-        run: |
-          AVD_NAME="tlum_api35"
-          echo "no" | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
-            --force --name "$AVD_NAME" \
-            --package "system-images;android-35;google_apis;x86_64" \
-            --device "pixel_7"
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -no-metrics
+          disable-animations: true
+          script: |
+            LOG="$RUNNER_TEMP/tlum_android_smoke.log"
+            : >"$LOG"
 
-          LOG="$RUNNER_TEMP/tlum_android_smoke.log"
-          "$ANDROID_HOME/emulator/emulator" \
-            -avd "$AVD_NAME" -no-window -no-audio -no-boot-anim \
-            -gpu swiftshader_indirect -no-snapshot-save -wipe-data \
-            >"$LOG" 2>&1 &
-          EMULATOR_PID=$!
+            adb install -r "$APK_PATH"
+            adb logcat -c
+            adb shell monkey -p com.tercad.tlum -c android.intent.category.LAUNCHER 1
+            sleep 20
 
-          cleanup_emulator() {
-            kill "$EMULATOR_PID" 2>/dev/null || true
-          }
-          trap cleanup_emulator EXIT
+            adb shell screencap -p /sdcard/tlum_android_smoke.png
+            adb pull /sdcard/tlum_android_smoke.png "$RUNNER_TEMP/tlum_android_smoke.png"
 
-          "$ANDROID_HOME/platform-tools/adb" wait-for-device
-          BOOTED=false
-          for attempt in $(seq 1 180); do
-            if [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
-              BOOTED=true
-              break
-            fi
-            sleep 2
-          done
-          if [ "$BOOTED" != "true" ]; then
-            echo "::error::Android emulator did not finish booting"
+            adb logcat -d -t 3000 >"$LOG"
             cat "$LOG"
-            exit 1
-          fi
 
-          "$ANDROID_HOME/platform-tools/adb" install -r "$APK_PATH"
-          "$ANDROID_HOME/platform-tools/adb" logcat -c
-          "$ANDROID_HOME/platform-tools/adb" shell monkey \
-            -p com.tercad.tlum -c android.intent.category.LAUNCHER 1
-          sleep 20
+            if grep -nEi \
+              'FATAL EXCEPTION|Fatal signal|AndroidRuntime.*FATAL|Application crashed|APP CRASHED|Fatal Python error|Traceback \(most recent call last\)' "$LOG"; then
+              echo "::error::Android app crashed during emulator smoke test" >&2
+              exit 1
+            fi
 
-          "$ANDROID_HOME/platform-tools/adb" shell screencap -p /sdcard/tlum_android_smoke.png
-          "$ANDROID_HOME/platform-tools/adb" pull \
-            /sdcard/tlum_android_smoke.png "$RUNNER_TEMP/tlum_android_smoke.png"
+            APP_PID=$(adb shell pidof com.tercad.tlum 2>/dev/null | tr -d '\r')
+            if [ -z "$APP_PID" ]; then
+              echo "::error::Android app process is not running after launch" >&2
+              exit 1
+            fi
 
-          {
-            echo "=== Android emulator log ==="
-            "$ANDROID_HOME/platform-tools/adb" logcat -d -t 3000
-          } >>"$LOG"
-          cat "$LOG"
-
-          if "$ANDROID_HOME/platform-tools/adb" logcat -d -t 3000 | grep -nEi \
-            'FATAL EXCEPTION|Fatal signal|AndroidRuntime.*FATAL|Application crashed|APP CRASHED|Fatal Python error|Traceback \(most recent call last\)'; then
-            echo "::error::Android app crashed during emulator smoke test" >&2
-            exit 1
-          fi
-
-          if [ -z "$("$ANDROID_HOME/platform-tools/adb" shell pidof com.tercad.tlum 2>/dev/null | tr -d '\r')" ]; then
-            echo "::error::Android app process is not running after launch" >&2
-            exit 1
-          fi
-
-          echo "Android emulator smoke test passed"
+            echo "Android emulator smoke test passed"
 
       - name: Upload Android emulator smoke-test log
         if: failure()
