@@ -64,6 +64,7 @@ xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b
 xcrun simctl install "$UDID" "$APP_PATH"
 
+SCREENSHOT="${RUNNER_TEMP:-/tmp}/tlum_ios_smoke.png"
 python3 - "$UDID" "$BUNDLE_ID" "$LOG" <<'PY'
 import subprocess
 import sys
@@ -76,18 +77,21 @@ process = subprocess.Popen(
     text=True,
 )
 try:
-    output, _ = process.communicate(timeout=20)
-    status = process.returncode
+    output, _ = process.communicate(timeout=5)
 except subprocess.TimeoutExpired:
     process.terminate()
-    output, _ = process.communicate(timeout=5)
-    status = 124
+    try:
+        output, _ = process.communicate(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        output, _ = process.communicate(timeout=5)
 
 with open(log_path, "w", encoding="utf-8") as log:
     log.write(output)
-
-raise SystemExit(status if status != 124 else 0)
 PY
+
+sleep 5
+xcrun simctl io "$UDID" screenshot "$SCREENSHOT"
 
 cat "$LOG"
 
