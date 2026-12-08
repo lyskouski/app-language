@@ -140,10 +140,42 @@ if [ -z "$LAUNCH_PID" ]; then
 fi
 
 echo "Tlum launched with simulator PID $LAUNCH_PID"
-sleep 10
-xcrun simctl io "$UDID" screenshot "$SCREENSHOT"
+APP_RUNNING=false
+for attempt in $(seq 1 15); do
+  if [ -n "$LAUNCH_PID" ] && xcrun simctl spawn "$UDID" ps -ax -o pid= 2>/dev/null | tr -d ' ' | grep -qx "$LAUNCH_PID"; then
+    APP_RUNNING=true
+  else
+    APP_RUNNING=false
+    break
+  fi
+  sleep 1
+done
 
-sleep 2
+if [ "$APP_RUNNING" != "true" ]; then
+  sleep 2
+  kill "$LOG_STREAM_PID" 2>/dev/null || true
+  wait "$LOG_STREAM_PID" 2>/dev/null || true
+
+  echo "::error::Tlum exited before the simulator smoke-test completed" >&2
+  xcrun simctl spawn "$UDID" log show --last 30s --style compact 2>/dev/null |
+    grep -Ei "tlum|com\\.tercad\\.tlum|fatal|crash|exception|python|libpython|sig(trap|abrt|bus)|dyld|assert" |
+    tail -300 >&2 || true
+
+  CRASH_DIRS="$HOME/Library/Logs/DiagnosticReports
+$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Logs/CrashReporter
+$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Containers/Shared/AppGroup"
+  mkdir -p "$RUNNER_TEMP/tlum-ios-crash-reports"
+  for root in $CRASH_DIRS; do
+    if [ -d "$root" ]; then
+      find "$root" -type f \( -name '*tlum*' -o -name '*.ips' -o -name '*.crash' \) \
+        -exec cp -f {} "$RUNNER_TEMP/tlum-ios-crash-reports/" \; 2>/dev/null || true
+    fi
+  done
+
+  exit 1
+fi
+
+xcrun simctl io "$UDID" screenshot "$SCREENSHOT"
 kill "$LOG_STREAM_PID" 2>/dev/null || true
 wait "$LOG_STREAM_PID" 2>/dev/null || true
 

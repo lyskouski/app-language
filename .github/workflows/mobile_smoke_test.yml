@@ -99,6 +99,7 @@ jobs:
             ${{ runner.temp }}/tlum-ios-simulator.log
             ${{ runner.temp }}/tlum-ios-simulator.app.log
             ${{ runner.temp }}/tlum-ios-simulator.crash.log
+            ${{ runner.temp }}/tlum-ios-crash-reports/
           if-no-files-found: ignore
 
   android-emulator:
