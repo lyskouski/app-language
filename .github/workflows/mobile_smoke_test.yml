@@ -167,6 +167,9 @@ jobs:
             echo "::error::KVM is unavailable; the Android emulator cannot start reliably"
             exit 1
           fi
+          sudo chown "$USER":"$USER" /dev/kvm
+          sudo chmod 0660 /dev/kvm
+          ls -l /dev/kvm
           echo "KVM is available"
 
       - name: Start Android emulator and run smoke test
@@ -175,11 +178,16 @@ jobs:
         env:
           APK_PATH: ${{ steps.android_apk.outputs.apk_path }}
         with:
+          avd-name: tlum_api35
           api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_7
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -no-metrics
+          cores: 2
+          ram-size: 2048
+          disk-size: 4096
+          channel: stable
+          force-avd-create: true
           disable-animations: true
           script: |
             LOG="$RUNNER_TEMP/tlum_android_smoke.log"
