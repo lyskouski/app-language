@@ -60,6 +60,15 @@ class TestDependencyInjection:
         # The service should exist regardless of PortAudio availability
         # Actual recording will gracefully fail if PortAudio is not available
 
+    def test_fresh_database_initializes_startup_schema(self, tmp_path):
+        """A fresh install must initialize all startup database tables."""
+        container = DependencyContainer(str(tmp_path))
+
+        languages = container.config_repository().get_all_languages()
+
+        assert languages
+        assert any(language['locale'] == 'EN' for language in languages)
+
 
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])
