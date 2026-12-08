@@ -29,12 +29,30 @@ print(next((scheme for scheme in schemes if scheme.lower() == "tlum"), schemes[0
 PY
 )
 
+SIMULATOR_ARCH=$(uname -m)
+case "$SIMULATOR_ARCH" in
+  arm64)
+    ;;
+  x86_64)
+    echo "::error::Kivy-iOS simulator smoke testing requires an arm64 macOS runner; x86_64 simulator architectures are not built by the current recipes" >&2
+    exit 1
+    ;;
+  *)
+    echo "::error::Unsupported macOS architecture: $SIMULATOR_ARCH" >&2
+    exit 1
+    ;;
+esac
+
 xcodebuild \
   -project "$PBXPROJ" \
   -scheme "$SCHEME" \
   -sdk iphonesimulator \
   -configuration Debug \
   -derivedDataPath "$DERIVED_DATA" \
+  ARCHS="$SIMULATOR_ARCH" \
+  VALID_ARCHS="$SIMULATOR_ARCH" \
+  ONLY_ACTIVE_ARCH=NO \
+  EXCLUDED_ARCHS=x86_64 \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   build
