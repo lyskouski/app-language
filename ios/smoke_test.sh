@@ -88,27 +88,47 @@ import subprocess
 import sys
 
 udid, bundle_id, log_path = sys.argv[1:4]
-process = subprocess.Popen(
-    ["xcrun", "simctl", "launch", "--console-pty", udid, bundle_id],
-    stdout=subprocess.PIPE,
-    stderr=subprocess.STDOUT,
-    text=True,
-)
 try:
-    output, _ = process.communicate(timeout=5)
-except subprocess.TimeoutExpired:
-    process.terminate()
-    try:
-        output, _ = process.communicate(timeout=5)
-    except subprocess.TimeoutExpired:
-        process.kill()
-        output, _ = process.communicate(timeout=5)
+    result = subprocess.run(
+        ["xcrun", "simctl", "launch", udid, bundle_id],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    output = result.stdout
+except subprocess.TimeoutExpired as exc:
+    output = exc.stdout or ""
 
 with open(log_path, "w", encoding="utf-8") as log:
     log.write(output)
 PY
 
-sleep 5
+LAUNCH_PID=$(sed -n 's/.*: *\([0-9][0-9]*\)[[:space:]]*$/\1/p' "$LOG" | head -1)
+APP_RUNNING=false
+for attempt in $(seq 1 10); do
+  if [ -n "$LAUNCH_PID" ] && xcrun simctl spawn "$UDID" ps -ax -o pid= 2>/dev/null | tr -d ' ' | grep -qx "$LAUNCH_PID"; then
+    APP_RUNNING=true
+    break
+  fi
+  if xcrun simctl spawn "$UDID" ps -ax -o comm= 2>/dev/null | grep -Eq '(^|/)(tlum|Tlum)$'; then
+    APP_RUNNING=true
+    break
+  fi
+  sleep 1
+done
+
+if [ "$APP_RUNNING" != "true" ]; then
+  echo "::error::Tlum did not remain running after launch" >&2
+  echo "Launch output:" >&2
+  cat "$LOG" >&2
+  xcrun simctl spawn "$UDID" log show --last 30s --style compact 2>/dev/null |
+    grep -Ei 'tlum|fatal|crash|exception|python' | tail -100 >&2 || true
+  exit 1
+fi
+
+sleep 3
 xcrun simctl io "$UDID" screenshot "$SCREENSHOT"
 
 cat "$LOG"
