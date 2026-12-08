@@ -1,0 +1,224 @@
+name: Mobile Platform Smoke Tests
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-simulator:
+    name: Build and launch iOS app
+    runs-on: xcode-27
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Python and iOS build dependencies
+        env:
+          PIP_NO_BINARY: charset-normalizer
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyobjus kivy-ios pbxproj buildozer
+          brew install autoconf automake libtool pkg-config
+          brew link libtool
+
+      - name: Select Xcode and verify iOS SDK
+        run: |
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$LATEST_XCODE" ]; then
+            echo "::error::No Xcode installation found on the runner"
+            exit 1
+          fi
+          sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          xcodebuild -version
+          IOS_SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "Building with iOS SDK $IOS_SDK_VERSION"
+
+      - name: Install Metal Toolchain
+        run: |
+          if ! xcrun --sdk iphoneos metal --version >/dev/null 2>&1; then
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+          xcrun --sdk iphoneos metal --version
+
+      - name: Raise iOS deployment target
+        run: |
+          chmod +x ios/shim/xcodebuild
+          echo "$GITHUB_WORKSPACE/ios/shim" >> "$GITHUB_PATH"
+          echo "IOS_DEPLOYMENT_TARGET=15.0" >> "$GITHUB_ENV"
+
+      - name: Stub unused ios-deploy helper
+        run: |
+          mkdir -p .buildozer/ios/platform/ios-deploy
+          printf '#!/bin/sh\nexit 0\n' > .buildozer/ios/platform/ios-deploy/ios-deploy
+          chmod +x .buildozer/ios/platform/ios-deploy/ios-deploy
+
+      - name: Build iOS Xcode project
+        env:
+          PYTHONHOME: ""
+          PYTHONPATH: ""
+        run: buildozer ios debug
+
+      - name: Patch generated Info.plist
+        run: |
+          APP_PROJECT_DIR=".buildozer/ios/platform/kivy-ios/tlum-ios"
+          PLIST=$(find "$APP_PROJECT_DIR" -maxdepth 1 -name "*-Info.plist" | head -1)
+          ./ios/patch_info_plist.sh "$PLIST"
+
+      - name: Smoke-test iOS app in simulator
+        run: ./ios/smoke_test.sh ".buildozer/ios/platform/kivy-ios/tlum-ios"
+
+      - name: Upload iOS simulator smoke-test log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-smoke-log
+          path: ${{ runner.temp }}/tlum-ios-simulator.log
+          if-no-files-found: ignore
+
+  android-emulator:
+    name: Build and launch Android app
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android build dependencies
+        env:
+          PIP_NO_BINARY: charset-normalizer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake libtool m4 \
+            libffi-dev pkg-config libltdl-dev unzip \
+            build-essential gcc g++
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install --upgrade git+https://github.com/kivy/python-for-android.git@develop
+          pip install --upgrade git+https://github.com/kivy/buildozer.git@master
+
+      - name: Patch upstream buildozer build-tools selection
+        run: python3 android/patch_buildozer_build_tools.py
+
+      - name: Build Android debug APK
+        env:
+          PYTHONHOME: ""
+          PYTHONPATH: ""
+          LDFLAGS: "-Wl,-z,max-page-size=16384"
+        run: buildozer android debug
+
+      - name: Locate Android APK
+        id: android_apk
+        run: |
+          APK_PATH=$(find build -name "*.apk" -type f | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "::error::Android APK was not produced" >&2
+            exit 1
+          fi
+          cp "$APK_PATH" "$GITHUB_WORKSPACE/tlum_android_smoke.apk"
+          echo "apk_path=$GITHUB_WORKSPACE/tlum_android_smoke.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Android smoke-test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tlum_android_smoke.apk
+          path: ${{ steps.android_apk.outputs.apk_path }}
+          if-no-files-found: error
+
+      - name: Install Android emulator system image
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" "emulator" \
+            "platforms;android-35" \
+            "system-images;android-35;google_apis;x86_64"
+
+      - name: Smoke-test Android app in emulator
+        env:
+          APK_PATH: ${{ steps.android_apk.outputs.apk_path }}
+        run: |
+          AVD_NAME="tlum_api35"
+          echo "no" | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            --force --name "$AVD_NAME" \
+            --package "system-images;android-35;google_apis;x86_64" \
+            --device "pixel_7"
+
+          LOG="$RUNNER_TEMP/tlum_android_smoke.log"
+          "$ANDROID_HOME/emulator/emulator" \
+            -avd "$AVD_NAME" -no-window -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -no-snapshot-save -wipe-data \
+            >"$LOG" 2>&1 &
+          EMULATOR_PID=$!
+
+          cleanup_emulator() {
+            kill "$EMULATOR_PID" 2>/dev/null || true
+          }
+          trap cleanup_emulator EXIT
+
+          "$ANDROID_HOME/platform-tools/adb" wait-for-device
+          BOOTED=false
+          for attempt in $(seq 1 180); do
+            if [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+              BOOTED=true
+              break
+            fi
+            sleep 2
+          done
+          if [ "$BOOTED" != "true" ]; then
+            echo "::error::Android emulator did not finish booting"
+            cat "$LOG"
+            exit 1
+          fi
+
+          "$ANDROID_HOME/platform-tools/adb" install -r "$APK_PATH"
+          "$ANDROID_HOME/platform-tools/adb" logcat -c
+          "$ANDROID_HOME/platform-tools/adb" shell monkey \
+            -p com.tercad.tlum -c android.intent.category.LAUNCHER 1
+          sleep 20
+
+          {
+            echo "=== Android emulator log ==="
+            "$ANDROID_HOME/platform-tools/adb" logcat -d -t 3000
+          } >>"$LOG"
+          cat "$LOG"
+
+          if "$ANDROID_HOME/platform-tools/adb" logcat -d -t 3000 | grep -nEi \
+            'FATAL EXCEPTION|Fatal signal|AndroidRuntime.*FATAL|Application crashed|APP CRASHED|Fatal Python error|Traceback \(most recent call last\)'; then
+            echo "::error::Android app crashed during emulator smoke test" >&2
+            exit 1
+          fi
+
+          if [ -z "$("$ANDROID_HOME/platform-tools/adb" shell pidof com.tercad.tlum 2>/dev/null | tr -d '\r')" ]; then
+            echo "::error::Android app process is not running after launch" >&2
+            exit 1
+          fi
+
+          echo "Android emulator smoke test passed"
+
+      - name: Upload Android emulator smoke-test log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-emulator-smoke-log
+          path: ${{ runner.temp }}/tlum_android_smoke.log
+          if-no-files-found: ignore
