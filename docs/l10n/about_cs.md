@@ -27,7 +27,7 @@ Procvičování
   - Přidejte označený text i s překladem do kategorie slovníku
   - Knihovna textů v každé kategorii si pamatuje naposledy otevřenou stránku a postup čtení
   - Podporované formáty: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Kartičky: slovo na přední straně kartičky a jeho překlad na zadní straně
-- Harmonika: písemné cvičení — napište původní text nebo jeho překlad
-- Akustická harmonika: písemné cvičení podle toho, co slyšíte
-- Artikulace: nástroj pro trénink výslovnosti
+- Kontrola: slovo na přední straně kartičky a jeho překlad na zadní straně
+- Psaní: písemné cvičení — napište původní text nebo jeho překlad
+- Poslech: písemné cvičení podle toho, co slyšíte
+- Mluvení: nástroj pro trénink výslovnosti

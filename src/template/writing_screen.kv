@@ -3,12 +3,11 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-#:import PhoneticsWidget component.phonetics_widget
+#:import WritingWidget component.writing_widget
 
-<PhoneticsScreen>:
+<WritingScreen>:
     BoxLayout:
         orientation: 'vertical'
-
         ActionBar:
             height: app.theme.md3_button_height
             ActionView:
@@ -16,16 +15,15 @@
                 ActionPrevious:
                     with_previous: True
                     on_release: app.next_screen('main_screen')
-                    title: app._('game_phonetics', app.locale)
+                    title: app._('game_writing', app.locale)
                 ActionButton:
                     text: app._('button_clear', app.locale)
-                    on_release: app.next_screen('phonetics_screen')
+                    on_release: app.next_screen('writing_screen')
                 ActionButton:
                     text: app._('button_shuffle', app.locale)
                     on_release:
                         app.init_store(force_shuffle=True)
                         app.refresh_widgets()
-
         Accordion:
             # Title strips sit on the left in landscape and on top in portrait
             orientation: 'vertical' if app.is_portrait else 'horizontal'
@@ -33,20 +31,20 @@
                 title: "%s & %s" % (app.locale_to, app.locale_from)
                 collapse: False
                 BoxLayout:
-                    PhoneticsWidget:
+                    WritingWidget:
                         origin: True
                         secondary: True
             AccordionItem:
                 title: "%s -> %s" % (app.locale_to, app.locale_from)
                 collapse: True
                 BoxLayout:
-                    PhoneticsWidget:
+                    WritingWidget:
                         origin: True
                         secondary: False
             AccordionItem:
-                title: "%s -> %s" % (app.locale_to, app.locale_to)
+                title: "%s -> %s" % (app.locale_from, app.locale_to)
                 collapse: True
                 BoxLayout:
-                    PhoneticsWidget:
+                    WritingWidget:
                         origin: False
                         secondary: True

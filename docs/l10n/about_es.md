@@ -27,7 +27,7 @@ Prácticas
   - Añade la selección con su traducción a una categoría del diccionario
   - Una biblioteca de textos en cada categoría recuerda la última página abierta y tu progreso de lectura
   - Formatos compatibles: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Tarjetas: una palabra en el anverso de la tarjeta y su traducción en el reverso
-- Armónica: un ejercicio de escritura: escribe el texto original o su traducción
-- Armónica acústica: un ejercicio de escritura basado en lo que escuchas
-- Articulación: una herramienta para entrenar la pronunciación
+- Comprobación: una palabra en el anverso de la tarjeta y su traducción en el reverso
+- Expresión escrita: un ejercicio de escritura: escribe el texto original o su traducción
+- Comprensión auditiva: un ejercicio de escritura basado en lo que escuchas
+- Expresión oral: una herramienta para entrenar la pronunciación

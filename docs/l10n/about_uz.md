@@ -27,7 +27,7 @@ Mashqlar
   - Belgilangan qismni tarjimasi bilan birga lugʻat toifasiga qoʻshing
   - Har bir toifadagi matnlar kutubxonasi oxirgi ochilgan sahifa va oʻqish jarayonini eslab qoladi
   - Qoʻllab-quvvatlanadigan formatlar: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Kartochkalar: kartochkaning old tomonida soʻz, orqa tomonida esa uning tarjimasi
-- Garmonika: yozish mashqi: asl matnni yoki uning tarjimasini yozing
-- Akustik garmonika: eshitganingizga asoslangan yozish mashqi
-- Artikulyatsiya: talaffuzni mashq qilish vositasi
+- Tekshirish: kartochkaning old tomonida soʻz, orqa tomonida esa uning tarjimasi
+- Yozish: yozish mashqi: asl matnni yoki uning tarjimasini yozing
+- Tinglash: eshitganingizga asoslangan yozish mashqi
+- Gapirish: talaffuzni mashq qilish vositasi

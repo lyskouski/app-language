@@ -3,5 +3,5 @@
 
 from kivy.uix.screenmanager import Screen
 
-class PhoneticsScreen(Screen):
+class WritingScreen(Screen):
     pass

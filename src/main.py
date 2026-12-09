@@ -66,13 +66,13 @@ for _script_font in (
 from l18n.script_fonts import install_script_fallback
 install_script_fallback()
 
-from component.card_screen import CardScreen
+from component.checking_screen import CheckingScreen
 from component.loading_screen import LoadingScreen
 from component.main_screen import MainScreen
-from component.dictionary_screen import DictionaryScreen
+from component.writing_screen import WritingScreen
 from component.dictionary_management_screen import DictionaryManagementScreen
-from component.phonetics_screen import PhoneticsScreen
-from component.articulation_screen import ArticulationScreen
+from component.listening_screen import ListeningScreen
+from component.speaking_screen import SpeakingScreen
 from component.store_update_screen import StoreUpdateScreen
 from component.structure_screen import StructureScreen
 from component.structure_update_screen import StructureUpdateScreen
@@ -91,10 +91,10 @@ from application.services.recorder_service import cleanup_temporary_recordings
 
 ## Load all widgets (for distribution) to avoid:
 # AttributeError: module 'component' has no attribute 'recorder_widget'
-import component.harmonica_widget
-import component.phonetics_widget
+import component.writing_widget
+import component.listening_widget
 import component.recorder_widget
-import component.card_layout_widget
+import component.checking_layout_widget
 import component.searchable_spinner
 
 from kivy.app import App
@@ -364,15 +364,15 @@ class MainApp(App):
         sm = ScreenManager()
         screens = [
             (MainScreen, 'main_screen'),
-            (DictionaryScreen, 'dictionary_screen'),
+            (WritingScreen, 'writing_screen'),
             (DictionaryManagementScreen, 'dictionary_management_screen'),
-            (PhoneticsScreen, 'phonetics_screen'),
-            (ArticulationScreen, 'articulation_screen'),
+            (ListeningScreen, 'listening_screen'),
+            (SpeakingScreen, 'speaking_screen'),
             (StructureScreen, 'structure_screen'),
             (StructureUpdateScreen, 'structure_update_screen'),
             (StoreUpdateScreen, 'store_update_screen'),
             (LoadingScreen, 'loading_screen'),
-            (CardScreen, 'card_screen'),
+            (CheckingScreen, 'checking_screen'),
             (SettingsScreen, 'settings_screen'),
             (VocabularyAddScreen, 'vocabulary_add_screen'),
             (CategoryAddScreen, 'category_add_screen'),

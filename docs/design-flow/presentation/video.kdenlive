@@ -257,7 +257,7 @@
  <chain id="chain8" out="00:00:09.277">
   <property name="length">437</property>
   <property name="eof">pause</property>
-  <property name="resource">s07-cards.wav</property>
+  <property name="resource">s07-checking.wav</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="seekable">1</property>
   <property name="audio_index">0</property>
@@ -288,7 +288,7 @@
  <chain id="chain9" out="00:00:11.745">
   <property name="length">553</property>
   <property name="eof">pause</property>
-  <property name="resource">s08-harmonica.wav</property>
+  <property name="resource">s08-writing.wav</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="seekable">1</property>
   <property name="audio_index">0</property>
@@ -319,7 +319,7 @@
  <chain id="chain10" out="00:00:09.617">
   <property name="length">453</property>
   <property name="eof">pause</property>
-  <property name="resource">s09-acoustic-harmonica.wav</property>
+  <property name="resource">s09-listening.wav</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="seekable">1</property>
   <property name="audio_index">0</property>
@@ -350,7 +350,7 @@
  <chain id="chain11" out="00:00:17.298">
   <property name="length">814</property>
   <property name="eof">pause</property>
-  <property name="resource">s10-articulation.wav</property>
+  <property name="resource">s10-speaking.wav</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="seekable">1</property>
   <property name="audio_index">0</property>
@@ -1193,7 +1193,7 @@
  <chain id="chain24" out="00:00:09.277">
   <property name="length">437</property>
   <property name="eof">pause</property>
-  <property name="resource">s07-cards.wav</property>
+  <property name="resource">s07-checking.wav</property>
   <property name="mlt_service">avformat</property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">audio</property>
@@ -1221,7 +1221,7 @@
  <chain id="chain25" out="00:00:11.745">
   <property name="length">553</property>
   <property name="eof">pause</property>
-  <property name="resource">s08-harmonica.wav</property>
+  <property name="resource">s08-writing.wav</property>
   <property name="mlt_service">avformat</property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">audio</property>
@@ -1249,7 +1249,7 @@
  <chain id="chain26" out="00:00:09.617">
   <property name="length">453</property>
   <property name="eof">pause</property>
-  <property name="resource">s09-acoustic-harmonica.wav</property>
+  <property name="resource">s09-listening.wav</property>
   <property name="mlt_service">avformat</property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">audio</property>
@@ -1277,7 +1277,7 @@
  <chain id="chain27" out="00:00:17.298">
   <property name="length">814</property>
   <property name="eof">pause</property>
-  <property name="resource">s10-articulation.wav</property>
+  <property name="resource">s10-speaking.wav</property>
   <property name="mlt_service">avformat</property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">audio</property>

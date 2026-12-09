@@ -5,7 +5,7 @@
 
 #:import RecorderWidget component.recorder_widget
 
-<ArticulationScreen>:
+<SpeakingScreen>:
     BoxLayout:
         orientation: 'vertical'
 
@@ -16,7 +16,7 @@
                 ActionPrevious:
                     with_previous: True
                     on_release: app.next_screen('main_screen')
-                    title: app._('game_articulation', app.locale)
+                    title: app._('game_speaking', app.locale)
 
         RecorderWidget:
             orientation: 'horizontal'

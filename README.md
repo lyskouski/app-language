@@ -33,10 +33,10 @@ pinpoint pronunciation gaps, and machine learning to boost vocabulary proficienc
         - Listen to the pronunciation of the selection
         - Add the selection with its translation to a category of the dictionary
         - Keep a library of texts per category, with the last opened page and reading completeness
-    - Cards: a word and its translation on the back of the card
-    - Harmonica: a writing experience (write either an original text or a translation)
-    - Acoustic Harmonica: a writing experience based on sounds
-    - Articulation: a pronunciation training tool
+    - Checking: a word and its translation on the back of the card
+    - Writing: a writing experience (write either an original text or a translation)
+    - Listening: a writing experience based on sounds
+    - Speaking: a pronunciation training tool
 
 ### Supported text formats (Reading)
 
@@ -59,9 +59,9 @@ pinpoint pronunciation gaps, and machine learning to boost vocabulary proficienc
 
 ## Screenshots
 
-<img title="Tlum: Main Screen" src="./docs/design-flow/screenshots/1_main.png" width="240" /> . <img title="Tlum: Category" src="./docs/design-flow/screenshots/3_category.png" width="240" /> . <img title="Tlum: Cards" src="./docs/design-flow/screenshots/4_cards.png" width="240" />
+<img title="Tlum: Main Screen" src="./docs/design-flow/screenshots/1_main.png" width="240" /> . <img title="Tlum: Category" src="./docs/design-flow/screenshots/3_category.png" width="240" /> . <img title="Tlum: Checking" src="./docs/design-flow/screenshots/4_checking.png" width="240" />
 
-<img title="Tlum: Harmonica" src="./docs/design-flow/screenshots/5_harmonica.png" width="240" /> . <img title="Tlum: Acoustic Harmonica" src="./docs/design-flow/screenshots/6_harmonica_acoustic.png" width="240" /> . <img title="Tlum: Articulation" src="./docs/design-flow/screenshots/7_articulation.png" width="240" />
+<img title="Tlum: Writing" src="./docs/design-flow/screenshots/5_writing.png" width="240" /> . <img title="Tlum: Listening" src="./docs/design-flow/screenshots/6_listening.png" width="240" /> . <img title="Tlum: Speaking" src="./docs/design-flow/screenshots/7_speaking.png" width="240" />
 
 ## Support (Sponsorship)
 

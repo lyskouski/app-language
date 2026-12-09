@@ -16,7 +16,7 @@ for (and complain about) in those apps, and proposes a prioritised backlog for T
 | Area | Current state (from the codebase) |
 | --- | --- |
 | Content model | User-created language pairs → categories → items (`origin`, `translation`, optional `sound`, `image`) |
-| Practices | Cards, Harmonica (typing), Acoustic Harmonica (dictation), Articulation (pronunciation) |
+| Practices | Checking (flashcards), Writing (typing), Listening (dictation), Speaking (pronunciation) |
 | Scheduling | Custom ML profiler (`SQLiteMLVocabularyProfiler`): char embeddings + correct/incorrect counts + recency → priority ordering |
 | Pronunciation | Recording + audio comparison (`librosa` on desktop, native comparators on Android/iOS) |
 | Audio | Bundled sound files; fallback TTS via an **unofficial Google Translate endpoint** (`media_service.py`) |
@@ -131,13 +131,13 @@ These show strong demand for **learning words in context** (example sentences), 
 ### Phase 2 — Learning effectiveness
 
 6. **Adopt FSRS** (G2) via `fsrs` (py-fsrs, MIT, pure Python — works with Kivy/p4a). Map practice outcomes
-   to Again/Hard/Good/Easy (e.g. Harmonica typos → Hard, wrong → Again). Keep the current ML profiler as a
+   to Again/Hard/Good/Easy (e.g. Writing typos → Hard, wrong → Again). Keep the current ML profiler as a
    tie-breaker for ordering new words by complexity. Add `due_at`, `stability`, `difficulty` columns via a
    new DB patch in `src/patches/`.
 7. **Starter content catalogue** (G3): curated frequency lists (top 500/1000 words) per language pair,
    downloadable from the GitHub repo/releases, using the existing JSON import format.
 8. **Example sentences & notes** (G8): extend `vocabulary_items` with `example`, `note`; add a cloze
-   variant of Harmonica (fill the gap in a sentence).
+   variant of Writing (fill the gap in a sentence).
 9. **More quiz modes** (G11): multiple choice, listening choice (hear → pick), matching pairs.
 
 ### Phase 3 — Platform & trust
@@ -162,7 +162,7 @@ These show strong demand for **learning words in context** (example sentences), 
 16. **Optional AI helper** (theme 11): opt-in, bring-your-own-key or local model: generate example
     sentences, mnemonics, and translations for a category. Must stay optional to preserve privacy.
 17. **Image support in practices**: the `image` field already exists in `VocabularyItem` — surface it on
-    Cards and allow picking images when adding words (Drops-style visual learning).
+    Checking and allow picking images when adding words (Drops-style visual learning).
 
 ### Not recommended
 

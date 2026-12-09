@@ -27,7 +27,7 @@ Exercices
   - Ajoutez la sélection et sa traduction à une catégorie du dictionnaire
   - Une bibliothèque de textes par catégorie mémorise la dernière page ouverte et votre progression de lecture
   - Formats pris en charge : TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Cartes : un mot au recto de la carte et sa traduction au verso
-- Harmonica : un exercice d'écriture – écrivez soit le texte original, soit sa traduction
-- Harmonica acoustique : un exercice d'écriture basé sur ce que vous entendez
-- Articulation : un outil d'entraînement à la prononciation
+- Vérifier : un mot au recto de la carte et sa traduction au verso
+- Écrire : un exercice d'écriture – écrivez soit le texte original, soit sa traduction
+- Écouter : un exercice d'écriture basé sur ce que vous entendez
+- Parler : un outil d'entraînement à la prononciation

@@ -16,7 +16,7 @@ L'Application ne contient ni publicité, ni outils d'analyse ou de suivi, et n'u
 
 ## Microphone et enregistrements vocaux
 
-La fonction d'entraînement à la prononciation (« Articulation ») utilise le microphone de votre appareil pour
+La fonction d'entraînement à la prononciation (« Parler ») utilise le microphone de votre appareil pour
 enregistrer votre voix, mais uniquement après que vous avez appuyé sur le bouton « Enregistrer ». L'enregistrement
 s'arrête automatiquement au bout de 15 secondes au maximum.
 

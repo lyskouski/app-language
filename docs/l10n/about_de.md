@@ -27,7 +27,7 @@ Funktionen
   - Die Auswahl samt Übersetzung zu einer Kategorie des Wörterbuchs hinzufügen
   - Eine Textbibliothek je Kategorie merkt sich die zuletzt geöffnete Seite und den Lesefortschritt
   - Unterstützte Formate: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Karten: vorne auf der Karte steht ein Wort, auf der Rückseite seine Übersetzung
-- Harmonika: eine Schreibübung – schreiben Sie entweder den Originaltext oder seine Übersetzung
-- Akustische Harmonika: eine Schreibübung nach Gehör
-- Artikulation: ein Werkzeug zum Trainieren der Aussprache
+- Überprüfen: vorne auf der Karte steht ein Wort, auf der Rückseite seine Übersetzung
+- Schreiben: eine Schreibübung – schreiben Sie entweder den Originaltext oder seine Übersetzung
+- Hören: eine Schreibübung nach Gehör
+- Sprechen: ein Werkzeug zum Trainieren der Aussprache

@@ -27,7 +27,7 @@ Esercizi
   - Aggiungi la selezione con la sua traduzione a una categoria del dizionario
   - Una biblioteca di testi per ogni categoria ricorda l'ultima pagina aperta e i tuoi progressi di lettura
   - Formati supportati: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Schede: una parola sul fronte della scheda e la sua traduzione sul retro
-- Armonica: un esercizio di scrittura: scrivi il testo originale oppure la sua traduzione
-- Armonica acustica: un esercizio di scrittura basato su ciò che ascolti
-- Articolazione: uno strumento per allenare la pronuncia
+- Verifica: una parola sul fronte della scheda e la sua traduzione sul retro
+- Scrittura: un esercizio di scrittura: scrivi il testo originale oppure la sua traduzione
+- Ascolto: un esercizio di scrittura basato su ciò che ascolti
+- Parlato: uno strumento per allenare la pronuncia

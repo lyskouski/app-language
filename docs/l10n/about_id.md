@@ -27,7 +27,7 @@ Latihan
   - Tambahkan bagian yang dipilih beserta terjemahannya ke kategori kamus
   - Pustaka teks di setiap kategori mengingat halaman terakhir yang dibuka dan kemajuan membaca Anda
   - Format yang didukung: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Kartu: kata di bagian depan kartu dan terjemahannya di bagian belakang
-- Harmonika: latihan menulis: tulis teks asli atau terjemahannya
-- Harmonika Akustik: latihan menulis berdasarkan apa yang Anda dengar
-- Artikulasi: alat untuk melatih pelafalan
+- Memeriksa: kata di bagian depan kartu dan terjemahannya di bagian belakang
+- Menulis: latihan menulis: tulis teks asli atau terjemahannya
+- Mendengarkan: latihan menulis berdasarkan apa yang Anda dengar
+- Berbicara: alat untuk melatih pelafalan

@@ -27,7 +27,7 @@ Practices
   - Add the selection and its translation to a dictionary category
   - Keep a library of texts in each category that remembers the last opened page and your reading progress
   - Supported formats: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Cards: a word on the front of the card and its translation on the back
-- Harmonica: a writing exercise: write either the original text or its translation
-- Acoustic Harmonica: a writing exercise based on what you hear
-- Articulation: a pronunciation training tool
+- Checking: a word on the front of the card and its translation on the back
+- Writing: a writing exercise: write either the original text or its translation
+- Listening: a writing exercise based on what you hear
+- Speaking: a pronunciation training tool

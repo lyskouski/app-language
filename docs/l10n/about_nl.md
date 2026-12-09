@@ -27,7 +27,7 @@ Oefeningen
   - Voeg de selectie met de vertaling toe aan een categorie van het woordenboek
   - Een tekstbibliotheek per categorie onthoudt de laatst geopende pagina en je leesvoortgang
   - Ondersteunde formaten: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Kaarten: een woord op de voorkant van de kaart en de vertaling op de achterkant
-- Harmonica: een schrijfoefening: schrijf de oorspronkelijke tekst of de vertaling ervan
-- Akoestische harmonica: een schrijfoefening op basis van wat je hoort
-- Articulatie: een hulpmiddel om je uitspraak te trainen
+- Controleren: een woord op de voorkant van de kaart en de vertaling op de achterkant
+- Schrijven: een schrijfoefening: schrijf de oorspronkelijke tekst of de vertaling ervan
+- Luisteren: een schrijfoefening op basis van wat je hoort
+- Spreken: een hulpmiddel om je uitspraak te trainen

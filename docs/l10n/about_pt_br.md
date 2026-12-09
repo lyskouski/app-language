@@ -27,7 +27,7 @@ Práticas
   - Adicione a seleção com a tradução a uma categoria do dicionário
   - Uma biblioteca de textos em cada categoria guarda a última página aberta e o progresso da leitura
   - Formatos suportados: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Cartões: uma palavra na frente do cartão e sua tradução no verso
-- Gaita: um exercício de escrita: escreva o texto original ou a sua tradução
-- Gaita acústica: um exercício de escrita baseado no que você ouve
-- Articulação: uma ferramenta para treinar a pronúncia
+- Verificação: uma palavra na frente do cartão e sua tradução no verso
+- Escrita: um exercício de escrita: escreva o texto original ou a sua tradução
+- Escuta: um exercício de escrita baseado no que você ouve
+- Fala: uma ferramenta para treinar a pronúncia

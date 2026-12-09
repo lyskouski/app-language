@@ -3,9 +3,9 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-#:import CardLayoutWidget component.card_layout_widget
+#:import CheckingLayoutWidget component.checking_layout_widget
 
-<CardWidget@Button>:
+<CheckingWidget@Button>:
     text: root.text_init if self.state == 'down' else root.text_flip
     size_hint: None, None
     size: (self.parent.card_side, self.parent.card_side) if self.parent else (dp(150), dp(150))
@@ -18,7 +18,7 @@
             rounded_rectangle: (self.x + dp(1), self.y + dp(1), self.width - dp(2), self.height - dp(2), dp(8))
             width: dp(2)
 
-<CardScreen@Screen>:
+<CheckingScreen@Screen>:
     BoxLayout:
         orientation: 'vertical'
 
@@ -29,12 +29,12 @@
                 ActionPrevious:
                     with_previous: True
                     on_release: app.next_screen('main_screen')
-                    title: app._('game_cards', app.locale)
+                    title: app._('game_checking', app.locale)
                 ActionButton:
                     text: app._('button_flip', app.locale)
                     on_release:
-                        root.ids.card_widget.flip = not root.ids.card_widget.flip
-                        root.ids.card_widget.load_data()
+                        root.ids.checking_widget.flip = not root.ids.checking_widget.flip
+                        root.ids.checking_widget.load_data()
                 ActionButton:
                     text: app._('button_shuffle', app.locale)
                     on_release:
@@ -44,8 +44,8 @@
         ScrollView:
             do_scroll_x: False
             do_scroll_y: True
-            CardLayoutWidget:
-                id: card_widget
+            CheckingLayoutWidget:
+                id: checking_widget
                 orientation: 'lr-tb'
                 spacing: dp(5), dp(5)
                 size_hint_y: None

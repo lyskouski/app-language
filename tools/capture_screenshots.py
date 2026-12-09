@@ -277,10 +277,10 @@ gen = ScreenshotGenerator(
 gen.inject('1_main', before=show_main)
 gen.inject('2_language_pair', before=open_language_pair)
 gen.inject('3_category', before=show_categories)
-gen.inject('4_cards', before=play('game_cards'))
-gen.inject('5_harmonica', before=play('game_harmonica'))
-gen.inject('6_harmonica_acoustic', before=play('game_harmonica_acoustic'))
-gen.inject('7_articulation', before=play('game_articulation'))
+gen.inject('4_checking', before=play('game_checking'))
+gen.inject('5_writing', before=play('game_writing'))
+gen.inject('6_listening', before=play('game_listening'))
+gen.inject('7_speaking', before=play('game_speaking'))
 gen.inject('8_reading', before=play('game_reading'))
 
 if __name__ == '__main__':

@@ -27,7 +27,7 @@ Təcrübələr
   - Seçilmiş hissəni tərcüməsi ilə birlikdə lüğətin kateqoriyasına əlavə edin
   - Hər kateqoriyadakı mətn kitabxanası son açılmış səhifəni və oxu irəliləyişinizi yadda saxlayır
   - Dəstəklənən formatlar: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Kartlar: kartın ön üzündə söz, arxa üzündə isə onun tərcüməsi
-- Dodaq qarmonu: yazı məşqi: ya orijinal mətni, ya da onun tərcüməsini yazın
-- Akustik dodaq qarmonu: eşitdiklərinizə əsaslanan yazı məşqi
-- Artikulyasiya: tələffüz üzrə məşq aləti
+- Yoxlama: kartın ön üzündə söz, arxa üzündə isə onun tərcüməsi
+- Yazı: yazı məşqi: ya orijinal mətni, ya da onun tərcüməsini yazın
+- Dinləmə: eşitdiklərinizə əsaslanan yazı məşqi
+- Danışıq: tələffüz üzrə məşq aləti

@@ -7,18 +7,18 @@ from kivy.properties import BooleanProperty, StringProperty, ListProperty, Numer
 from kivy.uix.button import Button
 from kivy.uix.stacklayout import StackLayout
 
-class CardWidget(Button):
+class CheckingWidget(Button):
     text_init = StringProperty('')
     text_flip = StringProperty('')
     fallback_background_color = ListProperty([1.0, 1.0, 1.0, 1.0])
 
-class CardLayoutWidget(StackLayout):
+class CheckingLayoutWidget(StackLayout):
     flip = BooleanProperty(False)
     # Side length of a (square) card, recalculated on resize and rotation
     card_side = NumericProperty(dp(150))
 
     def __init__(self, **kwargs):
-        super(CardLayoutWidget, self).__init__(**kwargs)
+        super(CheckingLayoutWidget, self).__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
         self._resource_service = app._container.resource_service()
@@ -42,7 +42,7 @@ class CardLayoutWidget(StackLayout):
         vocabulary_items = app._vocabulary_service.get_current_study_set() if app._vocabulary_service else app.store
 
         for item in vocabulary_items:
-            button = CardWidget()
+            button = CheckingWidget()
             button.text_init = item.translation if self.flip else item.origin
             button.text_flip = item.origin if self.flip else item.translation
             path = app.get_image_dir()

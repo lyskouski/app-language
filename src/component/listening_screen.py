@@ -3,5 +3,5 @@
 
 from kivy.uix.screenmanager import Screen
 
-class DictionaryScreen(Screen):
+class ListeningScreen(Screen):
     pass

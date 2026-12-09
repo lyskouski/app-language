@@ -3,11 +3,12 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-#:import HarmonicaWidget component.harmonica_widget
+#:import ListeningWidget component.listening_widget
 
-<DictionaryScreen>:
+<ListeningScreen>:
     BoxLayout:
         orientation: 'vertical'
+
         ActionBar:
             height: app.theme.md3_button_height
             ActionView:
@@ -15,15 +16,16 @@
                 ActionPrevious:
                     with_previous: True
                     on_release: app.next_screen('main_screen')
-                    title: app._('game_harmonica', app.locale)
+                    title: app._('game_listening', app.locale)
                 ActionButton:
                     text: app._('button_clear', app.locale)
-                    on_release: app.next_screen('dictionary_screen')
+                    on_release: app.next_screen('listening_screen')
                 ActionButton:
                     text: app._('button_shuffle', app.locale)
                     on_release:
                         app.init_store(force_shuffle=True)
                         app.refresh_widgets()
+
         Accordion:
             # Title strips sit on the left in landscape and on top in portrait
             orientation: 'vertical' if app.is_portrait else 'horizontal'
@@ -31,20 +33,20 @@
                 title: "%s & %s" % (app.locale_to, app.locale_from)
                 collapse: False
                 BoxLayout:
-                    HarmonicaWidget:
+                    ListeningWidget:
                         origin: True
                         secondary: True
             AccordionItem:
                 title: "%s -> %s" % (app.locale_to, app.locale_from)
                 collapse: True
                 BoxLayout:
-                    HarmonicaWidget:
+                    ListeningWidget:
                         origin: True
                         secondary: False
             AccordionItem:
-                title: "%s -> %s" % (app.locale_from, app.locale_to)
+                title: "%s -> %s" % (app.locale_to, app.locale_to)
                 collapse: True
                 BoxLayout:
-                    HarmonicaWidget:
+                    ListeningWidget:
                         origin: False
                         secondary: True

@@ -37,10 +37,10 @@
         <li>Reading: read books and texts in the learned language, translate a word or phrase, listen to it, and add it to the dictionary</li>
         <li>Library of texts per category that remembers the last opened page and reading completeness</li>
         <li>Supported text formats: TXT, Markdown, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, AZW3, AZW4, KFX</li>
-        <li>Cards: a word with its translation on the back of the card</li>
-        <li>Harmonica: practice writing either an original text or its translation</li>
-        <li>Acoustic Harmonica: practice writing words you hear</li>
-        <li>Articulation: train pronunciation by comparing your recording with the original</li>
+        <li>Checking: a word with its translation on the back of the card</li>
+        <li>Writing: practice writing either an original text or its translation</li>
+        <li>Listening: practice writing words you hear</li>
+        <li>Speaking: train pronunciation by comparing your recording with the original</li>
         <li>Light and dark interface modes</li>
         <li>Interface in 26 languages</li>
     </ul>
@@ -67,16 +67,16 @@
       <caption>List of Games</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/lyskouski/app-language/main/docs/design-flow/screenshots/game_cards.png</image>
-      <caption>Flash Cards</caption>
+      <image type="source">https://raw.githubusercontent.com/lyskouski/app-language/main/docs/design-flow/screenshots/game_checking.png</image>
+      <caption>Checking</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/lyskouski/app-language/main/docs/design-flow/screenshots/game_harmonica.png</image>
-      <caption>Harmonics</caption>
+      <image type="source">https://raw.githubusercontent.com/lyskouski/app-language/main/docs/design-flow/screenshots/game_writing.png</image>
+      <caption>Writing</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/lyskouski/app-language/main/docs/design-flow/screenshots/game_articulation.png</image>
-      <caption>Articulation</caption>
+      <image type="source">https://raw.githubusercontent.com/lyskouski/app-language/main/docs/design-flow/screenshots/game_speaking.png</image>
+      <caption>Speaking</caption>
     </screenshot>
   </screenshots>
   <launchable type="desktop-id">com.tercad.tlum.desktop</launchable>

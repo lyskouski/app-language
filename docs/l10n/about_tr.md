@@ -27,7 +27,7 @@ Alıştırmalar
   - Seçimi çevirisiyle birlikte sözlükteki bir kategoriye ekleyin
   - Her kategorideki metin kitaplığı son açılan sayfayı ve okuma ilerlemenizi hatırlar
   - Desteklenen biçimler: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Kartlar: kartın ön yüzünde bir kelime, arka yüzünde ise çevirisi
-- Mızıka: bir yazma alıştırması: ya orijinal metni ya da çevirisini yazın
-- Akustik Mızıka: duyduklarınıza dayalı bir yazma alıştırması
-- Artikülasyon: bir telaffuz eğitim aracı
+- Kontrol: kartın ön yüzünde bir kelime, arka yüzünde ise çevirisi
+- Yazma: bir yazma alıştırması: ya orijinal metni ya da çevirisini yazın
+- Dinleme: duyduklarınıza dayalı bir yazma alıştırması
+- Konuşma: bir telaffuz eğitim aracı

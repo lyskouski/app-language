@@ -20,27 +20,27 @@ GAME_TYPES = [
         'display_order': 0
     },
     {
-        'i18n_key': 'game_cards',
-        'route_screen': 'card_screen',
-        'icon_path': 'assets/images/game/card.png',
+        'i18n_key': 'game_checking',
+        'route_screen': 'checking_screen',
+        'icon_path': 'assets/images/game/checking.png',
         'display_order': 1
     },
     {
-        'i18n_key': 'game_harmonica',
-        'route_screen': 'dictionary_screen',
-        'icon_path': 'assets/images/game/dictionary.png',
+        'i18n_key': 'game_writing',
+        'route_screen': 'writing_screen',
+        'icon_path': 'assets/images/game/writing.png',
         'display_order': 2
     },
     {
-        'i18n_key': 'game_harmonica_acoustic',
-        'route_screen': 'phonetics_screen',
-        'icon_path': 'assets/images/game/phonetics.png',
+        'i18n_key': 'game_listening',
+        'route_screen': 'listening_screen',
+        'icon_path': 'assets/images/game/listening.png',
         'display_order': 3
     },
     {
-        'i18n_key': 'game_articulation',
-        'route_screen': 'articulation_screen',
-        'icon_path': 'assets/images/game/articulation.png',
+        'i18n_key': 'game_speaking',
+        'route_screen': 'speaking_screen',
+        'icon_path': 'assets/images/game/speaking.png',
         'display_order': 4
     }
 ]
@@ -313,7 +313,7 @@ class SQLiteConfigRepository:
         # Return predefined games with category's vocabulary source
         return [
             {
-                'text': game['i18n_key'],  # i18n key for localization (e.g., 'game_cards')
+                'text': game['i18n_key'],  # i18n key for localization (e.g., 'game_checking')
                 'description': '',
                 'source': vocabulary_source,  # Category's vocabulary source
                 'logo': game['icon_path'],

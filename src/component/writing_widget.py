@@ -11,13 +11,13 @@ from kivy.uix.widget import Widget
 
 from component.wrapped_row import WrappedLabel, WrappedRow
 
-class HarmonicaWidget(ScrollView):
+class WritingWidget(ScrollView):
     origin = BooleanProperty(False)
     secondary = BooleanProperty(False)
     loading_widget = None
 
     def __init__(self, **kwargs):
-        super(HarmonicaWidget, self).__init__(**kwargs)
+        super(WritingWidget, self).__init__(**kwargs)
         # Cache vocabulary items for validation
         self._vocabulary_items = []
 

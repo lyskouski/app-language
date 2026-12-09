@@ -10,7 +10,7 @@ _TEMPORARY_RECORDING_PATTERN = re.compile(r'tmp_\d+\.(?:wav|mp3|3gp|m4a)\Z')
 
 
 def cleanup_temporary_recordings(home_dir: str) -> int:
-    """Remove stale recording files created by the Articulation game."""
+    """Remove stale recording files created by the Speaking game."""
     removed_count = 0
     try:
         entries = os.scandir(home_dir)

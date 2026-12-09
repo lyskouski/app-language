@@ -27,7 +27,7 @@ Funkcjonalność
   - Dodaj zaznaczenie wraz z tłumaczeniem do kategorii słownika
   - Biblioteka tekstów w każdej kategorii zapamiętuje ostatnio otwartą stronę i postęp czytania
   - Obsługiwane formaty: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Karty: słowo na przedniej stronie karty, a jego tłumaczenie na odwrocie
-- Harmonika: ćwiczenie pisemne — napisz tekst oryginalny lub jego tłumaczenie
-- Harmonika akustyczna: ćwiczenie pisemne oparte na tym, co słyszysz
-- Artykulacja: narzędzie do ćwiczenia wymowy
+- Sprawdzanie: słowo na przedniej stronie karty, a jego tłumaczenie na odwrocie
+- Pisanie: ćwiczenie pisemne — napisz tekst oryginalny lub jego tłumaczenie
+- Słuchanie: ćwiczenie pisemne oparte na tym, co słyszysz
+- Mówienie: narzędzie do ćwiczenia wymowy

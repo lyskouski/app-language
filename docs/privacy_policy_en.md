@@ -17,7 +17,7 @@ The App does not contain advertising, analytics or tracking tools, and it does n
 
 ## Microphone and Voice Recordings
 
-The pronunciation practice ("Articulation") feature uses your device's microphone to record
+The pronunciation practice ("Speaking") feature uses your device's microphone to record
 your voice, but only after you press the Record button. Recording stops automatically after
 at most 15 seconds.
 

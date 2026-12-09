@@ -27,7 +27,7 @@ Exerciții
   - Adaugă selecția împreună cu traducerea într-o categorie a dicționarului
   - O bibliotecă de texte pentru fiecare categorie reține ultima pagină deschisă și progresul lecturii
   - Formate acceptate: TXT, MD, HTML, PDF, EPUB, FB2, DOC, DOCX, ODT, RTF, CHM, DjVu, MOBI, AZW, KFX
-- Cartonașe: un cuvânt pe fața cartonașului și traducerea lui pe verso
-- Armonică: un exercițiu de scriere: scrie fie textul original, fie traducerea lui
-- Armonică acustică: un exercițiu de scriere bazat pe ceea ce auzi
-- Articulare: un instrument pentru exersarea pronunției
+- Verificare: un cuvânt pe fața cartonașului și traducerea lui pe verso
+- Scriere: un exercițiu de scriere: scrie fie textul original, fie traducerea lui
+- Ascultare: un exercițiu de scriere bazat pe ceea ce auzi
+- Vorbire: un instrument pentru exersarea pronunției
