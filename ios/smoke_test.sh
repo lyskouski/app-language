@@ -154,11 +154,10 @@ if [ -z "$LAUNCH_PID" ]; then
 fi
 
 echo "Tlum launched with simulator PID $LAUNCH_PID"
-APP_RUNNING=false
+# `simctl spawn ps` is unreliable inside the simulator, so rely on SpringBoard reporting the exit.
+APP_RUNNING=true
 for attempt in $(seq 1 15); do
-  if [ -n "$LAUNCH_PID" ] && xcrun simctl spawn "$UDID" ps -ax -o pid= 2>/dev/null | tr -d ' ' | grep -qx "$LAUNCH_PID"; then
-    APP_RUNNING=true
-  else
+  if grep -Eq "Process exited.*com\.tercad\.tlum.*:$LAUNCH_PID|Process exited.*app<com\.tercad\.tlum>:$LAUNCH_PID" "$APP_LOG"; then
     APP_RUNNING=false
     break
   fi
@@ -221,7 +220,7 @@ if [ ! -s "$SCREENSHOT" ]; then
   exit 1
 fi
 
-if grep -h -nEi 'Fatal Python error|Traceback \\(most recent call last\\)|SIGABRT|EXC_(CRASH|BAD_|CORRUPTION)|Application crashed|=== APP CRASHED ===|Fatal signal|com\.tercad\.tlum.*(crashed|exception)' "$LOG" "$APP_LOG" 2>/dev/null; then
+if grep -h -nEi 'Fatal Python error|Traceback \\(most recent call last\\)|SIGABRT|EXC_(CRASH|BAD_|CORRUPTION)|Application crashed|=== APP CRASHED ===|Fatal signal|com\.tercad\.tlum.*(crashed|exception)' "$LOG" "$APP_LOG" "$CONSOLE_LOG" 2>/dev/null; then
   echo "::error::iOS simulator launch crashed" >&2
   exit 1
 fi
