@@ -174,6 +174,18 @@ if [ "$APP_RUNNING" != "true" ]; then
   echo "=== App stdout/stderr ===" >&2
   cat "$CONSOLE_LOG" >&2 || true
   sleep 5
+
+  # Running the binary directly prints dyld/runtime errors to stderr, which simctl launch hides.
+  APP_BIN="$APP_PATH/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")"
+  echo "=== Direct run of $APP_BIN ===" >&2
+  DIRECT_LOG="${RUNNER_TEMP:-/tmp}/tlum-ios-simulator.direct.log"
+  { SIMCTL_CHILD_DYLD_PRINT_LIBRARIES=1 SIMCTL_CHILD_DYLD_PRINT_ENV=1 \
+      perl -e 'alarm 20; exec @ARGV' xcrun simctl spawn "$UDID" "$APP_BIN"; echo "exit status: $?"; } >"$DIRECT_LOG" 2>&1 || true
+  tail -n 80 "$DIRECT_LOG" >&2
+  echo "=== Linked libraries ===" >&2
+  otool -L "$APP_BIN" >&2 || true
+  echo "=== Bundle contents ===" >&2
+  ls -la "$APP_PATH" "$APP_PATH/Frameworks" >&2 2>&1 || true
   xcrun simctl spawn "$UDID" log show --last 30s --style compact 2>/dev/null |
     grep -Ei "tlum|com\\.tercad\\.tlum|fatal|crash|exception|python|libpython|sig(trap|abrt|bus)|dyld|assert" |
     tail -300 >&2 || true
@@ -183,6 +195,10 @@ $HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Logs/CrashRepor
 $HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Containers/Shared/AppGroup
 $HOME/Library/Logs/CrashReporter"
   mkdir -p "$RUNNER_TEMP/tlum-ios-crash-reports"
+  for _ in $(seq 1 10); do
+    ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null | grep -qi tlum && break
+    sleep 2
+  done
   for root in $CRASH_DIRS; do
     if [ -d "$root" ]; then
       find "$root" -type f \( -name '*tlum*' -o -name '*.ips' -o -name '*.crash' \) \
@@ -190,7 +206,7 @@ $HOME/Library/Logs/CrashReporter"
     fi
   done
 
-  find "$RUNNER_TEMP/tlum-ios-crash-reports" -name '*tlum*' -exec sh -c 'echo "=== $1 ==="; head -c 6000 "$1"' _ {} \; >&2 || true
+  find "$RUNNER_TEMP/tlum-ios-crash-reports" -type f -name '*tlum*' -exec sh -c 'echo "=== $1 ==="; head -c 6000 "$1"' _ {} \; >&2 || true
   exit 1
 fi
 
