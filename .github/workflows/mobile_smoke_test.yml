@@ -191,34 +191,7 @@ jobs:
           channel: stable
           force-avd-create: true
           disable-animations: true
-          script: |
-            LOG="$RUNNER_TEMP/tlum_android_smoke.log"
-            : >"$LOG"
-
-            adb install -r "$APK_PATH"
-            adb logcat -c
-            adb shell monkey -p com.tercad.tlum -c android.intent.category.LAUNCHER 1
-            sleep 20
-
-            adb shell screencap -p /sdcard/tlum_android_smoke.png
-            adb pull /sdcard/tlum_android_smoke.png "$RUNNER_TEMP/tlum_android_smoke.png"
-
-            adb logcat -d -t 3000 >"$LOG"
-            cat "$LOG"
-
-            if grep -nEi \
-              'FATAL EXCEPTION|Fatal signal|AndroidRuntime.*FATAL|Application crashed|APP CRASHED|Fatal Python error|Traceback \(most recent call last\)' "$LOG"; then
-              echo "::error::Android app crashed during emulator smoke test" >&2
-              exit 1
-            fi
-
-            APP_PID=$(adb shell pidof com.tercad.tlum 2>/dev/null | tr -d '\r')
-            if [ -z "$APP_PID" ]; then
-              echo "::error::Android app process is not running after launch" >&2
-              exit 1
-            fi
-
-            echo "Android emulator smoke test passed"
+          script: bash ./android/smoke_test.sh "$APK_PATH"
 
       - name: Upload Android emulator smoke-test log
         if: failure()
