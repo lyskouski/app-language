@@ -58,6 +58,17 @@ set_orientations "UISupportedInterfaceOrientations~ipad" \
   UIInterfaceOrientationLandscapeLeft \
   UIInterfaceOrientationLandscapeRight
 
+# iOS 26+ traps at launch ("___UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption") when
+# the app does not adopt the UIScene lifecycle. SDL2 (kivy-ios) has no scene delegate, so declare a
+# manifest without a delegate class; UIKit then falls back to the app delegate's window.
+/usr/libexec/PlistBuddy -c "Delete :UIApplicationSceneManifest" "$PLIST" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest dict" "$PLIST"
+/usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UIApplicationSupportsMultipleScenes bool false" "$PLIST"
+/usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations dict" "$PLIST"
+/usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication array" "$PLIST"
+/usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0 dict" "$PLIST"
+/usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneConfigurationName string Default Configuration" "$PLIST"
+
 # Matches buildozer.spec `fullscreen = 1`.
 set_bool UIRequiresFullScreen true
 set_bool UIStatusBarHidden true
