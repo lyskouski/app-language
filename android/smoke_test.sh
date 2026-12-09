@@ -17,7 +17,8 @@ if ! adb install -r "$APK_PATH" 2>&1 | tee "$LOG" | grep -q '^Success'; then
   exit 1
 fi
 adb logcat -c
-adb shell monkey -p com.tercad.tlum -c android.intent.category.LAUNCHER 1
+# Start the activity directly so the test does not depend on the (slow) system launcher.
+adb shell am start -W -n com.tercad.tlum/org.kivy.android.PythonActivity
 
 capture() {
   adb shell screencap -p /sdcard/"$1".png

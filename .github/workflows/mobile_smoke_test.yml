@@ -139,12 +139,30 @@ jobs:
       - name: Patch upstream buildozer build-tools selection
         run: python3 android/patch_buildozer_build_tools.py
 
+      # Temporary: the emulator is x86_64 and cannot run the arm64-v8a APK.
+      - name: Target the x86_64 emulator ABI
+        run: sed -i 's/^android.archs = .*/android.archs = x86_64/' buildozer.spec
+
       - name: Build Android debug APK
         env:
           PYTHONHOME: ""
           PYTHONPATH: ""
           LDFLAGS: "-Wl,-z,max-page-size=16384"
-        run: buildozer android debug
+        run: |
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee "$RUNNER_TEMP/tlum_android_build.log" ||
+            { status=$?
+              echo "=== Build failure excerpts ==="
+              grep -n -i -E "error|failed|fatal|undefined|cannot|not found" "$RUNNER_TEMP/tlum_android_build.log" | tail -60
+              exit $status; }
+
+      - name: Upload Android build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-log
+          path: ${{ runner.temp }}/tlum_android_build.log
+          if-no-files-found: ignore
 
       - name: Locate Android APK
         id: android_apk
