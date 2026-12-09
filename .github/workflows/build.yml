@@ -214,6 +214,14 @@ jobs:
           printf '#!/bin/sh\nexit 0\n' > .buildozer/ios/platform/ios-deploy/ios-deploy
           chmod +x .buildozer/ios/platform/ios-deploy/ios-deploy
 
+      # SDL2 has no UIScene support, which iOS 26+ requires; see ios/patch_sdl2_scene.py.
+      - name: Patch kivy-ios SDL2 for UIScene
+        if: matrix.target == 'iOS'
+        run: |
+          KIVY_IOS_DIR=".buildozer/ios/platform/kivy-ios"
+          [ -d "$KIVY_IOS_DIR" ] || git clone --branch master https://github.com/kivy/kivy-ios "$KIVY_IOS_DIR"
+          python3 ios/patch_sdl2_scene.py "$KIVY_IOS_DIR"
+
       # First pass clones kivy-ios, compiles the recipes (slow) and generates the Xcode
       # project + Info.plist. It may fail at the archive/export step before the plist is
       # patched below, so the failure is tolerated here and the build is retried after.
