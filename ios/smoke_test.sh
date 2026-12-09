@@ -89,15 +89,18 @@ APP_LOG="${RUNNER_TEMP:-/tmp}/tlum-ios-simulator.app.log"
 xcrun simctl spawn "$UDID" log stream --style compact --predicate 'processImagePath CONTAINS "tlum" OR eventMessage CONTAINS "tlum" OR process CONTAINS "tlum"' >"$APP_LOG" 2>&1 &
 LOG_STREAM_PID=$!
 
-python3 - "$UDID" "$BUNDLE_ID" "$LOG" <<'PY'
+CONSOLE_LOG="${RUNNER_TEMP:-/tmp}/tlum-ios-simulator.console.log"
+: >"$CONSOLE_LOG"
+
+python3 - "$UDID" "$BUNDLE_ID" "$LOG" "$CONSOLE_LOG" <<'PY'
 import subprocess
 import sys
 import re
 
-udid, bundle_id, log_path = sys.argv[1:4]
+udid, bundle_id, log_path, console_path = sys.argv[1:5]
 try:
     result = subprocess.run(
-        ["xcrun", "simctl", "launch", udid, bundle_id],
+        ["xcrun", "simctl", "launch", f"--stdout={console_path}", f"--stderr={console_path}", udid, bundle_id],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -157,13 +160,17 @@ if [ "$APP_RUNNING" != "true" ]; then
   wait "$LOG_STREAM_PID" 2>/dev/null || true
 
   echo "::error::Tlum exited before the simulator smoke-test completed" >&2
+  echo "=== App stdout/stderr ===" >&2
+  cat "$CONSOLE_LOG" >&2 || true
+  sleep 5
   xcrun simctl spawn "$UDID" log show --last 30s --style compact 2>/dev/null |
     grep -Ei "tlum|com\\.tercad\\.tlum|fatal|crash|exception|python|libpython|sig(trap|abrt|bus)|dyld|assert" |
     tail -300 >&2 || true
 
   CRASH_DIRS="$HOME/Library/Logs/DiagnosticReports
 $HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Logs/CrashReporter
-$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Containers/Shared/AppGroup"
+$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Containers/Shared/AppGroup
+$HOME/Library/Logs/CrashReporter"
   mkdir -p "$RUNNER_TEMP/tlum-ios-crash-reports"
   for root in $CRASH_DIRS; do
     if [ -d "$root" ]; then
@@ -172,6 +179,7 @@ $HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Containers/Shared/AppGr
     fi
   done
 
+  find "$RUNNER_TEMP/tlum-ios-crash-reports" -name '*tlum*' -exec sh -c 'echo "=== $1 ==="; head -c 6000 "$1"' _ {} \; >&2 || true
   exit 1
 fi
 
