@@ -81,6 +81,8 @@ PY
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b
 xcrun simctl install "$UDID" "$APP_PATH"
+# Let SpringBoard and system services settle before launching.
+sleep 20
 
 SCREENSHOT="${RUNNER_TEMP:-/tmp}/tlum_ios_smoke.png"
 CRASH_LOG="${RUNNER_TEMP:-/tmp}/tlum-ios-simulator.crash.log"
@@ -96,20 +98,29 @@ python3 - "$UDID" "$BUNDLE_ID" "$LOG" "$CONSOLE_LOG" <<'PY'
 import subprocess
 import sys
 import re
+import time
 
 udid, bundle_id, log_path, console_path = sys.argv[1:5]
-try:
-    result = subprocess.run(
-        ["xcrun", "simctl", "launch", f"--stdout={console_path}", f"--stderr={console_path}", udid, bundle_id],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        timeout=30,
-        check=False,
-    )
-    output = result.stdout
-except subprocess.TimeoutExpired as exc:
-    output = exc.stdout or ""
+output = ""
+for attempt in range(1, 4):
+    try:
+        result = subprocess.run(
+            ["xcrun", "simctl", "launch", f"--stdout={console_path}", f"--stderr={console_path}", udid, bundle_id],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=90,
+            check=False,
+        )
+        output = result.stdout
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout or ""
+        output = out.decode() if isinstance(out, bytes) else out
+        output += f"\nsimctl launch attempt {attempt} timed out\n"
+    if re.search(r"(?m)^" + re.escape(bundle_id) + r":\s*\d+\s*$", output):
+        break
+    print(f"Launch attempt {attempt} failed: {output.strip()}", file=sys.stderr)
+    time.sleep(10)
 
 with open(log_path, "w", encoding="utf-8") as log:
     log.write(output)

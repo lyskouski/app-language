@@ -9,10 +9,16 @@ LOG="$OUT/tlum_android_smoke.log"
 adb install -r "$APK_PATH"
 adb logcat -c
 adb shell monkey -p com.tercad.tlum -c android.intent.category.LAUNCHER 1
-sleep 20
 
-adb shell screencap -p /sdcard/tlum_android_smoke.png
-adb pull /sdcard/tlum_android_smoke.png "$OUT/tlum_android_smoke.png"
+capture() {
+  adb shell screencap -p /sdcard/"$1".png
+  adb pull /sdcard/"$1".png "$OUT/$1.png"
+}
+
+sleep 5
+capture tlum_android_smoke_5s
+sleep 15
+capture tlum_android_smoke
 
 adb logcat -d -t 3000 >"$LOG"
 cat "$LOG"
