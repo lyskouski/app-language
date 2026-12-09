@@ -6,6 +6,11 @@ OUT="${RUNNER_TEMP:-/tmp}"
 LOG="$OUT/tlum_android_smoke.log"
 : >"$LOG"
 
+# Let the system UI settle and keep ANR dialogs of system apps out of screenshots;
+# real app crashes are still detected through logcat.
+adb shell settings put global hide_error_dialogs 1
+sleep 30
+
 adb install -r "$APK_PATH"
 adb logcat -c
 adb shell monkey -p com.tercad.tlum -c android.intent.category.LAUNCHER 1

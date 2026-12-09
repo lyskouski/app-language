@@ -182,11 +182,11 @@ jobs:
         with:
           avd-name: tlum_api35
           api-level: 35
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_7
-          cores: 2
-          ram-size: 2048
+          cores: 4
+          ram-size: 4096
           disk-size: 4096
           channel: stable
           force-avd-create: true
