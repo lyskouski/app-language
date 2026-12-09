@@ -234,7 +234,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-emulator-smoke-screenshot
-          path: |
-            ${{ runner.temp }}/tlum_android_smoke.png
-            ${{ runner.temp }}/tlum_android_smoke_5s.png
+          path: ${{ runner.temp }}/tlum_android_smoke.png
           if-no-files-found: ignore

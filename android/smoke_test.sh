@@ -25,9 +25,8 @@ capture() {
   adb pull /sdcard/"$1".png "$OUT/$1.png"
 }
 
-sleep 5
-capture tlum_android_smoke_5s
-sleep 15
+# The emulator (with ARM translation) is slow: the boot screen can stay for a while after launch.
+sleep 60
 capture tlum_android_smoke
 
 adb logcat -d -t 3000 >"$LOG"
