@@ -11,7 +11,11 @@ LOG="$OUT/tlum_android_smoke.log"
 adb shell settings put global hide_error_dialogs 1
 sleep 30
 
-adb install -r "$APK_PATH"
+if ! adb install -r "$APK_PATH" 2>&1 | tee "$LOG" | grep -q '^Success'; then
+  echo "::error::APK installation failed (ABI mismatch?). Emulator ABIs: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')" >&2
+  cat "$LOG" >&2
+  exit 1
+fi
 adb logcat -c
 adb shell monkey -p com.tercad.tlum -c android.intent.category.LAUNCHER 1
 
