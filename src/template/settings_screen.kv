@@ -53,6 +53,33 @@
     Widget:
         size_hint_y: 1
 
+    # Legal documents
+    Label:
+        text: app._("legal_agreement_notice", app.locale)
+        font_size: sp(13)
+        size_hint_y: None
+        height: self.texture_size[1] + dp(4)
+        text_size: self.width, None
+        halign: "center"
+
+    BoxLayout:
+        orientation: "horizontal"
+        size_hint_y: None
+        height: app.theme.md3_button_height
+        spacing: dp(8)
+        Button:
+            text: app._("button_privacy_policy", app.locale)
+            text_size: self.width - dp(8), None
+            halign: "center"
+            shorten: True
+            on_release: root.show_privacy_policy()
+        Button:
+            text: app._("button_terms_of_use", app.locale)
+            text_size: self.width - dp(8), None
+            halign: "center"
+            shorten: True
+            on_release: root.show_terms_of_use()
+
     BoxLayout:
         orientation: "horizontal"
         size_hint_y: None

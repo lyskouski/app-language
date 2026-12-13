@@ -7,6 +7,9 @@ from kivy.properties import ListProperty, StringProperty
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.screenmanager import Screen
 
+from application.services.legal_document_service import PRIVACY_POLICY, TERMS_OF_USE
+from .legal_document_popup import show_legal_document
+
 class SettingsScreen(Screen):
     pass
 
@@ -84,6 +87,12 @@ class SettingsWidget(BoxLayout):
         # First launch: continue to the main screen as soon as a language is chosen
         if is_first_choice:
             app.next_screen('main_screen')
+
+    def show_privacy_policy(self):
+        show_legal_document(PRIVACY_POLICY)
+
+    def show_terms_of_use(self):
+        show_legal_document(TERMS_OF_USE)
 
     def go_back(self):
         """Return to the main screen once an interface language is chosen."""
