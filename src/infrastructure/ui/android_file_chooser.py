@@ -11,11 +11,15 @@ A picked document is a content:// URI, not a path: it is read through its file d
 """
 
 import importlib
+import logging
 import os
 import shutil
 import threading
 
 from kivy.utils import platform
+
+logger = logging.getLogger(__name__)
+
 
 URI_PREFIX = 'content://'
 _REQUEST_OPEN = 0x7411
@@ -99,7 +103,7 @@ def _finish(uri, resolve, callback):
         if uri is not None:
             result = resolve(uri)
     except Exception as e:
-        print(f"Warning: Picked document is not accessible: {e}")
+        logger.warning(f"Picked document is not accessible: {e}")
     callback(result)
 
 

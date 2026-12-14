@@ -7,8 +7,13 @@ Replaces JSON file-based configuration with SQLite storage.
 """
 
 
+import logging
+
 from domain.errors import LocalizedError
 from infrastructure.persistence.database_connection import DatabaseConnection
+
+logger = logging.getLogger(__name__)
+
 
 # Predefined game types available for ALL categories
 # Each game mode is available for every category, using the category as vocabulary source
@@ -118,7 +123,7 @@ class SQLiteConfigRepository:
             )
             self._db.get_connection().commit()
         except Exception as e:
-            print(f"Error adding language: {e}")
+            logger.error(f"Failed adding language: {e}")
 
     # ===== Language Pair Management =====
 
@@ -215,7 +220,7 @@ class SQLiteConfigRepository:
             self._db.get_connection().commit()
             return cursor.lastrowid
         except Exception as e:
-            print(f"Error adding language pair: {e}")
+            logger.error(f"Failed adding language pair: {e}")
             raise
 
     def delete_language_pair(self, locale_from: str, locale_to: str) -> int:
@@ -242,7 +247,7 @@ class SQLiteConfigRepository:
             self._db.get_connection().commit()
             return cursor.rowcount
         except Exception as e:
-            print(f"Error deleting language pair: {e}")
+            logger.error(f"Failed deleting language pair: {e}")
             raise
 
     # ===== Game Configuration Management =====
@@ -417,7 +422,7 @@ class SQLiteConfigRepository:
             self._db.get_connection().commit()
             return cursor.lastrowid
         except Exception as e:
-            print(f"Error adding game category: {e}")
+            logger.error(f"Failed adding game category: {e}")
             raise
 
     def delete_game_category(
@@ -475,5 +480,5 @@ class SQLiteConfigRepository:
 
                 return cursor.rowcount
         except Exception as e:
-            print(f"Error deleting game category: {e}")
+            logger.error(f"Failed deleting game category: {e}")
             raise

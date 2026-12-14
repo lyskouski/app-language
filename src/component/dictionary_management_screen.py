@@ -1,6 +1,8 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.factory import Factory
@@ -18,6 +20,8 @@ from kivy.uix.recycleboxlayout import RecycleBoxLayout
 from kivy.uix.screenmanager import Screen
 
 from .delete_confirmation_popup import show_delete_confirmation
+
+logger = logging.getLogger(__name__)
 
 
 class SelectableRecycleBoxLayout(FocusBehavior, RecycleBoxLayout):
@@ -87,7 +91,7 @@ class VocabularyItemWidget(ButtonBehavior, BoxLayout):
             if self.management_widget:
                 self.management_widget.toggle_item_selection(self.item_id)
         except Exception as e:
-            print(f"ERROR in VocabularyItemWidget.on_release: {e}")
+            logger.error(f"VocabularyItemWidget.on_release failed: {e}")
 
 
 class DictionaryManagementScreen(Screen):
@@ -142,7 +146,7 @@ class DictionaryManagementWidget(BoxLayout):
 
     def _get_vocabulary_source(self, category_id):
         app = self._get_app()
-        config_repo = app._container.config_repository()
+        config_repo = app.container.config_repository()
         games = config_repo.get_games_for_category(category_id)
 
         if not games:
@@ -249,17 +253,15 @@ class DictionaryManagementWidget(BoxLayout):
             if not vocabulary_source:
                 return
 
-            vocab_repo = app._container.vocabulary_repository()
+            vocab_repo = app.container.vocabulary_repository()
             all_vocab = vocab_repo.load_by_language_pair(app.locale_from, app.locale_to, vocabulary_source)
 
             self.data = self._build_data_rows(all_vocab)
             self._sync_selection_from_store()
 
-            print(f"Loaded {len(self.data)} items, {len(self.selected_indices)} selected")
+            logger.debug(f"Loaded {len(self.data)} items, {len(self.selected_indices)} selected")
         except Exception as e:
-            print(f"ERROR in load_vocabulary_items: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"load_vocabulary_items failed: {e}")
 
     def populate_rv(self):
         """Populate the RecycleView with vocabulary item data."""
@@ -270,9 +272,7 @@ class DictionaryManagementWidget(BoxLayout):
         try:
             self.ids.item_view.data = self._build_recycleview_data()
         except Exception as e:
-            print(f"ERROR in populate_rv: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"populate_rv failed: {e}")
 
     def toggle_item_selection(self, item_id):
         """Toggle selection of a vocabulary item by ID."""
@@ -285,9 +285,7 @@ class DictionaryManagementWidget(BoxLayout):
 
             self.populate_rv()
         except Exception as e:
-            print(f"ERROR in toggle_item_selection: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"toggle_item_selection failed: {e}")
 
     def delete_item(self, item_id):
         """Delete a vocabulary item from database and refresh list."""
@@ -302,7 +300,7 @@ class DictionaryManagementWidget(BoxLayout):
             category = item.get('category')
 
             app = self._get_app()
-            vocab_repo = app._container.vocabulary_repository()
+            vocab_repo = app.container.vocabulary_repository()
             if hasattr(vocab_repo, 'delete_vocabulary_item'):
                 vocab_repo.delete_vocabulary_item(
                     app.locale_from,
@@ -318,9 +316,7 @@ class DictionaryManagementWidget(BoxLayout):
 
             self.populate_rv()
         except Exception as e:
-            print(f"ERROR in delete_item: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"delete_item failed: {e}")
 
     def confirm_delete_item(self, item_id):
         item_id = str(item_id)
@@ -332,19 +328,11 @@ class DictionaryManagementWidget(BoxLayout):
             app = App.get_running_app()
             selected_items = self._build_selected_items()
 
-            app.store.clear()
-            app.store.extend(selected_items)
-
-            if hasattr(app, '_vocabulary_service') and app._vocabulary_service:
-                app._vocabulary_service.set_items(selected_items)
-                app._vocabulary_service.prepare_study_set(len(selected_items), force_shuffle=False)
-
-            app._custom_selection_active = True
+            app.set_study_items(selected_items)
+            app.custom_selection_active = True
             self.go_back()
         except Exception as e:
-            print(f"ERROR in apply_selection: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"apply_selection failed: {e}")
 
     def go_back(self):
         """Navigate back to previous screen."""

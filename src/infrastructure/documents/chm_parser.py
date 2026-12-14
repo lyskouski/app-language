@@ -3,6 +3,7 @@
 
 import codecs
 import html
+import logging
 import os
 import re
 import struct
@@ -12,6 +13,9 @@ from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
 from infrastructure.documents.html_text import html_to_text
 from infrastructure.documents.lzx import FRAME_SIZE, LzxDecoder, LzxError
+
+logger = logging.getLogger(__name__)
+
 
 MAX_FILE_SIZE = 256 * 1024 * 1024
 MAX_CONTENT_SIZE = 512 * 1024 * 1024
@@ -179,7 +183,7 @@ class ChmDocumentParser(IDocumentParser):
                 if text.strip():
                     texts.append(text.strip())
         except (OSError, ValueError, KeyError, struct.error, LzxError, MemoryError) as e:
-            print(f"[ChmDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         content = '\n\n'.join(texts)

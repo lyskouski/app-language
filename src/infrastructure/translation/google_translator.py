@@ -1,9 +1,14 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 import requests
 
 from domain.services.translator import ITranslator, TranslationError
+
+logger = logging.getLogger(__name__)
+
 
 # Application locales whose Google Translate code is not the lower-cased locale
 _GOOGLE_CODES = {
@@ -88,7 +93,7 @@ class GoogleTranslator(ITranslator):
         try:
             response = self._session.get(endpoint.url, params=params, timeout=self._timeout)
         except Exception as e:
-            print(f"[GoogleTranslator] {endpoint.url}: {e}")
+            logger.warning(f"{endpoint.url}: {e}")
             raise TranslationError('error_translation_unavailable') from e
 
         if response.status_code != 200:
@@ -97,7 +102,7 @@ class GoogleTranslator(ITranslator):
         try:
             translation = endpoint.parse(response.json())
         except Exception as e:
-            print(f"[GoogleTranslator] {endpoint.url}: unexpected response: {e}")
+            logger.warning(f"{endpoint.url}: unexpected response: {e}")
             raise TranslationError('error_translation_response') from e
 
         if not translation or not str(translation).strip():

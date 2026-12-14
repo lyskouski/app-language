@@ -1,11 +1,15 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import re
 from typing import Any
 
 from domain.services.audio_comparator import IAudioComparator
+
+logger = logging.getLogger(__name__)
+
 
 try:
     import numpy as np
@@ -49,10 +53,10 @@ class LibrosaAudioComparator(IAudioComparator):
     ) -> list[dict[str, Any]]:
         """Compare two audio files and return similarity analysis."""
         if not self.is_available():
-            print("Warning: Audio comparison requires numpy, librosa, and pydub")
+            logger.warning("Audio comparison requires numpy, librosa, and pydub")
             return [{"score": 75.0, "feedback": "Audio comparison not available"}]
 
-        print(f"Comparing audio files: {original_path} vs {recorded_path}")
+        logger.debug(f"Comparing audio files: {original_path} vs {recorded_path}")
 
         try:
             words = self._tokenize_words(reference_text)
@@ -60,7 +64,7 @@ class LibrosaAudioComparator(IAudioComparator):
                 return self._compare_by_words(original_path, recorded_path, words)
             return self._compare_by_seconds(original_path, recorded_path)
         except Exception as e:
-            print(f"Error comparing audio: {e}")
+            logger.error(f"Failed comparing audio: {e}")
             return [{"score": 0.0, "feedback": f"Error: {str(e)}"}]
 
     def _compare_by_words(self, original_path: str, recorded_path: str, words: list[str]) -> list[dict[str, Any]]:

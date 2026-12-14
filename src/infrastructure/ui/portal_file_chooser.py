@@ -1,10 +1,14 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import secrets
 import threading
 from urllib.parse import unquote, urlparse
+
+logger = logging.getLogger(__name__)
+
 
 FLATPAK_INFO = '/.flatpak-info'
 
@@ -60,5 +64,5 @@ def _run(method: str, title: str, options: dict, callback):
             if code == 0 and results.get('uris'):
                 path = unquote(urlparse(results['uris'][1][0]).path)
     except Exception as e:
-        print(f"Warning: File chooser portal is not available: {e}")
+        logger.warning(f"File chooser portal is not available: {e}")
     callback(path)

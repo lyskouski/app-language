@@ -1,6 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import re
 import xml.etree.ElementTree as ElementTree
@@ -8,6 +9,9 @@ import zipfile
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
+
+logger = logging.getLogger(__name__)
+
 
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 MC_FALLBACK = '{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback'
@@ -50,7 +54,7 @@ class DocxDocumentParser(IDocumentParser):
                 document = ElementTree.fromstring(self._read(package, 'word/document.xml'))
                 title = self._title(package)
         except (zipfile.BadZipFile, KeyError, ElementTree.ParseError, OSError, ValueError) as e:
-            print(f"[DocxDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         body = document.find(f'{W}body')

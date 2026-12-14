@@ -15,7 +15,7 @@ class ListeningWidget(WritingWidget):
         super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
-        self._localization_service = app._container.localization_service()
+        self._localization_service = app.container.localization_service()
 
     def add_row(self, layout, origin, trans):
         app = App.get_running_app()
@@ -47,7 +47,7 @@ class ListeningWidget(WritingWidget):
 
     def play_audio(self, instance):
         app = App.get_running_app()
-        media_service = app._container.media_service(app.locale_to, app.get_audio_dir())
+        media_service = app.container.media_service(app.locale_to, app.get_audio_dir())
         word = getattr(instance, 'origin_value', '')
         file_path = media_service.get_audio_file(word)
         if file_path:

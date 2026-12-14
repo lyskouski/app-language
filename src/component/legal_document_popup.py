@@ -1,6 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import webbrowser
 
 from kivy.app import App
@@ -17,6 +18,9 @@ from application.services.legal_document_service import (
     LegalDocumentService,
 )
 
+logger = logging.getLogger(__name__)
+
+
 _TITLES = {PRIVACY_POLICY: 'button_privacy_policy', TERMS_OF_USE: 'button_terms_of_use'}
 
 
@@ -24,7 +28,7 @@ def _open_reference(_label, url):
     try:
         webbrowser.open(url)
     except Exception as e:
-        print(f"ERROR opening {url}: {e}")
+        logger.error(f"Failed opening {url}: {e}")
 
 
 def show_legal_document(name, service=None):
@@ -34,7 +38,7 @@ def show_legal_document(name, service=None):
     try:
         paragraphs = service.paragraphs(name, app.locale)
     except OSError as e:
-        print(f"ERROR loading legal document '{name}': {e}")
+        logger.error(f"Failed loading legal document '{name}': {e}")
         paragraphs = []
 
     body = BoxLayout(orientation='vertical', size_hint_y=None, spacing=dp(10), padding=(dp(4), dp(4)))

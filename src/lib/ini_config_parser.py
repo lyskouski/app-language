@@ -1,9 +1,12 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 
 from kivy.config import ConfigParser
+
+logger = logging.getLogger(__name__)
 
 
 class IniConfigParser:
@@ -31,4 +34,4 @@ class IniConfigParser:
             self.parser.set(self.section, key, value)
             self.parser.write()
         except Exception as e:
-            print(f"Warning: Could not save locale settings: {e}")
+            logger.warning(f"Could not save locale settings: {e}")

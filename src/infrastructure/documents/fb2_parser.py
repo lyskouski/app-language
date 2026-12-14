@@ -1,6 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import re
 import xml.etree.ElementTree as ElementTree
@@ -8,6 +9,9 @@ import zipfile
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
+
+logger = logging.getLogger(__name__)
+
 
 # Zipped books are read into memory: refuse oversized ones (zip bombs)
 MAX_BOOK_SIZE = 64 * 1024 * 1024
@@ -61,7 +65,7 @@ class Fb2DocumentParser(IDocumentParser):
                 if _local(body.tag) == 'body' and (body.get('name') or '').lower() not in _SKIPPED_BODIES:
                     self._collect(body, paragraphs)
         except (zipfile.BadZipFile, ElementTree.ParseError, OSError, ValueError, KeyError) as e:
-            print(f"[Fb2DocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         content = '\n\n'.join(p for p in paragraphs if p).strip()

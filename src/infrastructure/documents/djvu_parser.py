@@ -1,6 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import re
 import struct
@@ -9,6 +10,9 @@ from collections.abc import Iterator
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
 from infrastructure.documents.bzz import BzzError, bzz_decompress
+
+logger = logging.getLogger(__name__)
+
 
 MAX_FILE_SIZE = 512 * 1024 * 1024
 MAX_PAGES = 20000
@@ -60,7 +64,7 @@ class DjvuDocumentParser(IDocumentParser):
             data = self._load(file_path)
             pages, title = self._pages_and_title(data, os.path.dirname(file_path))
         except (OSError, DjvuFormatError, BzzError, struct.error) as e:
-            print(f"[DjvuDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         texts, failures = [], 0
@@ -68,7 +72,7 @@ class DjvuDocumentParser(IDocumentParser):
             try:
                 text = self._page_text(page)
             except (DjvuFormatError, BzzError, struct.error) as e:
-                print(f"[DjvuDocumentParser] {file_path}: page text skipped: {e}")
+                logger.warning(f"{file_path}: page text skipped: {e}")
                 failures += 1
                 continue
             if text:
@@ -120,7 +124,7 @@ class DjvuDocumentParser(IDocumentParser):
             try:
                 components = self._directory(data, *directory_chunk, directory)
             except (DjvuFormatError, BzzError, struct.error, OSError) as e:
-                print(f"[DjvuDocumentParser] directory ignored: {e}")
+                logger.warning(f"Directory ignored: {e}")
                 components = []
         if not components:  # no usable directory: components in file order
             for chunk_id, body, size in iter_chunks(data, start, end):

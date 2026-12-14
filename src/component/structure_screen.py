@@ -13,8 +13,8 @@ class StructureScreen(Screen):
         super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
-        self._config_repo = app._container.config_repository()
-        self._localization_service = app._container.localization_service()
+        self._config_repo = app.container.config_repository()
+        self._localization_service = app.container.localization_service()
 
         self.load_data()
         Clock.schedule_once(lambda dt: self.populate_rv())

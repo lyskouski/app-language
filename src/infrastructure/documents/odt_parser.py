@@ -1,12 +1,16 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import xml.etree.ElementTree as ElementTree
 import zipfile
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
+
+logger = logging.getLogger(__name__)
+
 
 OFFICE = '{urn:oasis:names:tc:opendocument:xmlns:office:1.0}'
 TEXT = '{urn:oasis:names:tc:opendocument:xmlns:text:1.0}'
@@ -56,7 +60,7 @@ class OdtDocumentParser(IDocumentParser):
         except LocalizedError:
             raise
         except (zipfile.BadZipFile, KeyError, ElementTree.ParseError, OSError, ValueError) as e:
-            print(f"[OdtDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         paragraphs: list[str] = []

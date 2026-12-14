@@ -3,6 +3,7 @@
 
 import base64
 import json
+import logging
 import os
 import platform
 import re
@@ -16,6 +17,8 @@ else:
     from kivy.core.audio import SoundLoader
 
 from kivy.clock import Clock
+
+logger = logging.getLogger(__name__)
 
 
 class IAudioPlaybackBackend(ABC):
@@ -126,19 +129,19 @@ class MediaService:
             path: Path to the audio file
         """
         if not path:
-            print('[MediaService] Empty audio path')
+            logger.warning('Empty audio path')
             return
 
         if (not os.path.exists(path)) or os.path.getsize(path) == 0:
-            print(f"[MediaService] File not found: {path}")
+            logger.warning(f"File not found: {path}")
             return
 
         def _play(dt):
             try:
                 if not self._audio_playback_backend.play_audio(path):
-                    print(f"[MediaService] Cannot load audio: {path}")
+                    logger.warning(f"Cannot load audio: {path}")
             except Exception as e:
-                print(f"[MediaService] Error playing audio: {e}")
+                logger.warning(f"Error playing audio: {e}")
 
         Clock.schedule_once(_play, 0)
 
@@ -184,8 +187,8 @@ class MediaService:
                     with open(filepath, 'wb') as f:
                         f.write(base64.b64decode(match.group(0)))
                 else:
-                    print(f"[MediaService] No audio data found for '{word}'")
+                    logger.warning(f"No audio data found for '{word}'")
             else:
-                print(f"[MediaService] HTTP error {response.status_code} for '{word}'")
+                logger.warning(f"HTTP error {response.status_code} for '{word}'")
         except Exception as e:
-            print(f"[MediaService] Error generating TTS: {e}")
+            logger.warning(f"Error generating TTS: {e}")

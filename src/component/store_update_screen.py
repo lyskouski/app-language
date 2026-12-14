@@ -1,11 +1,15 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from kivy.app import App
 from kivy.properties import StringProperty
 from kivy.uix.screenmanager import Screen
 
 from domain.entities.vocabulary_item import VocabularyItem
+
+logger = logging.getLogger(__name__)
 
 
 class StoreUpdateScreen(Screen):
@@ -16,7 +20,7 @@ class StoreUpdateScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         app = App.get_running_app()
-        self._vocab_repo = app._container.vocabulary_repository()
+        self._vocab_repo = app.container.vocabulary_repository()
 
     def init_data(self, widget):
         """Load vocabulary items from database for the given category."""
@@ -47,7 +51,7 @@ class StoreUpdateScreen(Screen):
         """Parse edited content and save vocabulary items to database."""
         app = App.get_running_app()
         if not (app.locale_from and app.locale_to and self.store_path):
-            print('ERROR: Missing locale or category information')
+            logger.error('Missing locale or category information')
             return
 
         # Parse the edited text
@@ -74,7 +78,7 @@ class StoreUpdateScreen(Screen):
                     )
                     new_items.append(item)
                 except ValueError as e:
-                    print(f"Warning: Skipping invalid item: {e}")
+                    logger.warning(f"Skipping invalid item: {e}")
 
         # Load existing items for other categories and merge
         all_items = self._vocab_repo.load_by_language_pair(app.locale_from, app.locale_to)
@@ -90,15 +94,9 @@ class StoreUpdateScreen(Screen):
                 merged_items,
                 replace=True
             )
-            print(f"Saved {len(new_items)} vocabulary items for {app.locale_from}-{app.locale_to} ({self.store_path})")
+            logger.info(f"Saved {len(new_items)} vocabulary items for {app.locale_from}-{app.locale_to} ({self.store_path})")
 
-            # Refresh app.store with updated vocabulary so games see new items
-            app.store.clear()
-            app.store.extend(merged_items)
-
-            # If vocabulary service exists, update its study set too
-            if hasattr(app, '_vocabulary_service') and app._vocabulary_service:
-                app._vocabulary_service.set_items(merged_items)
-                app._vocabulary_service.prepare_study_set(len(merged_items), force_shuffle=False)
+            # Refresh the study set with updated vocabulary so games see new items
+            app.set_study_items(merged_items)
         else:
-            print('ERROR: Repository does not support save_vocabulary_items')
+            logger.error('Repository does not support save_vocabulary_items')

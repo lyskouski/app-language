@@ -1,6 +1,7 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import threading
 import time
 
@@ -10,6 +11,8 @@ from kivy.app import App
 
 from android import activity
 from application.services.recorder_service import IRecorderController
+
+logger = logging.getLogger(__name__)
 
 
 class RecorderControllerAndroid(IRecorderController):
@@ -30,7 +33,7 @@ class RecorderControllerAndroid(IRecorderController):
             activity.bind(on_activity_result=self._on_permission_result)
             self.is_available = True
         except ImportError as e:
-            print(f"Android audio not available: {e}")
+            logger.warning(f"Android audio not available: {e}")
             self.is_available = False
 
     def _on_permission_result(self, request_code = 200, permissions = None, grant_results = None):
@@ -42,13 +45,13 @@ class RecorderControllerAndroid(IRecorderController):
                 # Request permission, but don't loop requests from callbacks.
                 request_permissions([Permission.RECORD_AUDIO])
         except Exception as e:
-            print(f"Error handling permission result: {e}")
+            logger.error(f"Failed handling permission result: {e}")
 
     def _set_status(self, status_label, message: str):
         if hasattr(status_label, 'text'):
             status_label.text = message
         else:
-            print(message)
+            logger.info(message)
 
     def get_initial_status(self, status_label):
         self._on_permission_result()

@@ -1,6 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import posixpath
 import xml.etree.ElementTree as ElementTree
@@ -10,6 +11,9 @@ from urllib.parse import unquote
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
 from infrastructure.documents.html_text import html_to_text
+
+logger = logging.getLogger(__name__)
+
 
 _NS = {
     'container': 'urn:oasis:names:tc:opendocument:xmlns:container',
@@ -54,7 +58,7 @@ class EpubDocumentParser(IDocumentParser):
         except LocalizedError:
             raise
         except (zipfile.BadZipFile, KeyError, ElementTree.ParseError, OSError, ValueError) as e:
-            print(f"[EpubDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_epub_unreadable') from e
 
         content = '\n\n'.join(chapter for chapter in chapters if chapter).strip()

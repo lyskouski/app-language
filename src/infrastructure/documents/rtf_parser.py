@@ -1,12 +1,16 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import re
 from dataclasses import dataclass, replace
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
+
+logger = logging.getLogger(__name__)
+
 
 # RTF files are 7-bit text; refuse to load giant ones fully into memory
 MAX_FILE_SIZE = 128 * 1024 * 1024
@@ -77,7 +81,7 @@ class RtfDocumentParser(IDocumentParser):
             with open(file_path, 'rb') as stream:
                 data = stream.read()
         except (OSError, ValueError) as e:
-            print(f"[RtfDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
         source = data.decode('latin-1').lstrip('\ufeff\xef\xbb\xbf \t\r\n')
         if not source.startswith('{\\rtf'):

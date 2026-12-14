@@ -1,6 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import struct
 from bisect import bisect_right
@@ -11,6 +12,9 @@ from domain.services.document_parser import IDocumentParser, ParsedDocument
 from infrastructure.documents.docx_parser import DocxDocumentParser, clean_word_title
 from infrastructure.documents.ole_file import OLE_SIGNATURE, OleFile, OleFileError
 from infrastructure.documents.rtf_parser import RtfDocumentParser
+
+logger = logging.getLogger(__name__)
+
 
 MAX_FILE_SIZE = 128 * 1024 * 1024
 
@@ -152,7 +156,7 @@ class DocDocumentParser(IDocumentParser):
             with open(file_path, 'rb') as stream:
                 data = stream.read()
         except (OSError, ValueError) as e:
-            print(f"[DocDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         if data.lstrip(b'\xef\xbb\xbf \t\r\n').startswith(b'{\\rtf'):
@@ -171,7 +175,7 @@ class DocDocumentParser(IDocumentParser):
         except LocalizedError:
             raise
         except (OleFileError, _DocFormatError, KeyError, struct.error) as e:
-            print(f"[DocDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         content = self._compose(text, locations, paragraphs)

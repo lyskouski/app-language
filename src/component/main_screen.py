@@ -1,6 +1,8 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.properties import ListProperty, OptionProperty, StringProperty
@@ -8,6 +10,8 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.screenmanager import Screen
 
 from .delete_confirmation_popup import show_delete_confirmation
+
+logger = logging.getLogger(__name__)
 
 
 class MainScreen(Screen):
@@ -41,17 +45,15 @@ class RootWidget(BoxLayout):
             # Get services from DI container
             app = App.get_running_app()
             if not app or not hasattr(app, '_container'):
-                print("ERROR: App not ready or missing container!")
+                logger.error("App not ready or missing container!")
                 return
 
-            self._config_repo = app._container.config_repository()
+            self._config_repo = app.container.config_repository()
 
             self.load_data()
             Clock.schedule_once(lambda dt: self.populate_rv(), 0.1)
         except Exception as e:
-            print(f"ERROR in MainScreen._init_widget: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"MainScreen._init_widget failed: {e}")
 
     def load_breadcrumb(self, path):
         """Navigate back using breadcrumb."""
@@ -94,7 +96,7 @@ class RootWidget(BoxLayout):
                 dictionaries = self._config_repo.get_dictionaries_for_language_pair(app.locale_from, app.locale_to)
                 self.data = dictionaries
             else:
-                print("ERROR: locale_from or locale_to not set!")
+                logger.error("locale_from or locale_to not set!")
                 self.data = []
         elif self.navigation_level == 'games' and self.selected_category_id:
             games = self._config_repo.get_games_for_category(int(self.selected_category_id))
@@ -103,7 +105,7 @@ class RootWidget(BoxLayout):
                 game['locale_from'] = app.locale_from
                 game['locale_to'] = app.locale_to
 
-            if not app._custom_selection_active and games:
+            if not app.custom_selection_active and games:
                 vocabulary_source = games[0].get('source', '')
                 if vocabulary_source:
                     app.init_store(vocabulary_source)
@@ -172,9 +174,7 @@ class RootWidget(BoxLayout):
             self.load_data()
             self.populate_rv()
         except Exception as e:
-            print(f"ERROR in update_data: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"update_data failed: {e}")
 
     def play_game(self, info):
         """Load vocabulary and navigate to a game screen."""
@@ -188,9 +188,7 @@ class RootWidget(BoxLayout):
 
             self._go_to_loading_then(info.route_path)
         except Exception as e:
-            print(f"ERROR in play_game: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"play_game failed: {e}")
 
     def add_vocabulary(self, info):
         """Navigate to vocabulary add screen with category pre-filled."""
@@ -208,9 +206,7 @@ class RootWidget(BoxLayout):
             # Navigate to add screen
             app.next_screen('vocabulary_add_screen')
         except Exception as e:
-            print(f"ERROR in add_vocabulary: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"add_vocabulary failed: {e}")
 
     def confirm_delete(self, info):
         category_name = info.category_name
@@ -230,11 +226,11 @@ class RootWidget(BoxLayout):
         """Delete a category from current language pair and refresh list."""
         try:
             if not category_name:
-                print("ERROR: Category name is empty")
+                logger.error("Category name is empty")
                 return
 
             if not locale_from or not locale_to:
-                print("ERROR: locale_from or locale_to not set")
+                logger.error("locale_from or locale_to not set")
                 return
 
             deleted = self._config_repo.delete_game_category(
@@ -244,14 +240,12 @@ class RootWidget(BoxLayout):
             )
 
             if deleted == 0:
-                print(f"WARNING: Category not found: {category_name}")
+                logger.warning(f"Category not found: {category_name}")
 
             self.load_data()
             self.populate_rv()
         except Exception as e:
-            print(f"ERROR in delete_category: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"delete_category failed: {e}")
 
     def delete_language_pair(self, locale_from, locale_to):
         """Delete a language pair and cascade-delete linked categories and vocabulary."""
@@ -259,12 +253,12 @@ class RootWidget(BoxLayout):
             app = App.get_running_app()
 
             if not locale_from or not locale_to:
-                print("ERROR: locale_from or locale_to is empty")
+                logger.error("locale_from or locale_to is empty")
                 return
 
             deleted = self._config_repo.delete_language_pair(locale_from, locale_to)
             if deleted == 0:
-                print(f"WARNING: Language pair not found: {locale_from}-{locale_to}")
+                logger.warning(f"Language pair not found: {locale_from}-{locale_to}")
 
             # If the deleted pair was selected in app state, clear it.
             if app.locale_from == locale_from and app.locale_to == locale_to:
@@ -279,9 +273,7 @@ class RootWidget(BoxLayout):
             self.load_data()
             self.populate_rv()
         except Exception as e:
-            print(f"ERROR in delete_language_pair: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"delete_language_pair failed: {e}")
 
     def add_category(self):
         """Navigate to category add screen."""
@@ -289,9 +281,7 @@ class RootWidget(BoxLayout):
             app = self._get_app()
             app.next_screen('category_add_screen')
         except Exception as e:
-            print(f"ERROR in add_category: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"add_category failed: {e}")
 
     def add_language_pair(self):
         """Navigate to language pair add screen."""
@@ -299,9 +289,7 @@ class RootWidget(BoxLayout):
             app = self._get_app()
             app.next_screen('language_pair_add_screen')
         except Exception as e:
-            print(f"ERROR in add_language_pair: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"add_language_pair failed: {e}")
 
     def primary_action(self):
         """Run the bottom bar FAB action for the current navigation level."""
@@ -326,9 +314,7 @@ class RootWidget(BoxLayout):
             export_screen.file_path = ''
             app.next_screen('language_pair_export_screen')
         except Exception as e:
-            print(f"ERROR in open_export: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"open_export failed: {e}")
 
     def open_import(self):
         """Open the import screen."""
@@ -341,9 +327,7 @@ class RootWidget(BoxLayout):
             import_screen.file_path = ''
             app.next_screen('language_pair_import_screen')
         except Exception as e:
-            print(f"ERROR in open_import: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"open_import failed: {e}")
 
     def on_filter_text(self, text):
         """Filter data based on text input."""
@@ -368,12 +352,10 @@ class RootWidget(BoxLayout):
         """Populate the RecycleView with data."""
         try:
             if not hasattr(self, 'ids') or 'recycle_view' not in self.ids:
-                print("ERROR: recycle_view not found in ids, retrying...")
+                logger.warning("recycle_view not found in ids, retrying...")
                 Clock.schedule_once(lambda dt: self.populate_rv(), 0.2)
                 return
 
             self.ids.recycle_view.data = self.filtered_data
         except Exception as e:
-            print(f"ERROR in populate_rv: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"populate_rv failed: {e}")

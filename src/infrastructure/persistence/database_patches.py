@@ -6,8 +6,11 @@ Database patch registry and application system.
 Provides the core patch management infrastructure.
 """
 
+import logging
 import sqlite3
 from collections.abc import Callable
+
+logger = logging.getLogger(__name__)
 
 
 class PatchMetadata:
@@ -123,13 +126,13 @@ class DatabasePatches:
         if not patches:
             return
 
-        print(f"Checking {len(patches)} registered patches...")
+        logger.debug(f"Checking {len(patches)} registered patches...")
 
         applied_count = 0
         for patch_name, patch_meta in patches.items():
             # Check if patch already applied
             if cls._is_patch_applied(conn, patch_name):
-                print(f"  ⊘ Skipped (already applied): {patch_name} v{patch_meta.version}")
+                logger.debug(f"Skipped (already applied): {patch_name} v{patch_meta.version}")
                 continue
 
             try:
@@ -138,9 +141,9 @@ class DatabasePatches:
                 # Record that it was applied
                 cls._record_patch_applied(conn, patch_name, patch_meta.version)
                 applied_count += 1
-                print(f"  ✓ Applied: {patch_name} v{patch_meta.version}")
+                logger.info(f"Applied: {patch_name} v{patch_meta.version}")
             except Exception as e:
-                print(f"  ✗ Failed: {patch_name} - {e}")
+                logger.error(f"Failed: {patch_name} - {e}")
 
         if applied_count > 0:
-            print(f"Successfully applied {applied_count} patch(es)")
+            logger.info(f"Successfully applied {applied_count} patch(es)")

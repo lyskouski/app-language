@@ -1,6 +1,7 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import sys
 
@@ -67,6 +68,8 @@ from infrastructure.persistence.sqlite_vocabulary_repository import (
 from infrastructure.translation.google_translator import GoogleTranslator
 from infrastructure.ui.material3_theme_provider import Material3ThemeProvider
 from lib.ini_config_parser import IniConfigParser
+
+logger = logging.getLogger(__name__)
 
 
 class DependencyContainer:
@@ -162,12 +165,12 @@ class DependencyContainer:
                         locale_from = parts[data_idx + 2]
 
             if not locale_from or not locale_to:
-                print(f"⚠️  Could not extract locales from path: {data_path}")
+                logger.warning(f"Could not extract locales from path: {data_path}")
                 return None
 
             return SQLiteMLVocabularyProfiler(self._db, locale_from, locale_to)
         except Exception as e:
-            print(f"⚠️  ML profiling disabled due to error: {e}")
+            logger.warning(f"ML profiling disabled due to error: {e}")
             return None
 
     def audio_comparator(self) -> IAudioComparator | None:
@@ -182,7 +185,7 @@ class DependencyContainer:
                     if ios_comparator.is_available():
                         return ios_comparator
                 except Exception as e:
-                    print(f"⚠️  iOS audio comparator disabled due to error: {e}")
+                    logger.warning(f"iOS audio comparator disabled due to error: {e}")
 
             if platform == 'android':
                 try:
@@ -193,7 +196,7 @@ class DependencyContainer:
                     if android_comparator.is_available():
                         return android_comparator
                 except Exception as e:
-                    print(f"⚠️  Android audio comparator disabled due to error: {e}")
+                    logger.warning(f"Android audio comparator disabled due to error: {e}")
 
             try:
                 from infrastructure.audio.librosa_audio_comparator import (
@@ -201,7 +204,7 @@ class DependencyContainer:
                 )
                 return LibrosaAudioComparator()
             except Exception as e:
-                print(f"⚠️  Audio comparator disabled due to error: {e}")
+                logger.warning(f"Audio comparator disabled due to error: {e}")
                 return None
 
         return self._get_or_create(
@@ -296,7 +299,7 @@ class DependencyContainer:
                 if android_backend.is_available():
                     return android_backend
             except Exception as e:
-                print(f"⚠️  Android audio playback backend unavailable: {e}")
+                logger.warning(f"Android audio playback backend unavailable: {e}")
 
         return KivyAudioPlaybackBackend()
 
@@ -365,7 +368,7 @@ class DependencyContainer:
             from infrastructure.documents.azw4_parser import Azw4DocumentParser
             registry.register(Azw4DocumentParser())  # Print Replica: embedded PDF
         except ImportError as e:
-            print(f"⚠️  PDF reading disabled (pypdf unavailable): {e}")
+            logger.warning(f"PDF reading disabled (pypdf unavailable): {e}")
         return registry
 
     def translator(self) -> ITranslator:

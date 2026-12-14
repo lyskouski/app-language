@@ -1,6 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import threading
 import time
@@ -24,6 +25,8 @@ from domain.errors import LocalizedError
 from .delete_confirmation_popup import show_delete_confirmation
 from .language_pair_io_screen import choose_file
 
+logger = logging.getLogger(__name__)
+
 
 class ReadingLibraryScreen(Screen):
     """
@@ -46,7 +49,7 @@ class ReadingLibraryScreen(Screen):
     _BUSY_SWEEP_SECONDS = 1.6
 
     def _service(self):
-        return App.get_running_app()._container.reading_service()
+        return App.get_running_app().container.reading_service()
 
     def open_for_category(self, category_id, vocabulary_source):
         """Called by the main screen before navigation: scope the screen to a category."""
@@ -83,7 +86,7 @@ class ReadingLibraryScreen(Screen):
         try:
             items = self._service().list_texts(int(self.category_id))
         except Exception as e:
-            print(f"ERROR loading reading texts: {e}")
+            logger.error(f"Failed loading reading texts: {e}")
             items = []
         self.texts = [
             {

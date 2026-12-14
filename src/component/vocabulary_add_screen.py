@@ -1,11 +1,15 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from kivy.app import App
 from kivy.properties import ListProperty, StringProperty
 from kivy.uix.screenmanager import Screen
 
 from domain.entities.vocabulary_item import VocabularyItem
+
+logger = logging.getLogger(__name__)
 
 
 class VocabularyAddScreen(Screen):
@@ -58,7 +62,7 @@ class VocabularyAddScreen(Screen):
 
         try:
             # Get repository from DI container
-            vocab_repo = app._container.vocabulary_repository()
+            vocab_repo = app.container.vocabulary_repository()
 
             # Create vocabulary item entity
             new_item = VocabularyItem(
@@ -84,10 +88,10 @@ class VocabularyAddScreen(Screen):
 
         except ValueError as e:
             self.status_text = app.error_text(e)
-            print(f"ERROR: {e}")
+            logger.info(f"Validation failed: {e}")
         except Exception as e:
             self.status_text = app._('error_vocabulary_add_failed', app.locale).format(details=app.error_text(e))
-            print(f"Error adding vocabulary item: {e}")
+            logger.error(f"Failed adding vocabulary item: {e}")
 
     def cancel(self):
         """Cancel and return to main screen."""

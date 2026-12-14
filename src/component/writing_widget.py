@@ -40,13 +40,7 @@ class WritingWidget(ScrollView):
 
         app = App.get_running_app()
 
-        # Use app's vocabulary service instance (has loaded data)
-        # Fall back to app.store if service not available
-        if app._vocabulary_service:
-            self._vocabulary_items = app._vocabulary_service.get_current_study_set()
-        else:
-            # Use app.store as fallback (contains VocabularyItem objects)
-            self._vocabulary_items = app.store
+        self._vocabulary_items = app.study_items()
 
         for item in self._vocabulary_items:
             self.add_row(layout, item.origin, item.translation)
@@ -84,7 +78,7 @@ class WritingWidget(ScrollView):
         app = App.get_running_app()
 
         # Use app's vocabulary service instance
-        if not app._vocabulary_service:
+        if not app.vocabulary_service:
             return
 
         # Find the matching vocabulary item
@@ -106,9 +100,9 @@ class WritingWidget(ScrollView):
             icon = Image(source='assets/images/success.png', size_hint=(None, None), size=(30, 30))
             parent.add_widget(icon)
             parent.add_widget(WrappedLabel(text=answer))
-            app._vocabulary_service.mark_item_correct(item)
+            app.vocabulary_service.mark_item_correct(item)
         else:
             icon = Image(source='assets/images/error.png', size_hint=(None, None), size=(30, 30))
             parent.add_widget(icon)
             parent.add_widget(WrappedLabel(text=f'[s]{text}[/s] {answer}', markup=True))
-            app._vocabulary_service.mark_item_incorrect(item)
+            app.vocabulary_service.mark_item_incorrect(item)

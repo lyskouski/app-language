@@ -1,6 +1,7 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import threading
 from statistics import mean
 
@@ -16,6 +17,8 @@ from kivy.uix.scrollview import ScrollView
 
 from component.wrapped_row import WrappedRow
 
+logger = logging.getLogger(__name__)
+
 
 class MultilineLabel(Label):
     pass
@@ -30,10 +33,10 @@ class RecorderWidget(BoxLayout):
         super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
-        self._recorder_service = app._container.recorder_service()
-        self._localization_service = app._container.localization_service()
-        self._audio_comparator = app._container.audio_comparator()
-        self._media_service = app._container.media_service(app.locale_to, app.get_audio_dir())
+        self._recorder_service = app.container.recorder_service()
+        self._localization_service = app.container.localization_service()
+        self._audio_comparator = app.container.audio_comparator()
+        self._media_service = app.container.media_service(app.locale_to, app.get_audio_dir())
 
     def init_data(self, item):
         self.loading_widget = item
@@ -112,11 +115,10 @@ class RecorderWidget(BoxLayout):
     def load_audio_files(self):
         """Load audio files using vocabulary service."""
         app = App.get_running_app()
-        media_service = app._container.media_service(app.locale_to, app.get_audio_dir())
+        media_service = app.container.media_service(app.locale_to, app.get_audio_dir())
 
         audio_files = {}
-        # Use app's vocabulary service or fall back to app.store
-        vocabulary_items = app._vocabulary_service.get_current_study_set() if app._vocabulary_service else app.store
+        vocabulary_items = app.study_items()
 
         for item in vocabulary_items:
             key = item.sound if item.sound else item.origin + '.mp3'
@@ -248,7 +250,7 @@ class RecorderWidget(BoxLayout):
             self._set_status(f"{score_label}: {overall_score:.1f}% ({details})")
             self._render_comparison_rows(self.comparison_result)
         except Exception as exc:
-            print(f"Error running audio comparison: {exc}")
+            logger.error(f"Failed running audio comparison: {exc}")
             self._set_status(self._localization_service.translate('status_comparison_error', app.locale))
             self._stop_comparison_animation(completed=False)
             self._render_comparison_rows([])

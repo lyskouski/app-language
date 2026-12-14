@@ -1,12 +1,16 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import struct
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
 from infrastructure.documents.html_text import html_to_text
+
+logger = logging.getLogger(__name__)
+
 
 MAX_FILE_SIZE = 256 * 1024 * 1024
 MAX_TEXT_SIZE = 256 * 1024 * 1024
@@ -140,7 +144,7 @@ class MobiDocumentParser(IDocumentParser):
         except LocalizedError:
             raise
         except (OSError, MobiFormatError, struct.error, IndexError) as e:
-            print(f"[MobiDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         content = html_to_text(text) if is_html else '\n\n'.join(

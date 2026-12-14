@@ -27,7 +27,7 @@ class CheckingLayoutWidget(StackLayout):
         super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
-        self._resource_service = app._container.resource_service()
+        self._resource_service = app.container.resource_service()
         self.bind(size=self._update_card_side, spacing=self._update_card_side)
         app.bind(is_portrait=self._update_card_side)
 
@@ -45,7 +45,7 @@ class CheckingLayoutWidget(StackLayout):
 
         self.clear_widgets()
         # Use app's vocabulary service or fall back to app.store
-        vocabulary_items = app._vocabulary_service.get_current_study_set() if app._vocabulary_service else app.store
+        vocabulary_items = app.study_items()
 
         for item in vocabulary_items:
             button = CheckingWidget()

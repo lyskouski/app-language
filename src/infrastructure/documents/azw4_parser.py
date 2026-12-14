@@ -2,6 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import io
+import logging
 import os
 import struct
 
@@ -13,6 +14,9 @@ from infrastructure.documents.mobi_parser import (
     MobiFormatError,
 )
 from infrastructure.documents.pdf_parser import PdfDocumentParser
+
+logger = logging.getLogger(__name__)
+
 
 _PDF_START = b'%PDF-'
 _PDF_END = b'%%EOF'
@@ -48,7 +52,7 @@ class Azw4DocumentParser(PdfDocumentParser):
         except LocalizedError:
             raise
         except (OSError, MobiFormatError, struct.error, IndexError) as e:
-            print(f"[Azw4DocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         if pdf is None:

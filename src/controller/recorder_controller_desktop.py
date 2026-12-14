@@ -1,8 +1,15 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import os
 import time
+
+from kivy.app import App
+
+from application.services.recorder_service import IRecorderController
+
+logger = logging.getLogger(__name__)
 
 try:
     import numpy as np
@@ -15,21 +22,17 @@ try:
     try:
         sd.query_devices()
     except (OSError, RuntimeError) as e:
-        print(f"Warning: PortAudio library not found: {e}")
+        logger.warning(f"PortAudio library not found: {e}")
         HAS_DESKTOP_AUDIO = False
 except (ImportError, OSError) as e:
     # ImportError: library not installed
     # OSError: library installed but PortAudio not found
-    print(f"Warning: Desktop audio libraries not available: {e}")
+    logger.warning(f"Desktop audio libraries not available: {e}")
     HAS_DESKTOP_AUDIO = False
     AudioSegment = None
     sd = None
     sf = None
     np = None
-
-from kivy.app import App
-
-from application.services.recorder_service import IRecorderController
 
 
 class RecorderControllerDesktop(IRecorderController):
@@ -46,7 +49,7 @@ class RecorderControllerDesktop(IRecorderController):
         if hasattr(status_label, 'text'):
             status_label.text = message
         else:
-            print(message)
+            logger.info(message)
 
     def get_initial_status(self, status_label):
         if not HAS_DESKTOP_AUDIO:

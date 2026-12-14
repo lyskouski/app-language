@@ -1,12 +1,16 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import threading
 
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.properties import BooleanProperty, NumericProperty, StringProperty
 from kivy.uix.screenmanager import Screen
+
+logger = logging.getLogger(__name__)
+
 
 # Longer selections are not sent for translation (and are not dictionary material)
 MAX_PHRASE_LENGTH = 300
@@ -45,7 +49,7 @@ class ReaderScreen(Screen):
         self.ids.reader.bind(selection_text=lambda *_: self._selection_trigger())
 
     def _service(self):
-        return App.get_running_app()._container.reading_service()
+        return App.get_running_app().container.reading_service()
 
     # ===== Document =====
 
@@ -74,7 +78,7 @@ class ReaderScreen(Screen):
             try:
                 self._service().save_progress(self.text_id, self.page_index, self.page_count)
             except Exception as e:
-                print(f"WARNING: Failed to save reading position: {e}")
+                logger.warning(f"Failed to save reading position: {e}")
 
     def next_page(self):
         if self.page_index + 1 < self.page_count:
@@ -155,7 +159,7 @@ class ReaderScreen(Screen):
     def _media_service(self, language: str, audio_dir: str):
         if self._media is None or self._media[:2] != (language, audio_dir):
             app = App.get_running_app()
-            self._media = (language, audio_dir, app._container.media_service(language, audio_dir))
+            self._media = (language, audio_dir, app.container.media_service(language, audio_dir))
         return self._media[2]
 
     def play_sound(self):
@@ -172,7 +176,7 @@ class ReaderScreen(Screen):
             try:
                 path = media.get_audio_file(phrase, file_name)  # cached, or downloaded (seconds)
             except Exception as e:
-                print(f"[ReaderScreen] Cannot get audio for '{phrase}': {e}")
+                logger.warning(f"Cannot get audio for '{phrase}': {e}")
                 path = None
             Clock.schedule_once(lambda dt: self._on_sound_ready(phrase, media, path), 0)
 

@@ -2,10 +2,14 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 
+import logging
+
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.errors import LocalizedError
 from domain.repositories.vocabulary_repository import IVocabularyRepository
 from infrastructure.persistence.database_connection import DatabaseConnection
+
+logger = logging.getLogger(__name__)
 
 
 class SQLiteVocabularyRepository(IVocabularyRepository):
@@ -62,7 +66,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
         locale_from, locale_to = self._extract_locales_from_path(file_path)
 
         if not locale_from or not locale_to:
-            print(f"Warning: Could not extract locales from path: {file_path}")
+            logger.warning(f"Could not extract locales from path: {file_path}")
             return []
 
         return self.load_by_language_pair(locale_from, locale_to)
@@ -86,7 +90,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
                     locale_from = parts[data_idx + 2]
                     return (locale_from, locale_to)
         except Exception as e:
-            print(f"Error extracting locales: {e}")
+            logger.error(f"Failed extracting locales: {e}")
 
         return (None, None)
 
@@ -133,7 +137,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
                 )
                 items.append(item)
             except ValueError as e:
-                print(f"Warning: Skipping invalid item: {e}")
+                logger.warning(f"Skipping invalid item: {e}")
 
         return items
 
@@ -149,7 +153,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
         locale_from, locale_to = self._extract_locales_from_path(file_path)
 
         if not locale_from or not locale_to:
-            print(f"Warning: Could not extract locales from path: {file_path}")
+            logger.warning(f"Could not extract locales from path: {file_path}")
             return
 
         self.save_vocabulary_items(locale_from, locale_to, items)
@@ -237,7 +241,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
                         )
                     )
         except Exception as e:
-            print(f"Error saving vocabulary: {e}")
+            logger.error(f"Failed saving vocabulary: {e}")
             raise
 
     def get_vocabulary_item_id(self, locale_from: str, locale_to: str, origin: str) -> int | None:
@@ -293,5 +297,5 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
                 cursor = conn.execute(query, tuple(params))
                 return cursor.rowcount
         except Exception as e:
-            print(f"Error deleting vocabulary item: {e}")
+            logger.error(f"Failed deleting vocabulary item: {e}")
             raise

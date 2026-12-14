@@ -4,7 +4,7 @@
 # Initialization:
 # > python -m venv kivy_venv
 # > source kivy_venv/Scripts/activate [OR] source kivy_venv/bin/activate
-# > pip install -r requirements.txt
+# > pip install -r requirements-dev.txt
 # > python ./src/main.py
 
 # Initialization for Android/iOS (with Buildozer):
@@ -16,6 +16,7 @@
 # Dependencies:
 # > choco install ffmpeg
 
+import logging
 import os
 import kivy
 import kivy.resources
@@ -23,6 +24,9 @@ import kivy.utils
 from pathlib import Path
 from kivy.config import Config
 from kivy.core.text import LabelBase
+
+logger = logging.getLogger(__name__)
+
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -43,7 +47,7 @@ def _register_font_safe(name, font_path):
     try:
         LabelBase.register(name=name, fn_regular=str(font_path))
     except Exception as e:
-        print(f"Warning: Failed to register font '{name}' from {font_path}: {e}")
+        logger.warning(f"Failed to register font '{name}' from {font_path}: {e}")
         LabelBase.register(name=name, fn_regular=str(_APP_FONT))
 
 
@@ -144,7 +148,7 @@ def _defer_wayland_resize():
             lambda dt: Window._win.resize_window(*Window.system_size), -1)
         Window.bind(_size=trigger_resize)
     except Exception as e:
-        print(f"Warning: Failed to defer Wayland resize handling: {e}")
+        logger.warning(f"Failed to defer Wayland resize handling: {e}")
 
 
 _defer_wayland_resize()
@@ -209,14 +213,38 @@ class MainApp(App):
         # Initialize vocabulary service (will be created when needed)
         self._vocabulary_service = None
 
-        # Track whether custom dictionary selection is active
-        self._custom_selection_active = False
+        # True while a manually selected word set (dictionary management) replaces the default one
+        self.custom_selection_active = False
 
         # Load settings
         settings = self._settings_service.load_settings()
         self.locale = settings.interface_locale
         self.locale_from = settings.locale_from
         self.locale_to = settings.locale_to
+
+    @property
+    def container(self) -> DependencyContainer:
+        """Composition root: screens and widgets obtain their services from it."""
+        return self._container
+
+    @property
+    def vocabulary_service(self):
+        """Vocabulary service of the loaded language pair (None until `init_store` is called)."""
+        return self._vocabulary_service
+
+    def set_study_items(self, items):
+        """Replace the current study set (published to `store`) with the given items."""
+        self.store.clear()
+        self.store.extend(items)
+        if self._vocabulary_service:
+            self._vocabulary_service.set_items(items)
+            self._vocabulary_service.prepare_study_set(len(items), force_shuffle=False)
+
+    def study_items(self):
+        """Items of the current study set."""
+        if self._vocabulary_service:
+            return self._vocabulary_service.get_current_study_set()
+        return self.store
 
     def _(self, key, locale):
         """Translate a key to the specified locale."""
@@ -327,7 +355,7 @@ class MainApp(App):
             x11.XStoreName(info.display, info.window, self.title.encode('latin-1', 'replace'))
             x11.XFlush(info.display)
         except Exception as e:
-            print(f"Warning: Failed to store X11 window name: {e}")
+            logger.warning(f"Failed to store X11 window name: {e}")
 
     def build(self):
         cleanup_temporary_recordings(self.get_home_dir())
@@ -419,7 +447,7 @@ class MainApp(App):
 
                     self._sync_store_from_vocabulary_service(force_shuffle)
                 else:
-                    print("ERROR: locale_from and locale_to must be set to load from database")
+                    logger.error("locale_from and locale_to must be set to load from database")
             else:
                 # Legacy file-based loading
                 self._vocabulary_service = self._container.vocabulary_service(data_path)
@@ -429,7 +457,7 @@ class MainApp(App):
                 if file_path:
                     self._vocabulary_service.load_vocabulary(file_path)
                 else:
-                    print(f"ERROR: File not found: {data_path}")
+                    logger.error(f"File not found: {data_path}")
                     return
 
                 self._sync_store_from_vocabulary_service(force_shuffle)

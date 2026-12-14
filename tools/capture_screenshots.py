@@ -216,7 +216,7 @@ async def select(tester, text):
 
 async def open_categories(tester):
     app = tester.app
-    pair = app._container.config_repository().get_language_pair(source_locale(app), TARGET_LOCALE)
+    pair = app.container.config_repository().get_language_pair(source_locale(app), TARGET_LOCALE)
     await select(tester, pair['text'])
 
 

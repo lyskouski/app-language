@@ -1,0 +1,6 @@
+# Development environment: everything needed to run, build, lint and test
+-r requirements-build.txt
+ruff
+pytest
+coverage
+kivy-screenshot-generator

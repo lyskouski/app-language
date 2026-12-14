@@ -24,7 +24,7 @@ jobs:
       - name: Install requirements
         run: |
           pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
 
       - name: Run Ruff Linter
         run: ruff check --output-format=github .

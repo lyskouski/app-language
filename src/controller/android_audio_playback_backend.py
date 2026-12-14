@@ -1,7 +1,11 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from application.services.media_service import IAudioPlaybackBackend
+
+logger = logging.getLogger(__name__)
 
 
 class AndroidAudioPlaybackBackend(IAudioPlaybackBackend):
@@ -33,7 +37,7 @@ class AndroidAudioPlaybackBackend(IAudioPlaybackBackend):
             self._player = player
             return True
         except Exception as e:
-            print(f"[AndroidAudioPlaybackBackend] Playback failed: {e}")
+            logger.warning(f"Playback failed: {e}")
             self.stop_audio()
             return False
 

@@ -1,11 +1,15 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from kivy.app import App
 from kivy.properties import ListProperty, StringProperty
 from kivy.uix.screenmanager import Screen
 
 from l18n.world_languages import WORLD_LANGUAGES
+
+logger = logging.getLogger(__name__)
 
 
 class LanguagePairAddScreen(Screen):
@@ -46,9 +50,7 @@ class LanguagePairAddScreen(Screen):
             self.available_languages = self._build_language_catalog()
             self.language_options = [self._display_name_for(locale) for locale, _, _ in self.available_languages]
         except Exception as e:
-            print(f"ERROR loading languages: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"Failed loading languages: {e}")
 
     def _resolve_locale_from_display(self, display_value):
         """Map a selector label back to the raw locale code."""
@@ -121,7 +123,7 @@ class LanguagePairAddScreen(Screen):
 
         try:
             # Get repository from DI container
-            config_repo = app._container.config_repository()
+            config_repo = app.container.config_repository()
 
             if config_repo.get_language_pair(locale_from, locale_to) is not None:
                 self.status_text = app._('error_language_pair_exists', app.locale).format(pair=f"{locale_from}-{locale_to}")
@@ -135,7 +137,7 @@ class LanguagePairAddScreen(Screen):
                 self.logo_path_text.strip() if self.logo_path_text else ''
             )
 
-            print(f"✓ Language pair created: {name} (ID: {pair_id})")
+            logger.info(f"Language pair created: {name} (ID: {pair_id})")
             self.status_text = ""
 
             # Clear form and return to main screen
@@ -144,12 +146,10 @@ class LanguagePairAddScreen(Screen):
 
         except ValueError as e:
             self.status_text = app.error_text(e)
-            print(f"ERROR: {e}")
+            logger.info(f"Validation failed: {e}")
         except Exception as e:
             self.status_text = app._('error_language_pair_save_failed', app.locale).format(details=app.error_text(e))
-            print(f"ERROR saving language pair: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"Failed saving language pair: {e}")
 
     def cancel(self):
         """Cancel and return to main screen."""

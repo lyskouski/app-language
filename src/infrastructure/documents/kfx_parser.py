@@ -2,6 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import io
+import logging
 import os
 import struct
 import zipfile
@@ -9,6 +10,9 @@ from typing import Any
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
+
+logger = logging.getLogger(__name__)
+
 
 MAX_FILE_SIZE = 256 * 1024 * 1024
 # KFX-ZIP members are read into memory: refuse oversized ones (zip bombs)
@@ -388,7 +392,7 @@ class KfxDocumentParser(IDocumentParser):
             raise LocalizedError('error_document_protected') from e
         except (OSError, KfxFormatError, zipfile.BadZipFile, struct.error, IndexError, KeyError, TypeError,
                 RecursionError) as e:
-            print(f"[KfxDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
         content = '\n\n'.join(paragraphs).strip()

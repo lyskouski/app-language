@@ -2,8 +2,12 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 
+import logging
+
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.repositories.vocabulary_repository import IVocabularyRepository
+
+logger = logging.getLogger(__name__)
 
 
 class FileVocabularyRepository(IVocabularyRepository):
@@ -40,11 +44,11 @@ class FileVocabularyRepository(IVocabularyRepository):
                             )
                             items.append(item)
                         except ValueError as e:
-                            print(f"Warning: Skipping invalid item: {e}")
+                            logger.warning(f"Skipping invalid item: {e}")
         except FileNotFoundError:
-            print(f"Warning: Vocabulary file not found: {file_path}")
+            logger.warning(f"Vocabulary file not found: {file_path}")
         except Exception as e:
-            print(f"Error loading vocabulary: {e}")
+            logger.error(f"Failed loading vocabulary: {e}")
 
         return items
 
@@ -63,4 +67,4 @@ class FileVocabularyRepository(IVocabularyRepository):
 
                     f.write(";".join(parts) + "\n")
         except Exception as e:
-            print(f"Error saving vocabulary: {e}")
+            logger.error(f"Failed saving vocabulary: {e}")

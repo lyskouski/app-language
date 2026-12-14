@@ -41,8 +41,8 @@ def _get_app_files_dir() -> str:
 def _get_service() -> LanguagePairIOService:
     app = App.get_running_app()
     return LanguagePairIOService(
-        app._container.vocabulary_repository(),
-        app._container.config_repository(),
+        app.container.vocabulary_repository(),
+        app.container.config_repository(),
     )
 
 

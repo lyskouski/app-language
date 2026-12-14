@@ -1,6 +1,7 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import pickle
 
 import numpy as np
@@ -8,6 +9,8 @@ import numpy as np
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.services.vocabulary_profiler import IVocabularyProfiler
 from infrastructure.persistence.database_connection import DatabaseConnection
+
+logger = logging.getLogger(__name__)
 
 
 class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
@@ -59,7 +62,7 @@ class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
             # Get vocabulary item ID
             vocab_id = self._get_vocabulary_item_id(item.origin)
             if not vocab_id:
-                print(f"Warning: Could not find vocabulary item: {item.origin}")
+                logger.warning(f"Could not find vocabulary item: {item.origin}")
                 return
 
             with self._db.transaction() as conn:
@@ -104,7 +107,7 @@ class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
                         (vocab_id, correct_count, incorrect_count, difficulty_score)
                     )
         except Exception as e:
-            print(f"Error updating progress: {e}")
+            logger.error(f"Failed updating progress: {e}")
 
     def get_prioritized_items(
         self,
@@ -193,7 +196,7 @@ class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
 
             return 0.5  # Neutral score for new items
         except Exception as e:
-            print(f"Error getting history score: {e}")
+            logger.error(f"Failed getting history score: {e}")
             return 0.5
 
     def _get_vocabulary_item_id(self, origin: str) -> int | None:
@@ -252,7 +255,7 @@ class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
             )
             self._db.get_connection().commit()
         except Exception as e:
-            print(f"Error saving embedding: {e}")
+            logger.error(f"Failed saving embedding: {e}")
 
         self._embedding_cache[character] = embedding
         return embedding

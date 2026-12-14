@@ -1,0 +1,8 @@
+# Packaging tools: desktop bundles (PyInstaller) and mobile builds (Buildozer)
+-r requirements.txt
+pyinstaller==6.10.0
+# buildozer and p4a: use version constraints for desktop, exact versions pinned in CI for Android
+buildozer>=1.5.0
+python-for-android
+# Cython 2.9.x required by buildozer 1.5.1.dev0 (depends on cython<3.0)
+cython>=0.29.0,<3.0

@@ -1,9 +1,13 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from kivy.app import App
 from kivy.properties import StringProperty
 from kivy.uix.screenmanager import Screen
+
+logger = logging.getLogger(__name__)
 
 
 class CategoryAddScreen(Screen):
@@ -44,7 +48,7 @@ class CategoryAddScreen(Screen):
 
         try:
             # Get repository from DI container
-            config_repo = app._container.config_repository()
+            config_repo = app.container.config_repository()
 
             # Add category to database (use category_name as vocabulary filter)
             config_repo.add_game_category(
@@ -61,12 +65,10 @@ class CategoryAddScreen(Screen):
 
         except ValueError as e:
             self.status_text = app.error_text(e)
-            print(f"ERROR: {e}")
+            logger.info(f"Validation failed: {e}")
         except Exception as e:
             self.status_text = app._('error_category_save_failed', app.locale).format(details=app.error_text(e))
-            print(f"ERROR saving category: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"Failed saving category: {e}")
 
     def cancel(self):
         """Cancel and return to main screen."""

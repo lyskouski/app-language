@@ -2,6 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import json
+import logging
 import pickle
 import time
 from pathlib import Path
@@ -10,6 +11,8 @@ import numpy as np
 
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.services.vocabulary_profiler import IVocabularyProfiler
+
+logger = logging.getLogger(__name__)
 
 
 class MLVocabularyProfiler(IVocabularyProfiler):
@@ -185,7 +188,7 @@ class MLVocabularyProfiler(IVocabularyProfiler):
                             'last_seen': history.get('last_seen', time.time())
                         }
         except Exception as e:
-            print(f"Warning: Could not load user profile: {e}")
+            logger.warning(f"Could not load user profile: {e}")
             self.user_history = {}
 
     def _save_user_profile(self):
@@ -194,7 +197,7 @@ class MLVocabularyProfiler(IVocabularyProfiler):
             with open(self.user_profile_path, 'w', encoding='utf-8') as f:
                 json.dump(self.user_history, f, indent=2, ensure_ascii=False)
         except Exception as e:
-            print(f"Warning: Could not save user profile: {e}")
+            logger.warning(f"Could not save user profile: {e}")
 
     def _load_model(self):
         """Load word embeddings and model state."""
@@ -204,7 +207,7 @@ class MLVocabularyProfiler(IVocabularyProfiler):
                     data = pickle.load(f)
                     self.word_embeddings = data.get('embeddings', {})
         except Exception as e:
-            print(f"Warning: Could not load model: {e}")
+            logger.warning(f"Could not load model: {e}")
             self.word_embeddings = {}
 
     def _save_model(self):
@@ -217,4 +220,4 @@ class MLVocabularyProfiler(IVocabularyProfiler):
             with open(self.model_path, 'wb') as f:
                 pickle.dump(data, f)
         except Exception as e:
-            print(f"Warning: Could not save model: {e}")
+            logger.warning(f"Could not save model: {e}")

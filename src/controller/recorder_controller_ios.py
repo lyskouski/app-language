@@ -1,20 +1,23 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
 import time
+
+from kivy.app import App
+
+from application.services.recorder_service import IRecorderController
+
+logger = logging.getLogger(__name__)
 
 try:
     from pyobjus import autoclass, objc_str
     HAS_IOS_AUDIO = True
 except ImportError:
-    print("Warning: iOS audio libraries not available")
+    logger.warning("iOS audio libraries not available")
     HAS_IOS_AUDIO = False
     autoclass = None
     objc_str = None
-
-from kivy.app import App
-
-from application.services.recorder_service import IRecorderController
 
 
 class RecorderControllerIos(IRecorderController):
@@ -41,18 +44,18 @@ class RecorderControllerIos(IRecorderController):
             else:
                 self.is_available = False
         except Exception as e:
-            print(f"iOS audio not available: {e}")
+            logger.warning(f"iOS audio not available: {e}")
             self.is_available = False
 
     def _request_microphone_permission(self):
         try:
             error = self.audio_session.requestRecordPermission_(None)
             if error:
-                print(f"Permission request error: {error}")
+                logger.warning(f"Permission request error: {error}")
                 return False
             return self.audio_session.recordPermission() == 1684369017  # AVAudioSessionRecordPermissionGranted
         except Exception as e:
-            print(f"Error requesting microphone permission: {e}")
+            logger.error(f"Failed requesting microphone permission: {e}")
             return False
 
     def _setup_audio_session(self):
@@ -65,14 +68,14 @@ class RecorderControllerIos(IRecorderController):
             success = self.audio_session.setActive_error_(True, None)
             return success
         except Exception as e:
-            print(f"Error setting up audio session: {e}")
+            logger.error(f"Failed setting up audio session: {e}")
             return False
 
     def _set_status(self, status_label, message: str):
         if hasattr(status_label, 'text'):
             status_label.text = message
         else:
-            print(message)
+            logger.info(message)
 
     def get_initial_status(self, status_label):
         if not HAS_IOS_AUDIO:

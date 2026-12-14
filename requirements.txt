@@ -1,14 +1,9 @@
+# Runtime dependencies of the application (shipped in packages, e.g. snapcraft.yaml)
 kivy[full]==2.3.0
 # ffpyplayer 4.5.4 (dependency of kivy[full]) is published without wheels: building it requires SDL2 headers
 ffpyplayer==4.5.3
 sounddevice==0.4.7
 soundfile==0.12.1
-pyinstaller==6.10.0
-# buildozer and p4a: use version constraints for desktop, exact versions pinned in CI for Android
-buildozer>=1.5.0
-python-for-android
-# Cython 2.9.x required by buildozer 1.5.1.dev0 (depends on cython<3.0)
-cython>=0.29.0,<3.0
 pydub==0.25.1
 # Text extraction of PDF documents (Reading game); pure Python, no native extensions
 pypdf==7.2.0
@@ -17,8 +12,3 @@ pypdf==7.2.0
 numpy>=1.24.0,<2.0.0
 # librosa 0.10.2 compatible with numpy 1.x, has audio processing features needed
 librosa==0.10.2.post1
-ruff
-pytest
-coverage
-# Store screenshots across devices and locales: tools/capture_screenshots.py
-kivy-screenshot-generator

@@ -12,6 +12,9 @@ from pypdf.errors import PdfReadError
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
 
+logger = logging.getLogger(__name__)
+
+
 # pypdf reports recoverable structure problems of real-world files as warnings
 logging.getLogger('pypdf').setLevel(logging.ERROR)
 
@@ -58,7 +61,7 @@ class PdfDocumentParser(IDocumentParser):
         except LocalizedError:
             raise
         except (PdfReadError, ValueError, KeyError, TypeError, OSError) as e:
-            print(f"[PdfDocumentParser] {file_path}: {e}")
+            logger.warning(f"{file_path}: {e}")
             if 'decrypt' in str(e).lower() or 'encrypt' in str(e).lower():
                 raise LocalizedError('error_pdf_encrypted') from e
             raise LocalizedError('error_pdf_unreadable') from e

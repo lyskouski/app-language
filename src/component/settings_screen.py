@@ -1,6 +1,8 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+import logging
+
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.properties import ListProperty, StringProperty
@@ -10,6 +12,8 @@ from kivy.uix.screenmanager import Screen
 from application.services.legal_document_service import PRIVACY_POLICY, TERMS_OF_USE
 
 from .legal_document_popup import show_legal_document
+
+logger = logging.getLogger(__name__)
 
 
 class SettingsScreen(Screen):
@@ -34,22 +38,20 @@ class SettingsWidget(BoxLayout):
             # Get services from DI container
             app = self._get_app()
             if not app:
-                print("ERROR: No running app found!")
+                logger.error("No running app found!")
                 return
 
-            if not hasattr(app, '_container'):
-                print("ERROR: App has no _container attribute!")
+            if not hasattr(app, 'container'):
+                logger.error("App has no container attribute!")
                 return
 
-            self._config_repo = app._container.config_repository()
-            self._settings_service = app._container.settings_service()
+            self._config_repo = app.container.config_repository()
+            self._settings_service = app.container.settings_service()
 
             self.load_languages()
             Clock.schedule_once(lambda dt: self.populate_languages(), 0.1)
         except Exception as e:
-            print(f"ERROR in _init_widget: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"_init_widget failed: {e}")
 
     def load_languages(self):
         """Load available languages from SQLite database."""
@@ -59,7 +61,7 @@ class SettingsWidget(BoxLayout):
         """Fill the language selector, showing the current interface language."""
         try:
             if not hasattr(self, 'ids') or 'language_selector' not in self.ids:
-                print("ERROR: language_selector not found in ids, retrying...")
+                logger.warning("language_selector not found in ids, retrying...")
                 Clock.schedule_once(lambda dt: self.populate_languages(), 0.2)
                 return
 
@@ -70,9 +72,7 @@ class SettingsWidget(BoxLayout):
                 ''
             )
         except Exception as e:
-            print(f"ERROR in populate_languages: {e}")
-            import traceback
-            traceback.print_exc()
+            logger.exception(f"populate_languages failed: {e}")
 
     def select_language(self, name):
         """Select language by its display name using settings service."""

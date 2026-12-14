@@ -6,12 +6,15 @@ Database connection and management module.
 Provides SQLite database connection with proper resource management.
 """
 
+import logging
 import os
 import sqlite3
 import threading
 from contextlib import contextmanager
 
 from infrastructure.persistence.database_patches import DatabasePatches
+
+logger = logging.getLogger(__name__)
 
 
 def _find_schema_file() -> str | None:
@@ -83,7 +86,7 @@ class DatabaseConnection:
             if cls._instance is not None:
                 existing_path = getattr(cls._instance, 'db_path', None)
                 if existing_path and cls._normalize_path(existing_path) != normalized_path:
-                    print(f"DatabaseConnection: switching from {existing_path} to {normalized_path}")
+                    logger.info(f"DatabaseConnection: switching from {existing_path} to {normalized_path}")
                     cls._instance.close()
                     cls._instance._initialized = False
                     cls._instance = None
@@ -120,7 +123,7 @@ class DatabaseConnection:
                     schema_sql = f.read()
                     conn.executescript(schema_sql)
             else:
-                print("Warning: Database schema file not found")
+                logger.warning("Database schema file not found")
 
         # Apply patches for existing installations
         self._load_patches()
@@ -155,7 +158,7 @@ class DatabaseConnection:
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
             except Exception as e:
-                print(f"Warning: Failed to load patch '{patch_file.name}': {e}")
+                logger.warning(f"Failed to load patch '{patch_file.name}': {e}")
 
     def get_connection(self) -> sqlite3.Connection:
         """
