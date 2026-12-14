@@ -36,6 +36,22 @@ class SelectableRecycleBoxLayout(FocusBehavior, RecycleBoxLayout):
 Factory.register('SelectableRecycleBoxLayout', cls=SelectableRecycleBoxLayout)
 
 
+class SelectionCheckBox(CheckBox):
+    """Display-only checkbox: taps go through to the row, which toggles the selection.
+
+    A disabled CheckBox would swallow the taps on it (Kivy consumes touches over disabled widgets).
+    """
+
+    def on_touch_down(self, touch):
+        return False
+
+    def on_touch_move(self, touch):
+        return False
+
+    def on_touch_up(self, touch):
+        return False
+
+
 class VocabularyItemWidget(ButtonBehavior, BoxLayout):
     """Widget for displaying a vocabulary item in RecycleView. ButtonBehavior enables touch events."""
     origin = StringProperty('')
@@ -55,19 +71,6 @@ class VocabularyItemWidget(ButtonBehavior, BoxLayout):
             else:
                 Color(0.6, 0.6, 0.6, 0.2)  # Light grey
             Rectangle(pos=self.pos, size=self.size)
-        self._update_checkbox()
-
-    def _update_checkbox(self):
-        """Update the CheckBox widget visual state when selected changes."""
-        for child in self.children:
-            if isinstance(child, CheckBox):
-                child.active = self.selected
-                return
-
-            for subchild in getattr(child, 'children', []):
-                if isinstance(subchild, CheckBox):
-                    subchild.active = self.selected
-                    return
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
