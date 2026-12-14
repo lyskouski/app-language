@@ -24,7 +24,6 @@ class MainScreen(Screen):
                 # Simply reload data with current path
                 # Don't change navigation state - let breadcrumbs handle that
                 root_widget.load_data()
-                root_widget.populate_rv()
 
 class RootWidget(BoxLayout):
     data = ListProperty([])
@@ -44,7 +43,6 @@ class RootWidget(BoxLayout):
         try:
             self._config_repo = App.get_running_app().container.config_repository()
             self.load_data()
-            Clock.schedule_once(lambda dt: self.populate_rv(), 0.1)
         except Exception as e:
             logger.exception(f"MainScreen._init_widget failed: {e}")
 
@@ -67,7 +65,6 @@ class RootWidget(BoxLayout):
 
         self.selected_category_id = ''
         self.load_data()
-        self.populate_rv()
 
     def go_back(self):
         """Navigate one level up: games → categories → main."""
@@ -76,7 +73,7 @@ class RootWidget(BoxLayout):
             self.load_breadcrumb(breadcrumbs[-1].get('source'))
 
     def load_data(self):
-        """Load data from SQLite database."""
+        """Load the items of the current navigation level and show them (filter reset)."""
         self.data = []
         self._filter_text = ''  # Reset filter when loading new data
 
@@ -108,9 +105,8 @@ class RootWidget(BoxLayout):
         self._update_filtered_data()
 
     def reload_data(self):
-        """Reload the current view and refresh the RecycleView."""
+        """Reload the current view (called from KV after the structure changed)."""
         self.load_data()
-        self.populate_rv()
 
     def _get_app(self):
         return App.get_running_app()
@@ -165,7 +161,6 @@ class RootWidget(BoxLayout):
             self.navigation_level = next_level
             self.selected_category_id = info.category_id if next_level == 'games' else ''
             self.load_data()
-            self.populate_rv()
         except Exception as e:
             logger.exception(f"update_data failed: {e}")
 
@@ -236,7 +231,6 @@ class RootWidget(BoxLayout):
                 logger.warning(f"Category not found: {category_name}")
 
             self.load_data()
-            self.populate_rv()
         except Exception as e:
             logger.exception(f"delete_category failed: {e}")
 
@@ -264,7 +258,6 @@ class RootWidget(BoxLayout):
             self.selected_category_id = ''
             self.ids.breadcrumb_view.data = []
             self.load_data()
-            self.populate_rv()
         except Exception as e:
             logger.exception(f"delete_language_pair failed: {e}")
 
