@@ -64,6 +64,7 @@ from infrastructure.persistence.sqlite_vocabulary_repository import (
 )
 from infrastructure.translation.google_translator import GoogleTranslator
 from infrastructure.ui.material3_theme_provider import Material3ThemeProvider
+from lib.app_paths import APP_ROOT
 from lib.ini_config_parser import IniConfigParser
 
 logger = logging.getLogger(__name__)
@@ -356,7 +357,8 @@ class DependencyContainer:
         # Go up two levels from infrastructure/di to src
         src_dir = os.path.dirname(os.path.dirname(current_dir))
         kivy.resources.resource_add_path(src_dir)
-        kivy.resources.resource_add_path(os.path.dirname(src_dir))
+        # Holds `assets/` (next to the executable in PyInstaller builds)
+        kivy.resources.resource_add_path(str(APP_ROOT))
         # infrastructure/persistence (database schema) is already added by _setup_resource_paths()
         if getattr(sys, 'frozen', False):
             kivy.resources.resource_add_path(sys._MEIPASS)

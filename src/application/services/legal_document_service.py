@@ -6,10 +6,12 @@
 import re
 from pathlib import Path
 
+from lib.app_paths import ASSETS_DIR
+
 PRIVACY_POLICY = 'privacy_policy'
 TERMS_OF_USE = 'terms_of_use'
 
-_DEFAULT_DIR = Path(__file__).resolve().parents[3] / 'assets' / 'l10n'
+_DEFAULT_DIR = ASSETS_DIR / 'l10n'
 _LINK = re.compile(r'\[([^\]]*)\]\(((?:https?://|mailto:)[^)\s]+)\)')
 _AUTOLINK = re.compile(r'(https?://[^\s)\]]+)|(?<![\w.])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)')
 _BOLD = re.compile(r'\*\*(.+?)\*\*')

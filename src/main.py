@@ -19,17 +19,15 @@
 import logging
 import os
 import kivy.resources
-from pathlib import Path
 from kivy.config import Config
 
 from l18n.script_fonts import font_for_text, install_script_fallback, register_fonts
+from lib.app_paths import ASSETS_DIR
 
 logger = logging.getLogger(__name__)
 
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-Config.set('kivy', 'window_icon', str(_PROJECT_ROOT / 'assets' / 'images' / 'logo_44.png'))
-register_fonts(_PROJECT_ROOT / 'assets' / 'fonts')
+Config.set('kivy', 'window_icon', str(ASSETS_DIR / 'images' / 'logo_44.png'))
+register_fonts(ASSETS_DIR / 'fonts')
 install_script_fallback()
 
 from component.checking_screen import CheckingScreen
