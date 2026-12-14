@@ -16,8 +16,11 @@ from kivy.properties import (
 )
 from kivy.uix.behaviors import ButtonBehavior, FocusBehavior
 from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.checkbox import CheckBox
 from kivy.uix.recycleboxlayout import RecycleBoxLayout
 from kivy.uix.screenmanager import Screen
+
+from domain.entities.vocabulary_item import VocabularyItem
 
 from .delete_confirmation_popup import show_delete_confirmation
 
@@ -56,11 +59,6 @@ class VocabularyItemWidget(ButtonBehavior, BoxLayout):
 
     def _update_checkbox(self):
         """Update the CheckBox widget visual state when selected changes."""
-        try:
-            from kivy.uix.checkbox import CheckBox
-        except Exception:
-            return
-
         for child in self.children:
             if isinstance(child, CheckBox):
                 child.active = self.selected
@@ -106,16 +104,13 @@ class DictionaryManagementScreen(Screen):
 
 
 class DictionaryManagementWidget(BoxLayout):
-    data = ListProperty([])
+    data = ListProperty([])  # Display rows, one per item of `_items` (same order)
     selected_indices = ListProperty([])  # Track selected indices, not item_ids
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        Clock.schedule_once(lambda dt: self._init_widget(), 0.1)
-
-    def _init_widget(self):
-        """Initialize widget after app is ready."""
-        App.get_running_app()
+        # Loaded vocabulary: kept whole so a selection passes sound/image on to the practices
+        self._items: list[VocabularyItem] = []
 
     def _get_app(self):
         return App.get_running_app()
@@ -154,7 +149,7 @@ class DictionaryManagementWidget(BoxLayout):
 
         return games[0].get('source', '')
 
-    def _build_data_rows(self, all_vocab):
+    def _build_data_rows(self, all_vocab: list[VocabularyItem]):
         return [
             {
                 'origin': item.origin,
@@ -223,24 +218,13 @@ class DictionaryManagementWidget(BoxLayout):
             )
         ]
 
-    def _build_selected_items(self):
-        from domain.entities.vocabulary_item import VocabularyItem
-
-        return [
-            VocabularyItem(
-                origin=self.data[idx]['origin'],
-                translation=self.data[idx]['translation'],
-                sound=self.data[idx].get('sound'),
-                image=self.data[idx].get('image'),
-                category=self.data[idx].get('category')
-            )
-            for idx in sorted(self.selected_indices)
-            if idx < len(self.data)
-        ]
+    def _build_selected_items(self) -> list[VocabularyItem]:
+        return [self._items[idx] for idx in sorted(self.selected_indices) if idx < len(self._items)]
 
     def load_vocabulary_items(self):
         """Load vocabulary items for the currently selected category."""
         try:
+            self._items = []
             self.data = []
             self.selected_indices = []
 
@@ -254,9 +238,9 @@ class DictionaryManagementWidget(BoxLayout):
                 return
 
             vocab_repo = app.container.vocabulary_repository()
-            all_vocab = vocab_repo.load_by_language_pair(app.locale_from, app.locale_to, vocabulary_source)
+            self._items = vocab_repo.load_by_language_pair(app.locale_from, app.locale_to, vocabulary_source)
 
-            self.data = self._build_data_rows(all_vocab)
+            self.data = self._build_data_rows(self._items)
             self._sync_selection_from_store()
 
             logger.debug(f"Loaded {len(self.data)} items, {len(self.selected_indices)} selected")
@@ -291,27 +275,23 @@ class DictionaryManagementWidget(BoxLayout):
         """Delete a vocabulary item from database and refresh list."""
         try:
             item_index = int(item_id)
-            if item_index < 0 or item_index >= len(self.data):
+            if item_index < 0 or item_index >= len(self._items):
                 return
 
-            item = self.data[item_index]
-            origin = item.get('origin', '')
-            translation = item.get('translation', '')
-            category = item.get('category')
-
+            item = self._items[item_index]
             app = self._get_app()
-            vocab_repo = app.container.vocabulary_repository()
-            vocab_repo.delete_vocabulary_item(
+            app.container.vocabulary_repository().delete_vocabulary_item(
                 app.locale_from,
                 app.locale_to,
-                origin,
-                translation=translation,
-                category=category,
+                item.origin,
+                translation=item.translation,
+                category=item.category,
             )
 
+            del self._items[item_index]
             del self.data[item_index]
             self.selected_indices = self._shift_selected_indices_after_delete(item_index)
-            self._remove_item_from_store(origin, translation, category)
+            self._remove_item_from_store(item.origin, item.translation, item.category)
 
             self.populate_rv()
         except Exception as e:
