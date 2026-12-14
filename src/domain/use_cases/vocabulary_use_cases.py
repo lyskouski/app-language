@@ -4,21 +4,6 @@
 import random
 
 from domain.entities.vocabulary_item import VocabularyItem
-from domain.repositories.vocabulary_repository import IVocabularyRepository
-
-
-class LoadVocabularyUseCase:
-    """
-    Use Case: Load vocabulary items from a data source.
-    Single Responsibility: Only handles loading vocabulary.
-    """
-
-    def __init__(self, repository: IVocabularyRepository):
-        self._repository = repository
-
-    def execute(self, file_path: str) -> list[VocabularyItem]:
-        """Load and return vocabulary items from the specified file."""
-        return self._repository.load_from_file(file_path)
 
 
 class ShuffleVocabularyUseCase:

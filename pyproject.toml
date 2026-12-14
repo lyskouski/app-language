@@ -15,7 +15,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP"]
 # Top-level packages of `src/` (imported without a prefix)
 known-first-party = [
     "application", "component", "controller", "domain", "infrastructure",
-    "l18n", "lib", "model", "patches", "main", "set_kivy_backend",
+    "l18n", "lib", "patches", "main", "set_kivy_backend",
 ]
 
 [tool.pytest.ini_options]

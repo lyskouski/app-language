@@ -326,8 +326,7 @@ class MainApp(App):
                 return
             items = self._container.vocabulary_repository().load_by_language_pair(
                 self.locale_from, self.locale_to, category)
-            self._vocabulary_service = self._container.vocabulary_service(
-                f"db_{self.locale_from}_{self.locale_to}")
+            self._vocabulary_service = self._container.vocabulary_service(self.locale_from, self.locale_to)
             self._vocabulary_service.set_items(items)
 
         if self._vocabulary_service:

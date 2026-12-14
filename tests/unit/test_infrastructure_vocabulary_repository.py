@@ -69,18 +69,18 @@ class TestSQLiteVocabularyRepository:
         assert loaded_items[1].origin == "dog"
         assert loaded_items[1].sound == "dog.mp3"
 
-    def test_load_from_file_path(self, repository):
-        """Test loading from file path (extracts locales from path)."""
-        # Arrange - Save some items
-        items = [VocabularyItem("test", "prueba")]
-        repository.save_vocabulary_items("EN", "PL", items)
+    def test_load_by_language_pair_and_category(self, repository):
+        """Test loading only the vocabulary of one category (study set of a practice)."""
+        repository.save_vocabulary_items("EN", "PL", [
+            VocabularyItem("cat", "kot", category="Animals"),
+            VocabularyItem("one", "jeden", category="Numbers"),
+            VocabularyItem("dog", "pies", category="Animals"),
+        ])
 
-        # Act - Load using file path format
-        loaded_items = repository.load_from_file("assets/data/PL/EN/store.txt")
+        loaded_items = repository.load_by_language_pair("EN", "PL", "Animals")
 
-        # Assert
-        assert len(loaded_items) == 1
-        assert loaded_items[0].origin == "test"
+        assert [item.origin for item in loaded_items] == ["cat", "dog"]
+        assert repository.load_by_language_pair("EN", "PL", "Unit 1.2") == []
 
     def test_replace_existing_items(self, repository):
         """Test replacing existing vocabulary items."""
@@ -99,11 +99,6 @@ class TestSQLiteVocabularyRepository:
         loaded_items = repository.load_by_language_pair("EN", "ES")
         assert len(loaded_items) == 1
         assert loaded_items[0].origin == "new1"
-
-    def test_load_file_with_malformed_path(self, repository):
-        """Test loading from nonexistent path returns empty list."""
-        items = repository.load_from_file("/nonexistent/path/file.txt")
-        assert items == []
 
     def test_save_vocabulary_items_rejects_duplicate_word_in_same_category(self, repository):
         """Test duplicate origin in the same category is rejected when appending."""

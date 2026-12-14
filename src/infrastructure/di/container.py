@@ -32,10 +32,7 @@ from domain.use_cases.settings_use_cases import (
     UpdateLanguagePairUseCase,
     UpdateLocaleUseCase,
 )
-from domain.use_cases.vocabulary_use_cases import (
-    LoadVocabularyUseCase,
-    ShuffleVocabularyUseCase,
-)
+from domain.use_cases.vocabulary_use_cases import ShuffleVocabularyUseCase
 from infrastructure.documents.chm_parser import ChmDocumentParser
 from infrastructure.documents.djvu_parser import DjvuDocumentParser
 from infrastructure.documents.doc_parser import DocDocumentParser
@@ -142,32 +139,9 @@ class DependencyContainer:
             lambda: IniConfigParser(self.resource_repository().get_home_dir())
         )
 
-    def vocabulary_profiler(self, data_path: str) -> IVocabularyProfiler | None:
-        """Get vocabulary profiler instance (SQLite-based ML profiler)."""
+    def vocabulary_profiler(self, locale_from: str, locale_to: str) -> IVocabularyProfiler | None:
+        """Get the ML profiler of a language pair (None if it cannot be created)."""
         try:
-            locale_from, locale_to = None, None
-
-            # Handle database path format: db_LOCALE_FROM_LOCALE_TO
-            if data_path.startswith('db_'):
-                # Extract locales from database path like "db_BE_RU"
-                parts = data_path[3:].split('_')  # Remove "db_" prefix
-                if len(parts) >= 2:
-                    locale_from = parts[0]
-                    locale_to = parts[1]
-            else:
-                # Handle file path format: assets/data/PL/EN/store
-                # e.g., "assets/data/PL/EN/store" -> locale_to=PL, locale_from=EN
-                parts = data_path.replace('\\', '/').split('/')
-                if 'data' in parts:
-                    data_idx = parts.index('data')
-                    if len(parts) > data_idx + 2:
-                        locale_to = parts[data_idx + 1]
-                        locale_from = parts[data_idx + 2]
-
-            if not locale_from or not locale_to:
-                logger.warning(f"Could not extract locales from path: {data_path}")
-                return None
-
             return SQLiteMLVocabularyProfiler(self._db, locale_from, locale_to)
         except Exception as e:
             logger.warning(f"ML profiling disabled due to error: {e}")
@@ -225,13 +199,6 @@ class DependencyContainer:
             return RecorderControllerDesktop()
 
     # Use Cases
-    def load_vocabulary_use_case(self) -> LoadVocabularyUseCase:
-        """Get load vocabulary use case."""
-        return self._get_or_create(
-            'load_vocabulary_use_case',
-            lambda: LoadVocabularyUseCase(self.vocabulary_repository())
-        )
-
     def shuffle_vocabulary_use_case(self) -> ShuffleVocabularyUseCase:
         """Get shuffle vocabulary use case."""
         return self._get_or_create(
@@ -261,17 +228,10 @@ class DependencyContainer:
         )
 
     # Services
-    def vocabulary_service(self, data_path: str | None = None) -> VocabularyService:
-        """Get vocabulary service instance."""
-        profiler = None
-        if data_path:
-            profiler = self.vocabulary_profiler(data_path)
-
-        return VocabularyService(
-            self.load_vocabulary_use_case(),
-            self.shuffle_vocabulary_use_case(),
-            profiler
-        )
+    def vocabulary_service(self, locale_from: str | None = None, locale_to: str | None = None) -> VocabularyService:
+        """Get a vocabulary service, ML-prioritized when a language pair is given."""
+        profiler = self.vocabulary_profiler(locale_from, locale_to) if locale_from and locale_to else None
+        return VocabularyService(self.shuffle_vocabulary_use_case(), profiler)
 
     def settings_service(self) -> SettingsService:
         """Get settings service instance."""

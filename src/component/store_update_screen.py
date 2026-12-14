@@ -87,16 +87,8 @@ class StoreUpdateScreen(Screen):
         merged_items.extend(new_items)
 
         # Save all items to database (replace all for language pair)
-        if hasattr(self._vocab_repo, 'save_vocabulary_items'):
-            self._vocab_repo.save_vocabulary_items(
-                app.locale_from,
-                app.locale_to,
-                merged_items,
-                replace=True
-            )
-            logger.info(f"Saved {len(new_items)} vocabulary items for {app.locale_from}-{app.locale_to} ({self.store_path})")
+        self._vocab_repo.save_vocabulary_items(app.locale_from, app.locale_to, merged_items, replace=True)
+        logger.info(f"Saved {len(new_items)} vocabulary items for {app.locale_from}-{app.locale_to} ({self.store_path})")
 
-            # Refresh the study set with updated vocabulary so games see new items
-            app.set_study_items(merged_items)
-        else:
-            logger.error('Repository does not support save_vocabulary_items')
+        # Refresh the study set with updated vocabulary so games see new items
+        app.set_study_items(merged_items)

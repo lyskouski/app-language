@@ -301,14 +301,13 @@ class DictionaryManagementWidget(BoxLayout):
 
             app = self._get_app()
             vocab_repo = app.container.vocabulary_repository()
-            if hasattr(vocab_repo, 'delete_vocabulary_item'):
-                vocab_repo.delete_vocabulary_item(
-                    app.locale_from,
-                    app.locale_to,
-                    origin,
-                    translation=translation,
-                    category=category,
-                )
+            vocab_repo.delete_vocabulary_item(
+                app.locale_from,
+                app.locale_to,
+                origin,
+                translation=translation,
+                category=category,
+            )
 
             del self.data[item_index]
             self.selected_indices = self._shift_selected_indices_after_delete(item_index)

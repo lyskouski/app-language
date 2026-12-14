@@ -7,17 +7,27 @@ from domain.entities.vocabulary_item import VocabularyItem
 
 
 class IVocabularyRepository(ABC):
-    """
-    Repository interface for vocabulary data access.
-    Follows Dependency Inversion Principle - domain defines the interface.
-    """
+    """Repository interface for the vocabulary of language pairs (domain defines, infrastructure implements)."""
 
     @abstractmethod
-    def load_from_file(self, file_path: str) -> list[VocabularyItem]:
-        """Load vocabulary items from a file."""
-        pass
+    def load_by_language_pair(
+        self, locale_from: str, locale_to: str, category: str | None = None
+    ) -> list[VocabularyItem]:
+        """Load the vocabulary of a language pair, optionally of one category only."""
 
     @abstractmethod
-    def save_to_file(self, file_path: str, items: list[VocabularyItem]) -> None:
-        """Save vocabulary items to a file."""
-        pass
+    def save_vocabulary_items(
+        self, locale_from: str, locale_to: str, items: list[VocabularyItem], replace: bool = True
+    ) -> None:
+        """Save items of a language pair: replace its whole vocabulary or append to it."""
+
+    @abstractmethod
+    def delete_vocabulary_item(
+        self,
+        locale_from: str,
+        locale_to: str,
+        origin: str,
+        translation: str | None = None,
+        category: str | None = None,
+    ) -> int:
+        """Delete matching item(s) of a language pair and return the number deleted."""

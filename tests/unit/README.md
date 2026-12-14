@@ -25,11 +25,11 @@ Tests are organized with flat file structure but descriptive names that mirror t
 
 ### Infrastructure Layer Tests
 **Persistence:**
-- `test_infrastructure_vocabulary_repository.py` → `src/infrastructure/persistence/file_vocabulary_repository.py`
+- `test_infrastructure_vocabulary_repository.py` → `src/infrastructure/persistence/sqlite_vocabulary_repository.py`
 - `test_infrastructure_settings_repository.py` → `src/infrastructure/persistence/ini_settings_repository.py`
 
 **Machine Learning:**
-- `test_infrastructure_ml_profiler.py` → `src/infrastructure/ml/ml_vocabulary_profiler.py`
+- `test_infrastructure_ml_profiler.py` → `src/infrastructure/ml/sqlite_ml_vocabulary_profiler.py`
 
 **Audio:**
 - `test_infrastructure_audio_comparator.py` → `src/infrastructure/audio/librosa_audio_comparator.py`

@@ -4,10 +4,7 @@
 
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.services.vocabulary_profiler import IVocabularyProfiler
-from domain.use_cases.vocabulary_use_cases import (
-    LoadVocabularyUseCase,
-    ShuffleVocabularyUseCase,
-)
+from domain.use_cases.vocabulary_use_cases import ShuffleVocabularyUseCase
 
 
 class VocabularyService:
@@ -18,22 +15,16 @@ class VocabularyService:
 
     def __init__(
         self,
-        load_use_case: LoadVocabularyUseCase,
         shuffle_use_case: ShuffleVocabularyUseCase,
         profiler: IVocabularyProfiler | None = None
     ):
-        self._load_use_case = load_use_case
         self._shuffle_use_case = shuffle_use_case
         self._profiler = profiler
         self._current_items: list[VocabularyItem] = []
         self._shuffled_items: list[VocabularyItem] = []
 
-    def load_vocabulary(self, file_path: str) -> None:
-        """Load vocabulary from a file."""
-        self._current_items = self._load_use_case.execute(file_path)
-
     def set_items(self, items: list[VocabularyItem]) -> None:
-        """Use already loaded items (e.g. from the database) as the vocabulary."""
+        """Use the given items (loaded from the repository) as the vocabulary."""
         self._current_items = list(items)
 
     def prepare_study_set(self, limit: int = 25, force_shuffle: bool = False) -> list[VocabularyItem]:

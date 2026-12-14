@@ -3,39 +3,10 @@
 
 """Tests for vocabulary use cases."""
 
-from unittest.mock import Mock
-
 import pytest
 
 from domain.entities.vocabulary_item import VocabularyItem
-from domain.repositories.vocabulary_repository import IVocabularyRepository
-from domain.use_cases.vocabulary_use_cases import (
-    LoadVocabularyUseCase,
-    ShuffleVocabularyUseCase,
-)
-
-
-class TestLoadVocabularyUseCase:
-    """Test LoadVocabularyUseCase with mocked repository."""
-
-    def test_execute_loads_from_repository(self):
-        """Test that use case delegates to repository."""
-        # Arrange
-        mock_repo = Mock(spec=IVocabularyRepository)
-        test_items = [
-            VocabularyItem("hello", "hola"),
-            VocabularyItem("world", "mundo")
-        ]
-        mock_repo.load_from_file.return_value = test_items
-
-        use_case = LoadVocabularyUseCase(mock_repo)
-
-        # Act
-        result = use_case.execute("test.txt")
-
-        # Assert
-        assert result == test_items
-        mock_repo.load_from_file.assert_called_once_with("test.txt")
+from domain.use_cases.vocabulary_use_cases import ShuffleVocabularyUseCase
 
 
 class TestShuffleVocabularyUseCase:
