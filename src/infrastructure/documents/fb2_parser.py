@@ -5,7 +5,6 @@ import os
 import re
 import xml.etree.ElementTree as ElementTree
 import zipfile
-from typing import List, Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -48,7 +47,7 @@ class Fb2DocumentParser(IDocumentParser):
         return 'fb2'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.fb2', '.fb2.zip')
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -57,7 +56,7 @@ class Fb2DocumentParser(IDocumentParser):
             if _local(root.tag) != 'FictionBook':
                 raise ValueError(f"Not a FictionBook document: {_local(root.tag)}")
             title = self._title(root)
-            paragraphs: List[str] = []
+            paragraphs: list[str] = []
             for body in root:
                 if _local(body.tag) == 'body' and (body.get('name') or '').lower() not in _SKIPPED_BODIES:
                     self._collect(body, paragraphs)
@@ -95,7 +94,7 @@ class Fb2DocumentParser(IDocumentParser):
                 return ' '.join(''.join(element.itertext()).split())
         return ''
 
-    def _collect(self, element: ElementTree.Element, paragraphs: List[str]) -> None:
+    def _collect(self, element: ElementTree.Element, paragraphs: list[str]) -> None:
         for child in element:
             name = _local(child.tag)
             if name in ('p', 'subtitle', 'text-author'):

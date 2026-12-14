@@ -1,72 +1,24 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-# Entry point for Buildozer build for Android/iOS
+"""Entry point for Buildozer builds (Android/iOS): runs the application from `src/`."""
 
-import sys
 import os
+import sys
+import traceback
 
-current_dir = os.path.dirname(os.path.abspath(__file__))
-src_dir = os.path.join(current_dir, 'src')
-sys.path.insert(0, src_dir)
-
-os.chdir(src_dir)
-
-## Load everything (for distribution) to avoid errors on start:
-try:
-    import component.checking_screen
-    import component.loading_screen
-    import component.main_screen
-    import component.writing_screen
-    import component.listening_screen
-    import component.speaking_screen
-    import component.store_update_screen
-    import component.structure_screen
-    import component.structure_update_screen
-    import component.language_pair_io_screen  # exports LanguagePairExportScreen, LanguagePairImportScreen
-    print("Successfully imported screen components")
-except Exception as e:
-    print(f"Warning: Failed to import screen components: {e}")
-
-try:
-    import component.writing_widget
-    import component.listening_widget
-    import component.recorder_widget
-    import component.checking_layout_widget
-    print("Successfully imported widget components")
-except Exception as e:
-    print(f"Warning: Failed to import widget components: {e}")
-
-try:
-    import l18n.labels
-    print("Successfully imported labels")
-except Exception as e:
-    print(f"Warning: Failed to import labels: {e}")
+SRC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src')
+sys.path.insert(0, SRC_DIR)
+os.chdir(SRC_DIR)
 
 if __name__ == '__main__':
     print("=== TLUM APP STARTING ===")
-    print(f"Python version: {sys.version}")
-    print(f"Current directory: {os.getcwd()}")
-    print(f"Python path: {sys.path[:3]}...")  # Show first 3 paths
-
     try:
-        print("Importing MainApp...")
-        import main
-        MainApp = main.MainApp
-        print("MainApp imported successfully")
+        from main import MainApp  # src/main.py: shadows this module via sys.path
 
-        print("Creating MainApp instance...")
-        app = MainApp()
-        print("MainApp instance created")
-
-        print("Starting app.run()...")
-        app.run()
-        print("App finished running")
-
-    except Exception as e:
-        print(f"ERROR: {e}")
-        import traceback
+        MainApp().run()
+    except Exception:
         traceback.print_exc()
+        # Marker searched by android/smoke_test.sh and ios/smoke_test.sh
         print("=== APP CRASHED ===")
-
     print("=== TLUM APP ENDED ===")

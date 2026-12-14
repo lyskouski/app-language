@@ -169,7 +169,7 @@ class TestPalmDoc:
 
     @pytest.mark.parametrize("data", [
         b"", b"a", b"aaaaaaaaaaaaaaaaaaaaaaaaa", b"Hello world, hello world, hello world!",
-        "Größe über Maß — “quotes” ünd ümlauts".encode("utf-8"), bytes(range(256)) * 3,
+        "Größe über Maß — “quotes” ünd ümlauts".encode(), bytes(range(256)) * 3,
         b"\x00\x01\x08\x09 x \x80\x81" * 40,
     ])
     def test_round_trip(self, data):
@@ -237,7 +237,7 @@ class TestMobiDocumentParser:
     def test_palmdoc_book_with_exth_title(self, tmp_path):
         raw = BOOK_HTML.encode("utf-8")
         chunks = split(raw, 50)  # records split inside multibyte characters
-        records = [mobi_header(len(raw), len(chunks), exth_title="Die Straße".encode("utf-8"))]
+        records = [mobi_header(len(raw), len(chunks), exth_title="Die Straße".encode())]
         records += [palmdoc_compress(chunk) for chunk in chunks]
         document = MobiDocumentParser().parse(write(tmp_path / "book.mobi", palm_database(records)))
         assert paragraphs(document) == BOOK_TEXT

@@ -2,7 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from kivy.app import App
-from kivy.properties import StringProperty, ListProperty
+from kivy.properties import ListProperty, StringProperty
 from kivy.uix.screenmanager import Screen
 
 from l18n.world_languages import WORLD_LANGUAGES
@@ -26,7 +26,7 @@ class LanguagePairAddScreen(Screen):
     language_options = ListProperty([])
 
     def __init__(self, **kwargs):
-        super(LanguagePairAddScreen, self).__init__(**kwargs)
+        super().__init__(**kwargs)
 
     def _get_app(self):
         return App.get_running_app()

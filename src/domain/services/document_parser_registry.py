@@ -2,7 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import os
-from typing import Dict, Iterable, List
+from collections.abc import Iterable
 
 from domain.services.document_parser import (
     IDocumentParser,
@@ -18,7 +18,7 @@ class DocumentParserRegistry:
     """
 
     def __init__(self, parsers: Iterable[IDocumentParser] = ()):
-        self._parsers: Dict[str, IDocumentParser] = {}
+        self._parsers: dict[str, IDocumentParser] = {}
         for parser in parsers:
             self.register(parser)
 
@@ -29,14 +29,14 @@ class DocumentParserRegistry:
         for extension in extensions:
             self._parsers[extension.lower()] = parser
 
-    def supported_extensions(self) -> List[str]:
+    def supported_extensions(self) -> list[str]:
         return sorted(self._parsers)
 
-    def file_patterns(self) -> List[str]:
+    def file_patterns(self) -> list[str]:
         """Glob patterns for file choosers (e.g. ['*.txt'])."""
         return [f'*{extension}' for extension in self.supported_extensions()]
 
-    def format_names(self) -> List[str]:
+    def format_names(self) -> list[str]:
         """Short names of the supported formats (e.g. ['EPUB', 'TXT'])."""
         return sorted({parser.format.upper() for parser in self._parsers.values()})
 

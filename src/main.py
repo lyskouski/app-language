@@ -20,7 +20,6 @@ import os
 import kivy
 import kivy.resources
 import kivy.utils
-import sys
 from pathlib import Path
 from kivy.config import Config
 from kivy.core.text import LabelBase
@@ -29,10 +28,6 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 _BOOTSTRAP_ICON = _PROJECT_ROOT / 'assets' / 'images' / 'logo_44.png'
 Config.set('kivy', 'window_icon', str(_BOOTSTRAP_ICON))
-
-#if kivy.utils.platform not in ('android', 'ios'):
-#    Config.set('graphics', 'width', '1024')
-#    Config.set('graphics', 'height', '500')
 
 _FONTS_DIR = _PROJECT_ROOT / 'assets' / 'fonts'
 
@@ -89,13 +84,13 @@ from l18n.script_fonts import font_for_text
 from infrastructure.di.container import DependencyContainer
 from application.services.recorder_service import cleanup_temporary_recordings
 
-## Load all widgets (for distribution) to avoid:
-# AttributeError: module 'component' has no attribute 'recorder_widget'
-import component.writing_widget
-import component.listening_widget
-import component.recorder_widget
-import component.checking_layout_widget
-import component.searchable_spinner
+# Widgets referenced only from KV rules: import them so they are registered before the KV files load
+# (avoids "AttributeError: module 'component' has no attribute 'recorder_widget'" in packaged builds)
+import component.checking_layout_widget  # noqa: F401
+import component.listening_widget  # noqa: F401
+import component.recorder_widget  # noqa: F401
+import component.searchable_spinner  # noqa: F401
+import component.writing_widget  # noqa: F401
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -192,7 +187,7 @@ class MainApp(App):
         return super().user_data_dir
 
     def __init__(self, **kwargs):
-        super(MainApp, self).__init__(**kwargs)
+        super().__init__(**kwargs)
 
         # Initialize dependency injection container (Composition Root)
         self._container = DependencyContainer(self.user_data_dir)
@@ -254,8 +249,8 @@ class MainApp(App):
         `compact` drops the text and keeps only the icon (narrow portrait layouts).
         KV callers pass `app.is_portrait` so the caption re-evaluates on rotation.
         """
-        glyph = "[font=assets/fonts/materialdesignicons-webfont.ttf]{}[/font]".format(chr(icon))
-        return glyph if compact or not text else "{} {}".format(glyph, text)
+        glyph = f"[font=assets/fonts/materialdesignicons-webfont.ttf]{chr(icon)}[/font]"
+        return glyph if compact or not text else f"{glyph} {text}"
 
     def _update_orientation(self, *_):
         self.is_portrait = Window.height > Window.width
@@ -285,7 +280,7 @@ class MainApp(App):
 
     def get_home_dir(self):
         """Get the application home directory."""
-        return self._resource_service._repository.get_home_dir()
+        return self._resource_service.get_home_dir()
 
     def get_with_home_dir(self, file_path):
         """Get a path relative to home directory."""
@@ -420,8 +415,7 @@ class MainApp(App):
                     # Create vocabulary service for this language pair
                     self._vocabulary_service = self._container.vocabulary_service(f"db_{self.locale_from}_{self.locale_to}")
 
-                    # Set items directly (bypass file loading)
-                    self._vocabulary_service._current_items = items
+                    self._vocabulary_service.set_items(items)
 
                     self._sync_store_from_vocabulary_service(force_shuffle)
                 else:

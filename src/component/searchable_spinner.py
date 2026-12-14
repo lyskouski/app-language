@@ -13,7 +13,7 @@ class SearchableSpinner(Spinner):
 
     def __init__(self, **kwargs):
         self._search_input = None
-        super(SearchableSpinner, self).__init__(**kwargs)
+        super().__init__(**kwargs)
 
     def _get_search_input(self):
         if self._search_input is None:
@@ -52,7 +52,7 @@ class SearchableSpinner(Spinner):
             dp.add_widget(item)
 
     def _update_dropdown_size(self, *largs):
-        super(SearchableSpinner, self)._update_dropdown_size(*largs)
+        super()._update_dropdown_size(*largs)
         if self._search_input is not None and self.sync_height:
             self._search_input.height = self.height
 
@@ -73,7 +73,7 @@ class SearchableSpinner(Spinner):
             search.text = ''
         else:
             search.focus = False
-        super(SearchableSpinner, self).on_is_open(instance, value)
+        super().on_is_open(instance, value)
         if value:
             # Deferred until the dropdown is attached to the window and the opening touch is finished
             Clock.schedule_once(self._focus_search)

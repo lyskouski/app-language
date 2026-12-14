@@ -2,7 +2,6 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import re
-from typing import Tuple
 
 from domain.services.document_parser import ParsedDocument
 from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
@@ -48,7 +47,7 @@ class MarkdownDocumentParser(PlainTextDocumentParser):
         return 'md'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.md',)
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -61,7 +60,7 @@ class MarkdownDocumentParser(PlainTextDocumentParser):
         )
 
     @classmethod
-    def to_plain_text(cls, markdown: str) -> Tuple[str, str]:
+    def to_plain_text(cls, markdown: str) -> tuple[str, str]:
         """Return (plain text, first level-1 heading or '')."""
         text = _HTML_COMMENT.sub('', _FRONT_MATTER.sub('', markdown))
         lines = text.split('\n')

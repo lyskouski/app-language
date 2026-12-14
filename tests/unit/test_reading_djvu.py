@@ -195,7 +195,7 @@ def text_chunk(text, compressed=True):
 
 
 def annotation_chunk(title, compressed=True):
-    body = f'(metadata (author "Franz Kafka") (title "{title}"))'.encode('utf-8')
+    body = f'(metadata (author "Franz Kafka") (title "{title}"))'.encode()
     return chunk(b'ANTz', bzz_compress(body)) if compressed else chunk(b'ANTa', body)
 
 

@@ -7,7 +7,11 @@ import re
 
 import pytest
 
-from application.services.legal_document_service import LegalDocumentService, PRIVACY_POLICY, TERMS_OF_USE
+from application.services.legal_document_service import (
+    PRIVACY_POLICY,
+    TERMS_OF_USE,
+    LegalDocumentService,
+)
 from l18n.labels import labels
 
 DOCUMENTS = (PRIVACY_POLICY, TERMS_OF_USE)

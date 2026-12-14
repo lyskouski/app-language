@@ -3,7 +3,8 @@
 
 import os
 import re
-from typing import List, Dict, Any
+from typing import Any
+
 from domain.services.audio_comparator import IAudioComparator
 
 try:
@@ -45,7 +46,7 @@ class LibrosaAudioComparator(IAudioComparator):
         original_path: str,
         recorded_path: str,
         reference_text: str = ""
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Compare two audio files and return similarity analysis."""
         if not self.is_available():
             print("Warning: Audio comparison requires numpy, librosa, and pydub")
@@ -62,7 +63,7 @@ class LibrosaAudioComparator(IAudioComparator):
             print(f"Error comparing audio: {e}")
             return [{"score": 0.0, "feedback": f"Error: {str(e)}"}]
 
-    def _compare_by_words(self, original_path: str, recorded_path: str, words: List[str]) -> List[Dict[str, Any]]:
+    def _compare_by_words(self, original_path: str, recorded_path: str, words: list[str]) -> list[dict[str, Any]]:
         """Compare two files using word-level timing from reference audio and DTW mapping."""
         features_original, sr_original, hop_length = self._extract_feature_sequence(original_path)
         features_recorded, _, _ = self._extract_feature_sequence(recorded_path)
@@ -99,7 +100,7 @@ class LibrosaAudioComparator(IAudioComparator):
 
         return summary
 
-    def _compare_by_seconds(self, original_path: str, recorded_path: str) -> List[Dict[str, Any]]:
+    def _compare_by_seconds(self, original_path: str, recorded_path: str) -> list[dict[str, Any]]:
         """Fallback comparison split into 1-second chunks."""
         parts_original = self._chunk_audio(original_path)
         parts_recorded = self._chunk_audio(recorded_path)
@@ -126,13 +127,13 @@ class LibrosaAudioComparator(IAudioComparator):
                 except Exception:
                     pass
 
-    def _tokenize_words(self, reference_text: str) -> List[str]:
+    def _tokenize_words(self, reference_text: str) -> list[str]:
         """Extract words from expected sentence for word-level scoring."""
         if not reference_text:
             return []
         return re.findall(r"[\w']+", reference_text, flags=re.UNICODE)
 
-    def _word_boundaries_from_audio(self, audio_path: str, word_count: int) -> List[tuple]:
+    def _word_boundaries_from_audio(self, audio_path: str, word_count: int) -> list[tuple]:
         """Estimate word boundaries from silence gaps and normalize to expected word count."""
         if word_count <= 0:
             return []
@@ -151,7 +152,7 @@ class LibrosaAudioComparator(IAudioComparator):
 
         return self._fit_segments_to_count(segments, word_count, total_ms)
 
-    def _fit_segments_to_count(self, segments: List[tuple], target_count: int, total_ms: int) -> List[tuple]:
+    def _fit_segments_to_count(self, segments: list[tuple], target_count: int, total_ms: int) -> list[tuple]:
         """Merge or split speech segments to match expected word count."""
         normalized = list(segments)
 
@@ -178,7 +179,7 @@ class LibrosaAudioComparator(IAudioComparator):
             return self._uniform_segments(total_ms, target_count)
         return normalized
 
-    def _uniform_segments(self, total_ms: int, count: int) -> List[tuple]:
+    def _uniform_segments(self, total_ms: int, count: int) -> list[tuple]:
         """Create equal-duration segments as a fallback boundary source."""
         segment_ms = max(total_ms // max(count, 1), 1)
         segments = []
@@ -232,7 +233,7 @@ class LibrosaAudioComparator(IAudioComparator):
             return "Needs improvement"
         return "Try again"
 
-    def _chunk_audio(self, audio_path: str) -> List[str]:
+    def _chunk_audio(self, audio_path: str) -> list[str]:
         """Split audio into 1-second chunks."""
         audio = AudioSegment.from_file(audio_path)
         audio = audio.set_frame_rate(16000).set_channels(1)

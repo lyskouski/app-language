@@ -8,7 +8,9 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.screenmanager import Screen
 
 from application.services.legal_document_service import PRIVACY_POLICY, TERMS_OF_USE
+
 from .legal_document_popup import show_legal_document
+
 
 class SettingsScreen(Screen):
     pass
@@ -19,7 +21,7 @@ class SettingsWidget(BoxLayout):
     language_text = StringProperty('')
 
     def __init__(self, **kwargs):
-        super(SettingsWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         # Defer initialization until app is fully ready
         Clock.schedule_once(lambda dt: self._init_widget(), 0.1)
 

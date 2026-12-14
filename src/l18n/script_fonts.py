@@ -108,7 +108,7 @@ def split_markup_items(items):
             result.append(item)
         else:
             for font_name, chunk in script_runs(item):
-                result.extend(('[font={}]'.format(font_name), chunk, '[/font]'))
+                result.extend((f'[font={font_name}]', chunk, '[/font]'))
     return result
 
 

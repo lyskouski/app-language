@@ -4,7 +4,7 @@
 import logging
 import os
 import re
-from typing import BinaryIO, List, Tuple, Union
+from typing import BinaryIO
 
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
@@ -41,13 +41,13 @@ class PdfDocumentParser(IDocumentParser):
         return 'pdf'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.pdf',)
 
     def parse(self, file_path: str) -> ParsedDocument:
         return self.parse_pdf(file_path, file_path)
 
-    def parse_pdf(self, source: Union[str, BinaryIO], file_path: str) -> ParsedDocument:
+    def parse_pdf(self, source: str | BinaryIO, file_path: str) -> ParsedDocument:
         """Parse a PDF from a path or a binary stream (a PDF embedded in another file)."""
         try:
             reader = PdfReader(source)
@@ -85,8 +85,8 @@ class PdfDocumentParser(IDocumentParser):
         lines = [re.sub(r'[ \t]{2,}', ' ', line.strip()) for line in text.split('\n')]
         width = PdfDocumentParser._text_width(lines)
 
-        paragraphs: List[str] = []
-        current: List[str] = []
+        paragraphs: list[str] = []
+        current: list[str] = []
 
         def close():
             if current:
@@ -111,7 +111,7 @@ class PdfDocumentParser(IDocumentParser):
         return '\n\n'.join(paragraphs)
 
     @staticmethod
-    def _text_width(lines: List[str]) -> int:
+    def _text_width(lines: list[str]) -> int:
         """Typical full line length: a high percentile, robust to a few overlong lines."""
         lengths = sorted(len(line) for line in lines if line)
         if not lengths:

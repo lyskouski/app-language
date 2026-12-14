@@ -3,7 +3,6 @@
 
 import os
 import struct
-from typing import List, Optional, Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -56,7 +55,7 @@ def palmdoc_decompress(data: bytes) -> bytes:
 class HuffCdicReader:
     """Huffman decompression of Kindle books (HUFF code tables + CDIC phrase dictionaries)."""
 
-    def __init__(self, huff: bytes, cdics: List[bytes]):
+    def __init__(self, huff: bytes, cdics: list[bytes]):
         if huff[:8] != b'HUFF\x00\x00\x00\x18':
             raise MobiFormatError("Invalid HUFF record")
         table1, table2 = struct.unpack_from('>II', huff, 8)
@@ -70,7 +69,7 @@ class HuffCdicReader:
         self._min_code = [0] + [pairs[2 * i] << (31 - i) for i in range(32)]
         self._max_code = [0] + [((pairs[2 * i + 1] + 1) << (31 - i)) - 1 for i in range(32)]
 
-        self._dictionary: List[Optional[Tuple[bytes, bool]]] = []
+        self._dictionary: list[tuple[bytes, bool] | None] = []
         for cdic in cdics:
             if cdic[:8] != b'CDIC\x00\x00\x00\x10':
                 raise MobiFormatError("Invalid CDIC record")
@@ -127,7 +126,7 @@ class MobiDocumentParser(IDocumentParser):
         return 'mobi'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.mobi', '.prc', '.azw', '.azw3')
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -157,7 +156,7 @@ class MobiDocumentParser(IDocumentParser):
     # ===== Palm database =====
 
     @staticmethod
-    def records(data: bytes) -> Tuple[List[bytes], bytes]:
+    def records(data: bytes) -> tuple[list[bytes], bytes]:
         if len(data) < 78:
             raise MobiFormatError("File too short")
         kind = data[60:68]
@@ -176,7 +175,7 @@ class MobiDocumentParser(IDocumentParser):
 
     # ===== Book =====
 
-    def _book(self, records: List[bytes], kind: bytes) -> Tuple[str, str, bool]:
+    def _book(self, records: list[bytes], kind: bytes) -> tuple[str, str, bool]:
         header = records[0]
         compression, _, text_length, text_records, _, encryption = struct.unpack_from('>HHIHHH', header, 0)
         if encryption:

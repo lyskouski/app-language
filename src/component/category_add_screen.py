@@ -5,6 +5,7 @@ from kivy.app import App
 from kivy.properties import StringProperty
 from kivy.uix.screenmanager import Screen
 
+
 class CategoryAddScreen(Screen):
     """
     Screen for adding new categories to the database.
@@ -14,7 +15,7 @@ class CategoryAddScreen(Screen):
     status_text = StringProperty('')
 
     def __init__(self, **kwargs):
-        super(CategoryAddScreen, self).__init__(**kwargs)
+        super().__init__(**kwargs)
 
     def _get_app(self):
         return App.get_running_app()

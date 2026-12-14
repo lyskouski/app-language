@@ -4,7 +4,9 @@
 from kivy.app import App
 from kivy.properties import StringProperty
 from kivy.uix.screenmanager import Screen
+
 from domain.entities.vocabulary_item import VocabularyItem
+
 
 class StoreUpdateScreen(Screen):
     """Screen for editing vocabulary items for a category from the database."""
@@ -12,7 +14,7 @@ class StoreUpdateScreen(Screen):
     store_path = StringProperty('')  # Category/vocabulary_source name
 
     def __init__(self, **kwargs):
-        super(StoreUpdateScreen, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         app = App.get_running_app()
         self._vocab_repo = app._container.vocabulary_repository()
 
@@ -96,7 +98,7 @@ class StoreUpdateScreen(Screen):
 
             # If vocabulary service exists, update its study set too
             if hasattr(app, '_vocabulary_service') and app._vocabulary_service:
-                app._vocabulary_service._current_items = merged_items
+                app._vocabulary_service.set_items(merged_items)
                 app._vocabulary_service.prepare_study_set(len(merged_items), force_shuffle=False)
         else:
             print('ERROR: Repository does not support save_vocabulary_items')

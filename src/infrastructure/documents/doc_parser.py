@@ -5,7 +5,6 @@ import os
 import struct
 from bisect import bisect_right
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -47,15 +46,15 @@ class _ParagraphMap:
     """Paragraph properties by file position of a paragraph mark, from the PAPX FKP pages."""
 
     def __init__(self, document: bytes, bin_table: bytes):
-        self._starts: List[int] = []
-        self._ranges: List[Tuple[int, int, _Paragraph]] = []
+        self._starts: list[int] = []
+        self._ranges: list[tuple[int, int, _Paragraph]] = []
         count = (len(bin_table) - 4) // 8
         if count <= 0:
             return
         pages = struct.unpack_from(f'<{count}I', bin_table, (count + 1) * 4)
         runs = []
         for page in pages:
-            cache: Dict[int, _Paragraph] = {}  # PAPX offsets are local to their page
+            cache: dict[int, _Paragraph] = {}  # PAPX offsets are local to their page
             offset = (page & 0x3FFFFF) * 512
             fkp = document[offset:offset + 512]
             if len(fkp) < 512:
@@ -83,7 +82,7 @@ class _ParagraphMap:
         return _PLAIN
 
     @staticmethod
-    def _properties(fkp: bytes, offset: int, cache: Dict[int, _Paragraph]) -> _Paragraph:
+    def _properties(fkp: bytes, offset: int, cache: dict[int, _Paragraph]) -> _Paragraph:
         if offset == 0:
             return _PLAIN
         if offset in cache:
@@ -143,7 +142,7 @@ class DocDocumentParser(IDocumentParser):
         return 'doc'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.doc', '.dot')
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -186,7 +185,7 @@ class DocDocumentParser(IDocumentParser):
 
     # ===== Text =====
 
-    def _main_text(self, ole: OleFile, codepage: str) -> Tuple[str, List[Tuple[int, int, int]], Optional[_ParagraphMap]]:
+    def _main_text(self, ole: OleFile, codepage: str) -> tuple[str, list[tuple[int, int, int]], _ParagraphMap | None]:
         """(main text, [(cp start, file position, bytes per char)] of its pieces, paragraph properties)."""
         if not ole.exists('WordDocument'):
             raise _DocFormatError("No WordDocument stream")
@@ -222,7 +221,7 @@ class DocDocumentParser(IDocumentParser):
         table = ole.read('1Table' if flags & 0x0200 else '0Table')
         pieces = self._pieces(table[clx_offset:clx_offset + clx_size])
         try:
-            paragraphs: Optional[_ParagraphMap] = _ParagraphMap(document, table[bin_offset:bin_offset + bin_size])
+            paragraphs: _ParagraphMap | None = _ParagraphMap(document, table[bin_offset:bin_offset + bin_size])
         except struct.error:
             paragraphs = None
         locations = []
@@ -267,7 +266,7 @@ class DocDocumentParser(IDocumentParser):
         return chunk.decode(codepage, errors='replace')
 
     @staticmethod
-    def _pieces(clx: bytes) -> List[Tuple[int, int, int]]:
+    def _pieces(clx: bytes) -> list[tuple[int, int, int]]:
         """(cp start, cp end, fc) of every text piece from a Clx structure."""
         position = 0
         while position < len(clx):
@@ -294,7 +293,7 @@ class DocDocumentParser(IDocumentParser):
 
     # ===== Metadata =====
 
-    def _summary(self, ole: OleFile) -> Tuple[str, str]:
+    def _summary(self, ole: OleFile) -> tuple[str, str]:
         """(code page, title) from the \\x05SummaryInformation property set."""
         try:
             data = ole.read('\x05SummaryInformation')
@@ -314,7 +313,7 @@ class DocDocumentParser(IDocumentParser):
             return 'cp1252', ''
 
     @staticmethod
-    def _string(data: bytes, offset: Optional[int], codepage: str) -> str:
+    def _string(data: bytes, offset: int | None, codepage: str) -> str:
         if offset is None:
             return ''
         kind, size = struct.unpack_from('<HxxI', data, offset)
@@ -330,18 +329,18 @@ class DocDocumentParser(IDocumentParser):
     # ===== Output =====
 
     @staticmethod
-    def _compose(text: str, locations: List[Tuple[int, int, int]], paragraph_map: Optional[_ParagraphMap]) -> str:
+    def _compose(text: str, locations: list[tuple[int, int, int]], paragraph_map: _ParagraphMap | None) -> str:
         starts = [location[0] for location in locations]
 
-        def properties(cp: int) -> Optional[_Paragraph]:
+        def properties(cp: int) -> _Paragraph | None:
             if not paragraph_map or not starts:
                 return None
             start, position, width = locations[bisect_right(starts, cp) - 1]
             return paragraph_map.at(position + (cp - start) * width)
 
-        parts: List[str] = []
+        parts: list[str] = []
         paragraph_start = 0
-        fields: List[bool] = []  # per open field: True once its result part started
+        fields: list[bool] = []  # per open field: True once its result part started
         footnotes = 0
         previous = ''
         for cp, char in enumerate(text):

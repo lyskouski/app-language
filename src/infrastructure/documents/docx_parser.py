@@ -5,7 +5,6 @@ import os
 import re
 import xml.etree.ElementTree as ElementTree
 import zipfile
-from typing import List, Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -39,7 +38,7 @@ class DocxDocumentParser(IDocumentParser):
         return 'docx'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.docx',)
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -55,7 +54,7 @@ class DocxDocumentParser(IDocumentParser):
             raise LocalizedError('error_document_unreadable') from e
 
         body = document.find(f'{W}body')
-        paragraphs: List[str] = []
+        paragraphs: list[str] = []
         if body is not None:
             self._collect(body, paragraphs)
         content = '\n\n'.join(paragraphs).strip()
@@ -84,7 +83,7 @@ class DocxDocumentParser(IDocumentParser):
 
     # ===== Body =====
 
-    def _collect(self, container: ElementTree.Element, paragraphs: List[str]) -> None:
+    def _collect(self, container: ElementTree.Element, paragraphs: list[str]) -> None:
         for child in container:
             if child.tag == f'{W}p':
                 text = self._paragraph_text(child)
@@ -94,7 +93,7 @@ class DocxDocumentParser(IDocumentParser):
                 for row in child.iter(f'{W}tr'):
                     cells = []
                     for cell in row.findall(f'{W}tc'):
-                        cell_paragraphs: List[str] = []
+                        cell_paragraphs: list[str] = []
                         self._collect(cell, cell_paragraphs)
                         cells.append(' '.join(cell_paragraphs))
                     if any(cells):
@@ -103,7 +102,7 @@ class DocxDocumentParser(IDocumentParser):
                 self._collect(child, paragraphs)  # content controls and tracked insertions
 
     def _paragraph_text(self, paragraph: ElementTree.Element) -> str:
-        parts: List[str] = []
+        parts: list[str] = []
         self._runs_text(paragraph, parts)
         lines = [' '.join(line.split()) for line in ''.join(parts).split('\n')]
         text = '\n'.join(line for line in lines if line)
@@ -111,7 +110,7 @@ class DocxDocumentParser(IDocumentParser):
             text = '• ' + text  # numbered and bulleted list items
         return text
 
-    def _runs_text(self, element: ElementTree.Element, parts: List[str]) -> None:
+    def _runs_text(self, element: ElementTree.Element, parts: list[str]) -> None:
         for child in element:
             tag = child.tag
             if tag == f'{W}t':

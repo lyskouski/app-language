@@ -2,9 +2,10 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import os
-from typing import Optional
-from domain.repositories.resource_repository import IResourceRepository
+
 import kivy.resources
+
+from domain.repositories.resource_repository import IResourceRepository
 
 
 class KivyResourceRepository(IResourceRepository):
@@ -18,7 +19,7 @@ class KivyResourceRepository(IResourceRepository):
         self._home_dir = os.path.join(user_data_dir, ".terCAD", "app-language")
         os.makedirs(self._home_dir, exist_ok=True)
 
-    def find_resource(self, path: str) -> Optional[str]:
+    def find_resource(self, path: str) -> str | None:
         """Find a resource, checking user directory first."""
         user_path = os.path.join(self._home_dir, path)
         if os.path.exists(user_path):

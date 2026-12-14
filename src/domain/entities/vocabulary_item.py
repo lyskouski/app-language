@@ -2,7 +2,6 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from dataclasses import dataclass
-from typing import Optional
 
 from domain.errors import LocalizedError
 
@@ -15,9 +14,9 @@ class VocabularyItem:
     """
     origin: str
     translation: str
-    sound: Optional[str] = None
-    image: Optional[str] = None
-    category: Optional[str] = None
+    sound: str | None = None
+    image: str | None = None
+    category: str | None = None
 
     def __post_init__(self):
         if not self.origin or not self.translation:

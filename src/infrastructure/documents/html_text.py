@@ -3,7 +3,6 @@
 
 import re
 from html.parser import HTMLParser
-from typing import List, Tuple
 
 # Elements whose start and end separate paragraphs
 _BLOCKS = {
@@ -22,11 +21,11 @@ _CELL = '\u2063'
 class _TextExtractor(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.paragraphs: List[str] = []
-        self._current: List[str] = []
+        self.paragraphs: list[str] = []
+        self._current: list[str] = []
         self._skip_depth = 0
         self._pre_depth = 0
-        self._title_parts: List[str] = []
+        self._title_parts: list[str] = []
         self._in_title = False
         self._heading_index = None  # paragraph index of the first <h1>
         # A list item's bullet goes to its first non-empty paragraph: the item's text often sits in
@@ -127,7 +126,7 @@ def html_to_text(html: str) -> str:
     return html_to_text_and_title(html)[0]
 
 
-def html_to_text_and_title(html: str) -> Tuple[str, str]:
+def html_to_text_and_title(html: str) -> tuple[str, str]:
     """Readable text and title (<title>, otherwise the first <h1>) of an (X)HTML document."""
     extractor = _TextExtractor()
     extractor.feed(html)

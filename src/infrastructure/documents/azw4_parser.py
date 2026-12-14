@@ -4,11 +4,14 @@
 import io
 import os
 import struct
-from typing import Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import ParsedDocument
-from infrastructure.documents.mobi_parser import MAX_FILE_SIZE, MobiDocumentParser, MobiFormatError
+from infrastructure.documents.mobi_parser import (
+    MAX_FILE_SIZE,
+    MobiDocumentParser,
+    MobiFormatError,
+)
 from infrastructure.documents.pdf_parser import PdfDocumentParser
 
 _PDF_START = b'%PDF-'
@@ -27,7 +30,7 @@ class Azw4DocumentParser(PdfDocumentParser):
         return 'azw4'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.azw4',)
 
     def parse(self, file_path: str) -> ParsedDocument:

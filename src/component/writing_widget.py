@@ -3,13 +3,14 @@
 
 from kivy.app import App
 from kivy.properties import BooleanProperty
-from kivy.uix.scrollview import ScrollView
 from kivy.uix.gridlayout import GridLayout
-from kivy.uix.textinput import TextInput
 from kivy.uix.image import Image
+from kivy.uix.scrollview import ScrollView
+from kivy.uix.textinput import TextInput
 from kivy.uix.widget import Widget
 
 from component.wrapped_row import WrappedLabel, WrappedRow
+
 
 class WritingWidget(ScrollView):
     origin = BooleanProperty(False)
@@ -17,7 +18,7 @@ class WritingWidget(ScrollView):
     loading_widget = None
 
     def __init__(self, **kwargs):
-        super(WritingWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         # Cache vocabulary items for validation
         self._vocabulary_items = []
 

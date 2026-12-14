@@ -4,7 +4,7 @@
 import os
 import re
 import struct
-from typing import Iterator, List, Tuple
+from collections.abc import Iterator
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -27,7 +27,7 @@ class DjvuFormatError(ValueError):
     pass
 
 
-def iter_chunks(data: bytes, start: int, end: int) -> Iterator[Tuple[bytes, int, int]]:
+def iter_chunks(data: bytes, start: int, end: int) -> Iterator[tuple[bytes, int, int]]:
     """(chunk id, data offset, size) of the IFF chunks in data[start:end]; chunks are 16-bit aligned."""
     position = start
     while position + 8 <= end:
@@ -52,7 +52,7 @@ class DjvuDocumentParser(IDocumentParser):
         return 'djvu'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.djvu', '.djv')
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -94,7 +94,7 @@ class DjvuDocumentParser(IDocumentParser):
         return data
 
     @staticmethod
-    def _form(data: bytes, offset: int) -> Tuple[bytes, int, int]:
+    def _form(data: bytes, offset: int) -> tuple[bytes, int, int]:
         """(form type, first chunk offset, end) of the FORM chunk at `offset`."""
         if data[offset:offset + 4] != b'FORM':
             raise DjvuFormatError("FORM chunk expected")
@@ -104,7 +104,7 @@ class DjvuDocumentParser(IDocumentParser):
             raise DjvuFormatError("FORM chunk out of range")
         return data[offset + 8:offset + 12], offset + 12, end
 
-    def _pages_and_title(self, data: bytes, directory: str) -> Tuple[List[Tuple[bytes, int, int]], str]:
+    def _pages_and_title(self, data: bytes, directory: str) -> tuple[list[tuple[bytes, int, int]], str]:
         """Pages as (data, first chunk, end) and the document title from the annotations."""
         form_type, start, end = self._form(data, 4)
         if form_type == b'DJVU':
@@ -113,7 +113,7 @@ class DjvuDocumentParser(IDocumentParser):
         if form_type != b'DJVM':
             raise DjvuFormatError(f"Unsupported DjVu form {form_type!r}")
 
-        components: List[Tuple[bytes, int, int, int]] = []  # (data, start, end, kind)
+        components: list[tuple[bytes, int, int, int]] = []  # (data, start, end, kind)
         directory_chunk = next(((body, size) for chunk_id, body, size in iter_chunks(data, start, end)
                                 if chunk_id == b'DIRM'), None)
         if directory_chunk is not None:
@@ -131,7 +131,7 @@ class DjvuDocumentParser(IDocumentParser):
         shared = [(source, first, last) for source, first, last, kind in components if kind == 3]
         return pages, self._title(shared + pages[:1])
 
-    def _directory(self, data: bytes, body: int, size: int, directory: str) -> List[Tuple[bytes, int, int, int]]:
+    def _directory(self, data: bytes, body: int, size: int, directory: str) -> list[tuple[bytes, int, int, int]]:
         flags = data[body]
         count = struct.unpack_from('>H', data, body + 1)[0]
         bundled = bool(flags & 0x80)
@@ -172,7 +172,7 @@ class DjvuDocumentParser(IDocumentParser):
 
     # ===== Text =====
 
-    def _page_text(self, page: Tuple[bytes, int, int]) -> str:
+    def _page_text(self, page: tuple[bytes, int, int]) -> str:
         data, start, end = page
         for chunk_id, body, size in iter_chunks(data, start, end):
             if chunk_id in (b'TXTa', b'TXTz'):
@@ -213,7 +213,7 @@ class DjvuDocumentParser(IDocumentParser):
 
     # ===== Metadata =====
 
-    def _title(self, components: List[Tuple[bytes, int, int]]) -> str:
+    def _title(self, components: list[tuple[bytes, int, int]]) -> str:
         for data, start, end in components:
             for chunk_id, body, size in iter_chunks(data, start, end):
                 if chunk_id not in (b'ANTa', b'ANTz'):

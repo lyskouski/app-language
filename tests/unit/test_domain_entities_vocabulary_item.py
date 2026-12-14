@@ -4,6 +4,7 @@
 """Tests for VocabularyItem entity."""
 
 import pytest
+
 from domain.entities.vocabulary_item import VocabularyItem
 
 

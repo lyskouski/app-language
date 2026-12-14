@@ -6,7 +6,6 @@ import html
 import os
 import re
 import struct
-from typing import Dict, List, Optional, Tuple
 from urllib.parse import unquote
 
 from domain.errors import LocalizedError
@@ -56,9 +55,9 @@ class ChmFile:
         else:
             self._content_offset = directory_offset + directory_length
         self.entries = self._read_directory(directory_offset)
-        self._compressed: Optional[bytes] = None
+        self._compressed: bytes | None = None
 
-    def _read_directory(self, offset: int) -> Dict[str, Tuple[int, int, int]]:
+    def _read_directory(self, offset: int) -> dict[str, tuple[int, int, int]]:
         data = self._data
         if data[offset:offset + 4] != b'ITSP':
             raise ChmFormatError("Missing directory")
@@ -67,7 +66,7 @@ class ChmFile:
         chunk_count = struct.unpack_from('<I', data, offset + 0x2C)[0]
         if chunk_size < 0x20 or chunk_size > 0x100000:
             raise ChmFormatError("Invalid directory chunk size")
-        entries: Dict[str, Tuple[int, int, int]] = {}
+        entries: dict[str, tuple[int, int, int]] = {}
         start = offset + header_length
         for index in range(min(chunk_count, (len(data) - start) // chunk_size + 1)):
             chunk = data[start + index * chunk_size:start + (index + 1) * chunk_size]
@@ -86,7 +85,7 @@ class ChmFile:
         return entries
 
     @staticmethod
-    def _encint(data: bytes, position: int) -> Tuple[int, int]:
+    def _encint(data: bytes, position: int) -> tuple[int, int]:
         value = 0
         for _ in range(10):
             if position >= len(data):
@@ -160,7 +159,7 @@ class ChmDocumentParser(IDocumentParser):
         return 'chm'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.chm',)
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -198,14 +197,14 @@ class ChmDocumentParser(IDocumentParser):
     def _codepage(lcid: int) -> str:
         return _CODEPAGES_BY_LCID.get(lcid) or _CODEPAGES_BY_LANGUAGE.get(lcid & 0x3FF, 'cp1252')
 
-    def _system(self, chm: ChmFile, codepage: str) -> Dict:
+    def _system(self, chm: ChmFile, codepage: str) -> dict:
         """Settings from #SYSTEM: contents file, default topic, title and language."""
-        result: Dict = {}
+        result: dict = {}
         if not chm.exists('/#SYSTEM'):
             return result
         data = chm.read('/#SYSTEM')
         position = 4
-        raw: Dict[int, bytes] = {}
+        raw: dict[int, bytes] = {}
         while position + 4 <= len(data):
             code, length = struct.unpack_from('<HH', data, position)
             raw.setdefault(code, data[position + 4:position + 4 + length])
@@ -219,8 +218,8 @@ class ChmDocumentParser(IDocumentParser):
                 result[key] = ' '.join(value.split())
         return result
 
-    def _page_order(self, chm: ChmFile, system: Dict, codepage: str) -> List[str]:
-        pages: List[str] = []
+    def _page_order(self, chm: ChmFile, system: dict, codepage: str) -> list[str]:
+        pages: list[str] = []
         seen = set()
 
         def add(path: str) -> None:
@@ -247,7 +246,7 @@ class ChmDocumentParser(IDocumentParser):
         return pages
 
     @staticmethod
-    def _contents_locals(sitemap: str) -> List[str]:
+    def _contents_locals(sitemap: str) -> list[str]:
         locals_ = []
         for match in _PARAM.finditer(sitemap):
             # findall yields '' for the quoting alternatives that did not match
@@ -267,7 +266,7 @@ class ChmDocumentParser(IDocumentParser):
         path = unquote(path.split('#', 1)[0].split('?', 1)[0]).replace('\\', '/').strip()
         if not path:
             return ''
-        parts: List[str] = []
+        parts: list[str] = []
         for part in path.split('/'):
             if part == '..':
                 if parts:

@@ -6,9 +6,9 @@ Static configuration repository for languages, games, and learning paths.
 Replaces JSON file-based configuration with SQLite storage.
 """
 
-from typing import List, Dict, Optional
-from infrastructure.persistence.database_connection import DatabaseConnection
+
 from domain.errors import LocalizedError
+from infrastructure.persistence.database_connection import DatabaseConnection
 
 # Predefined game types available for ALL categories
 # Each game mode is available for every category, using the category as vocabulary source
@@ -76,7 +76,7 @@ class SQLiteConfigRepository:
 
     # ===== Language Management =====
 
-    def get_all_languages(self) -> List[Dict]:
+    def get_all_languages(self) -> list[dict]:
         """
         Get all available languages.
 
@@ -122,7 +122,7 @@ class SQLiteConfigRepository:
 
     # ===== Language Pair Management =====
 
-    def get_all_language_pairs(self) -> List[Dict]:
+    def get_all_language_pairs(self) -> list[dict]:
         """
         Get all available language pairs.
 
@@ -150,7 +150,7 @@ class SQLiteConfigRepository:
             for row in rows
         ]
 
-    def get_language_pair(self, locale_from: str, locale_to: str) -> Optional[Dict]:
+    def get_language_pair(self, locale_from: str, locale_to: str) -> dict | None:
         """
         Get a specific language pair.
 
@@ -184,7 +184,7 @@ class SQLiteConfigRepository:
         locale_from: str,
         locale_to: str,
         name: str,
-        logo_path: Optional[str] = None
+        logo_path: str | None = None
     ) -> int:
         """
         Add a new language pair.
@@ -247,7 +247,7 @@ class SQLiteConfigRepository:
 
     # ===== Game Configuration Management =====
 
-    def get_dictionaries_for_language_pair(self, locale_from: str, locale_to: str) -> List[Dict]:
+    def get_dictionaries_for_language_pair(self, locale_from: str, locale_to: str) -> list[dict]:
         """
         Get all dictionaries/categories for a language pair.
         This is the second navigation level (after selecting a language pair).
@@ -286,7 +286,7 @@ class SQLiteConfigRepository:
             for row in rows
         ]
 
-    def get_games_for_category(self, category_id: int) -> List[Dict]:
+    def get_games_for_category(self, category_id: int) -> list[dict]:
         """
         Get all game modes for a specific dictionary/category.
         This is the third navigation level (after selecting a dictionary).
@@ -326,7 +326,7 @@ class SQLiteConfigRepository:
             for game in sorted(GAME_TYPES, key=lambda x: x['display_order'])
         ]
 
-    def get_games_for_language_pair(self, locale_from: str, locale_to: str) -> List[Dict]:
+    def get_games_for_language_pair(self, locale_from: str, locale_to: str) -> list[dict]:
         """
         Get all games for a language pair across all categories.
 

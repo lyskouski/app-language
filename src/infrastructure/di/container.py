@@ -1,63 +1,73 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import Optional
-import kivy.resources
 import os
 import sys
 
-from lib.ini_config_parser import IniConfigParser
+import kivy.resources
 from kivy.utils import platform
 
-# Domain
-from domain.repositories.vocabulary_repository import IVocabularyRepository
-from domain.repositories.settings_repository import ISettingsRepository
-from domain.repositories.resource_repository import IResourceRepository
-from domain.services.vocabulary_profiler import IVocabularyProfiler
-from domain.services.audio_comparator import IAudioComparator
-from domain.use_cases.vocabulary_use_cases import LoadVocabularyUseCase, ShuffleVocabularyUseCase
-from domain.use_cases.settings_use_cases import (
-    LoadSettingsUseCase,
-    UpdateLocaleUseCase,
-    UpdateLanguagePairUseCase
-)
+from application.services.media_service import KivyAudioPlaybackBackend, MediaService
+from application.services.reading_service import ReadingService
+from application.services.recorder_service import IRecorderController, RecorderService
+from application.services.resource_service import LocalizationService, ResourceService
+from application.services.settings_service import SettingsService
+from application.services.theme_service import ThemeService
 
 # Application
 from application.services.vocabulary_service import VocabularyService
-from application.services.settings_service import SettingsService
-from application.services.resource_service import ResourceService
-from application.services.resource_service import LocalizationService
-from application.services.media_service import MediaService, KivyAudioPlaybackBackend
-from application.services.recorder_service import RecorderService, IRecorderController
-from application.services.theme_service import ThemeService
-from application.services.reading_service import ReadingService
+from domain.repositories.reading_text_repository import IReadingTextRepository
+from domain.repositories.resource_repository import IResourceRepository
+from domain.repositories.settings_repository import ISettingsRepository
 
-# Infrastructure - SQLite-based repositories
-from infrastructure.persistence.database_connection import get_database, DatabaseConnection
-from infrastructure.persistence.sqlite_vocabulary_repository import SQLiteVocabularyRepository
-from infrastructure.persistence.sqlite_config_repository import SQLiteConfigRepository
-from infrastructure.persistence.ini_settings_repository import IniSettingsRepository
-from infrastructure.persistence.kivy_resource_repository import KivyResourceRepository
-from infrastructure.ml.sqlite_ml_vocabulary_profiler import SQLiteMLVocabularyProfiler
-from infrastructure.ui.material3_theme_provider import Material3ThemeProvider
-from infrastructure.persistence.sqlite_reading_text_repository import SQLiteReadingTextRepository
-from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
-from infrastructure.documents.markdown_parser import MarkdownDocumentParser
-from infrastructure.documents.mobi_parser import MobiDocumentParser
-from infrastructure.documents.kfx_parser import KfxDocumentParser
-from infrastructure.documents.epub_parser import EpubDocumentParser
-from infrastructure.documents.html_parser import HtmlDocumentParser
-from infrastructure.documents.fb2_parser import Fb2DocumentParser
+# Domain
+from domain.repositories.vocabulary_repository import IVocabularyRepository
+from domain.services.audio_comparator import IAudioComparator
+from domain.services.document_parser_registry import DocumentParserRegistry
+from domain.services.translator import ITranslator
+from domain.services.vocabulary_profiler import IVocabularyProfiler
+from domain.use_cases.settings_use_cases import (
+    LoadSettingsUseCase,
+    UpdateLanguagePairUseCase,
+    UpdateLocaleUseCase,
+)
+from domain.use_cases.vocabulary_use_cases import (
+    LoadVocabularyUseCase,
+    ShuffleVocabularyUseCase,
+)
 from infrastructure.documents.chm_parser import ChmDocumentParser
 from infrastructure.documents.djvu_parser import DjvuDocumentParser
 from infrastructure.documents.doc_parser import DocDocumentParser
 from infrastructure.documents.docx_parser import DocxDocumentParser
+from infrastructure.documents.epub_parser import EpubDocumentParser
+from infrastructure.documents.fb2_parser import Fb2DocumentParser
+from infrastructure.documents.html_parser import HtmlDocumentParser
+from infrastructure.documents.kfx_parser import KfxDocumentParser
+from infrastructure.documents.markdown_parser import MarkdownDocumentParser
+from infrastructure.documents.mobi_parser import MobiDocumentParser
 from infrastructure.documents.odt_parser import OdtDocumentParser
+from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
 from infrastructure.documents.rtf_parser import RtfDocumentParser
+from infrastructure.ml.sqlite_ml_vocabulary_profiler import SQLiteMLVocabularyProfiler
+
+# Infrastructure - SQLite-based repositories
+from infrastructure.persistence.database_connection import (
+    DatabaseConnection,
+    get_database,
+)
+from infrastructure.persistence.ini_settings_repository import IniSettingsRepository
+from infrastructure.persistence.kivy_resource_repository import KivyResourceRepository
+from infrastructure.persistence.sqlite_config_repository import SQLiteConfigRepository
+from infrastructure.persistence.sqlite_reading_text_repository import (
+    SQLiteReadingTextRepository,
+)
+from infrastructure.persistence.sqlite_vocabulary_repository import (
+    SQLiteVocabularyRepository,
+)
 from infrastructure.translation.google_translator import GoogleTranslator
-from domain.services.document_parser_registry import DocumentParserRegistry
-from domain.services.translator import ITranslator
-from domain.repositories.reading_text_repository import IReadingTextRepository
+from infrastructure.ui.material3_theme_provider import Material3ThemeProvider
+from lib.ini_config_parser import IniConfigParser
+
 
 class DependencyContainer:
     """
@@ -129,7 +139,7 @@ class DependencyContainer:
             lambda: IniConfigParser(self.resource_repository().get_home_dir())
         )
 
-    def vocabulary_profiler(self, data_path: str) -> Optional[IVocabularyProfiler]:
+    def vocabulary_profiler(self, data_path: str) -> IVocabularyProfiler | None:
         """Get vocabulary profiler instance (SQLite-based ML profiler)."""
         try:
             locale_from, locale_to = None, None
@@ -160,12 +170,14 @@ class DependencyContainer:
             print(f"⚠️  ML profiling disabled due to error: {e}")
             return None
 
-    def audio_comparator(self) -> Optional[IAudioComparator]:
+    def audio_comparator(self) -> IAudioComparator | None:
         """Get audio comparator instance"""
         def create_audio_comparator():
             if platform == 'ios':
                 try:
-                    from infrastructure.audio.ios_audio_comparator import IosAudioComparator
+                    from infrastructure.audio.ios_audio_comparator import (
+                        IosAudioComparator,
+                    )
                     ios_comparator = IosAudioComparator()
                     if ios_comparator.is_available():
                         return ios_comparator
@@ -174,7 +186,9 @@ class DependencyContainer:
 
             if platform == 'android':
                 try:
-                    from infrastructure.audio.android_audio_comparator import AndroidAudioComparator
+                    from infrastructure.audio.android_audio_comparator import (
+                        AndroidAudioComparator,
+                    )
                     android_comparator = AndroidAudioComparator()
                     if android_comparator.is_available():
                         return android_comparator
@@ -182,7 +196,9 @@ class DependencyContainer:
                     print(f"⚠️  Android audio comparator disabled due to error: {e}")
 
             try:
-                from infrastructure.audio.librosa_audio_comparator import LibrosaAudioComparator
+                from infrastructure.audio.librosa_audio_comparator import (
+                    LibrosaAudioComparator,
+                )
                 return LibrosaAudioComparator()
             except Exception as e:
                 print(f"⚠️  Audio comparator disabled due to error: {e}")
@@ -217,7 +233,7 @@ class DependencyContainer:
         """Get shuffle vocabulary use case."""
         return self._get_or_create(
             'shuffle_vocabulary_use_case',
-            lambda: ShuffleVocabularyUseCase()
+            ShuffleVocabularyUseCase
         )
 
     def load_settings_use_case(self) -> LoadSettingsUseCase:
@@ -242,7 +258,7 @@ class DependencyContainer:
         )
 
     # Services
-    def vocabulary_service(self, data_path: Optional[str] = None) -> VocabularyService:
+    def vocabulary_service(self, data_path: str | None = None) -> VocabularyService:
         """Get vocabulary service instance."""
         profiler = None
         if data_path:
@@ -273,7 +289,9 @@ class DependencyContainer:
         """Get platform-specific audio playback backend."""
         if platform == 'android':
             try:
-                from controller.android_audio_playback_backend import AndroidAudioPlaybackBackend
+                from controller.android_audio_playback_backend import (
+                    AndroidAudioPlaybackBackend,
+                )
                 android_backend = AndroidAudioPlaybackBackend()
                 if android_backend.is_available():
                     return android_backend
@@ -300,7 +318,7 @@ class DependencyContainer:
         """Get localization service instance."""
         return self._get_or_create(
             'localization_service',
-            lambda: LocalizationService()
+            LocalizationService
         )
 
     def theme_service(self) -> ThemeService:
@@ -352,7 +370,7 @@ class DependencyContainer:
 
     def translator(self) -> ITranslator:
         """Get translator instance."""
-        return self._get_or_create('translator', lambda: GoogleTranslator())
+        return self._get_or_create('translator', GoogleTranslator)
 
     def reading_service(self) -> ReadingService:
         """Get reading service instance."""
@@ -376,8 +394,6 @@ class DependencyContainer:
         src_dir = os.path.dirname(os.path.dirname(current_dir))
         kivy.resources.resource_add_path(src_dir)
         kivy.resources.resource_add_path(os.path.dirname(src_dir))
-        # Add infrastructure/persistence for database schema
-        persistence_dir = os.path.join(os.path.dirname(current_dir), 'persistence')
-        kivy.resources.resource_add_path(persistence_dir)
+        # infrastructure/persistence (database schema) is already added by _setup_resource_paths()
         if getattr(sys, 'frozen', False):
             kivy.resources.resource_add_path(sys._MEIPASS)

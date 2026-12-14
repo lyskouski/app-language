@@ -11,7 +11,11 @@ from kivy.uix.label import Label
 from kivy.uix.popup import Popup
 from kivy.uix.scrollview import ScrollView
 
-from application.services.legal_document_service import LegalDocumentService, PRIVACY_POLICY, TERMS_OF_USE
+from application.services.legal_document_service import (
+    PRIVACY_POLICY,
+    TERMS_OF_USE,
+    LegalDocumentService,
+)
 
 _TITLES = {PRIVACY_POLICY: 'button_privacy_policy', TERMS_OF_USE: 'button_terms_of_use'}
 

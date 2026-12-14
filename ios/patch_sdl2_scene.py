@@ -16,7 +16,7 @@ import sys
 
 MARKER = "# tlum-uiscene-patch"
 
-RECIPE_SNIPPET = '''        {marker}
+RECIPE_SNIPPET = f'''        {MARKER}
         window_source = join(self.build_dir, "src", "video", "uikit", "SDL_uikitwindow.m")
         with open(window_source, "r", encoding="utf-8") as source_file:
             window_code = source_file.read()
@@ -45,7 +45,7 @@ RECIPE_SNIPPET = '''        {marker}
             raise RuntimeError("SDL_uikitwindow.m: window creation code not found")
         with open(window_source, "w", encoding="utf-8") as source_file:
             source_file.write(window_code.replace(create_window, attach_scene, 1))
-'''.format(marker=MARKER)
+'''
 
 
 def main():

@@ -4,12 +4,12 @@
 """Tests for reading Kindle Print Replica books (.azw4: Mobipocket database with an embedded PDF)."""
 
 import pytest
+from test_reading_mobi import BOOK_HTML, BOOK_TEXT, mobi_header, palm_database, split
+from test_reading_pdf import PAGE_1, make_pdf
 
 from domain.errors import LocalizedError
 from infrastructure.di.container import DependencyContainer
 from infrastructure.documents.azw4_parser import Azw4DocumentParser
-from test_reading_mobi import BOOK_HTML, BOOK_TEXT, mobi_header, palm_database, split
-from test_reading_pdf import PAGE_1, make_pdf
 
 STUB = b"<html><body></body></html>"
 
@@ -33,7 +33,7 @@ class TestAzw4DocumentParser:
 
     def test_embedded_pdf_with_book_title(self, tmp_path):
         pdf = pdf_bytes(tmp_path, [PAGE_1, ["Zweite Seite."]], title="PDF title")
-        path = write(tmp_path / "book.azw4", print_replica(pdf, exth_title="Die Verwandlung".encode("utf-8"), chunk=300))
+        path = write(tmp_path / "book.azw4", print_replica(pdf, exth_title=b"Die Verwandlung", chunk=300))
         document = Azw4DocumentParser().parse(path)
         paragraphs = document.content.split("\n\n")
         assert paragraphs[0].startswith("Als Gregor Samsa eines Morgens")

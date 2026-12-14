@@ -1,7 +1,7 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import List
+
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.repositories.vocabulary_repository import IVocabularyRepository
 
@@ -12,14 +12,14 @@ class FileVocabularyRepository(IVocabularyRepository):
     Depends on abstraction (IVocabularyRepository), not the other way around.
     """
 
-    def load_from_file(self, file_path: str) -> List[VocabularyItem]:
+    def load_from_file(self, file_path: str) -> list[VocabularyItem]:
         """
         Load vocabulary items from a semicolon-separated file.
         Format: origin;translation[;sound[;image]]
         """
         items = []
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
+            with open(file_path, encoding="utf-8") as f:
                 lines = f.readlines()
 
             for line in lines:
@@ -48,7 +48,7 @@ class FileVocabularyRepository(IVocabularyRepository):
 
         return items
 
-    def save_to_file(self, file_path: str, items: List[VocabularyItem]) -> None:
+    def save_to_file(self, file_path: str, items: list[VocabularyItem]) -> None:
         """Save vocabulary items to a file."""
         try:
             with open(file_path, "w", encoding="utf-8") as f:

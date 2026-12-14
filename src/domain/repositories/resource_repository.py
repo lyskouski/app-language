@@ -2,7 +2,6 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from abc import ABC, abstractmethod
-from typing import Optional
 
 
 class IResourceRepository(ABC):
@@ -11,7 +10,7 @@ class IResourceRepository(ABC):
     """
 
     @abstractmethod
-    def find_resource(self, path: str) -> Optional[str]:
+    def find_resource(self, path: str) -> str | None:
         """Find a resource by path, checking user directory and application resources."""
         pass
 

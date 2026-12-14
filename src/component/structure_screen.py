@@ -7,9 +7,10 @@ from kivy.properties import BooleanProperty, NumericProperty, StringProperty
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.screenmanager import Screen
 
+
 class StructureScreen(Screen):
     def __init__(self, **kwargs):
-        super(StructureScreen, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
         self._config_repo = app._container.config_repository()

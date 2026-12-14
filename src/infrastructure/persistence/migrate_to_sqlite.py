@@ -7,19 +7,21 @@ Data migration script: JSON/Text files → SQLite database.
 Migrates vocabulary items, languages, and game configurations.
 """
 
+import csv
+import json
 import os
 import sys
-import json
-import csv
 from pathlib import Path
 
 # Add src to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
-from infrastructure.persistence.database_connection import get_database
-from infrastructure.persistence.sqlite_vocabulary_repository import SQLiteVocabularyRepository
-from infrastructure.persistence.sqlite_config_repository import SQLiteConfigRepository
 from domain.entities.vocabulary_item import VocabularyItem
+from infrastructure.persistence.database_connection import get_database
+from infrastructure.persistence.sqlite_config_repository import SQLiteConfigRepository
+from infrastructure.persistence.sqlite_vocabulary_repository import (
+    SQLiteVocabularyRepository,
+)
 
 
 class DataMigration:
@@ -63,7 +65,7 @@ class DataMigration:
             return
 
         try:
-            with open(languages_file, 'r', encoding='utf-8') as f:
+            with open(languages_file, encoding='utf-8') as f:
                 languages = json.load(f)
 
             for idx, lang in enumerate(languages):
@@ -89,7 +91,7 @@ class DataMigration:
             return
 
         try:
-            with open(source_file, 'r', encoding='utf-8') as f:
+            with open(source_file, encoding='utf-8') as f:
                 pairs = json.load(f)
 
             for pair in pairs:
@@ -165,7 +167,7 @@ class DataMigration:
         """
         items = []
         try:
-            with open(file_path, 'r', encoding='utf-8') as f:
+            with open(file_path, encoding='utf-8') as f:
                 # Use CSV reader to properly handle quoted fields with semicolons
                 csv_reader = csv.reader(f, delimiter=';', quotechar='"', skipinitialspace=True)
 
@@ -232,7 +234,7 @@ class DataMigration:
                 games_file = locale_from_dir / 'games.json'
                 if games_file.exists():
                     try:
-                        with open(games_file, 'r', encoding='utf-8') as f:
+                        with open(games_file, encoding='utf-8') as f:
                             games = json.load(f)
 
                         for game in games:

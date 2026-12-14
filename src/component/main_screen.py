@@ -30,7 +30,7 @@ class RootWidget(BoxLayout):
     selected_category_id = StringProperty('')
 
     def __init__(self, **kwargs):
-        super(RootWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self._filter_text = ''  # Store filter text as regular attribute
         # Defer initialization until app is fully ready
         Clock.schedule_once(lambda dt: self._init_widget(), 0.1)

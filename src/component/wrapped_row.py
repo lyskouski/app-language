@@ -6,12 +6,13 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.label import Label
 
+
 class WrappedLabel(Label):
     """Label that wraps its text within its width instead of overflowing neighbours (narrow portrait rows)."""
 
     def __init__(self, **kwargs):
         kwargs.setdefault('halign', 'center')
-        super(WrappedLabel, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self.bind(width=self._wrap)
 
     def _wrap(self, *_):
@@ -24,12 +25,12 @@ class WrappedRow(BoxLayout):
     def __init__(self, **kwargs):
         kwargs.setdefault('orientation', 'horizontal')
         kwargs.setdefault('size_hint_y', None)
-        super(WrappedRow, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self.bind(min_height=self._fit_height)
         self._fit_height()
 
     def add_widget(self, widget, *args, **kwargs):
-        super(WrappedRow, self).add_widget(widget, *args, **kwargs)
+        super().add_widget(widget, *args, **kwargs)
         if isinstance(widget, Label) and not isinstance(widget, Button):
             widget.bind(texture_size=self._fit_height)
         self._fit_height()

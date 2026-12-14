@@ -62,7 +62,7 @@ class TestRtfParser:
 
     def test_raw_8bit_text_and_code_page(self, tmp_path):
         path = tmp_path / "ru.rtf"
-        path.write_bytes(r"{\rtf1\ansi\ansicpg1251 ".encode() + "Мир и \\'e2\\'ee\\'e9\\'ed\\'e0}".encode("cp1251"))
+        path.write_bytes(br"{\rtf1\ansi\ansicpg1251 " + "Мир и \\'e2\\'ee\\'e9\\'ed\\'e0}".encode("cp1251"))
         document = RtfDocumentParser().parse(str(path))
         assert document.content == "Мир и война"
         assert document.suggested_title == "ru"

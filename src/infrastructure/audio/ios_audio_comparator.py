@@ -1,7 +1,7 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import Any, Dict
+from typing import Any
 
 from infrastructure.audio.mobile_audio_comparator_base import MobileAudioComparatorBase
 
@@ -34,7 +34,7 @@ class IosAudioComparator(MobileAudioComparatorBase):
     def is_available(self) -> bool:
         return self._url_class is not None and self._player_class is not None
 
-    def _read_platform_metadata(self, file_path: str) -> Dict[str, float]:
+    def _read_platform_metadata(self, file_path: str) -> dict[str, float]:
         metadata = {
             'duration_ms': 0.0,
         }

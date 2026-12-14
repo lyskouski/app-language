@@ -7,7 +7,7 @@ Provides the core patch management infrastructure.
 """
 
 import sqlite3
-from typing import Callable, Dict
+from collections.abc import Callable
 
 
 class PatchMetadata:
@@ -32,7 +32,7 @@ class DatabasePatches:
     to avoid re-execution.
     """
 
-    _registry: Dict[str, PatchMetadata] = {}
+    _registry: dict[str, PatchMetadata] = {}
 
     @classmethod
     def register(cls, name: str, version: str = "1.0.0") -> Callable:
@@ -60,7 +60,7 @@ class DatabasePatches:
         return decorator
 
     @classmethod
-    def get_registry(cls) -> Dict[str, PatchMetadata]:
+    def get_registry(cls) -> dict[str, PatchMetadata]:
         """Get all registered patches."""
         return cls._registry.copy()
 

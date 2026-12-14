@@ -4,7 +4,6 @@
 import os
 import re
 from dataclasses import dataclass, replace
-from typing import Dict, List, Optional, Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -68,7 +67,7 @@ class RtfDocumentParser(IDocumentParser):
         return 'rtf'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.rtf',)
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -99,19 +98,19 @@ class _RtfReader:
         self._source = source
         self._codepage = 'cp1252'
         self._default_font = -1
-        self._fonts: Dict[int, Optional[str]] = {}
+        self._fonts: dict[int, str | None] = {}
         self._font_table_number = -1
-        self._out: List[str] = []
-        self._title: List[str] = []
+        self._out: list[str] = []
+        self._title: list[str] = []
         self._pending: bytearray = bytearray()   # hex bytes are decoded together (multibyte code pages)
         self._pending_codepage = ''
         self._in_table = False
         self._footnotes = 0
 
-    def read(self) -> Tuple[str, str]:
+    def read(self) -> tuple[str, str]:
         source = self._source
         state = _State()
-        stack: List[_State] = []
+        stack: list[_State] = []
         skip_chars = 0
         ignorable = False
         position = 0
@@ -180,7 +179,7 @@ class _RtfReader:
 
     # ===== Control words =====
 
-    def _control(self, state: _State, word: str, value: Optional[int]) -> None:
+    def _control(self, state: _State, word: str, value: int | None) -> None:
         if state.destination == 'skip':
             return
         if state.destination == 'fonttbl':

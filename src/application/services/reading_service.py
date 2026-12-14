@@ -4,15 +4,14 @@
 import hashlib
 import os
 import re
-from typing import List, Optional
 
 from domain.entities.reading_text import MAX_TITLE_LENGTH, ReadingText
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.errors import LocalizedError
 from domain.repositories.reading_text_repository import IReadingTextRepository
 from domain.repositories.vocabulary_repository import IVocabularyRepository
-from domain.services.translator import ITranslator
 from domain.services.document_parser_registry import DocumentParserRegistry
+from domain.services.translator import ITranslator
 
 # Characters that cannot be part of a file name on some platform
 _UNSAFE_FILE_NAME = re.compile(r'[\x00-\x1f<>:"/\\|?*]')
@@ -41,10 +40,10 @@ class ReadingService:
 
     # ===== Documents =====
 
-    def file_patterns(self) -> List[str]:
+    def file_patterns(self) -> list[str]:
         return self._parsers.file_patterns()
 
-    def format_names(self) -> List[str]:
+    def format_names(self) -> list[str]:
         return self._parsers.format_names()
 
     def import_document(self, category_id: int, file_path: str, title: str = '', description: str = '') -> ReadingText:
@@ -67,10 +66,10 @@ class ReadingService:
         self._texts.add(text)
         return text
 
-    def list_texts(self, category_id: int) -> List[ReadingText]:
+    def list_texts(self, category_id: int) -> list[ReadingText]:
         return self._texts.list_by_category(int(category_id))
 
-    def get_text(self, text_id: int) -> Optional[ReadingText]:
+    def get_text(self, text_id: int) -> ReadingText | None:
         return self._texts.get(int(text_id))
 
     def save_progress(self, text_id: int, position: int, page_count: int) -> None:
@@ -94,7 +93,7 @@ class ReadingService:
         return cut.rstrip(' ,.;:-') + '…'
 
     @classmethod
-    def paginate(cls, content: str, page_size: int = 0) -> List[str]:
+    def paginate(cls, content: str, page_size: int = 0) -> list[str]:
         """Split text into pages at paragraph (or line, or word) boundaries near `page_size`."""
         page_size = page_size or cls.PAGE_SIZE
         pages = []

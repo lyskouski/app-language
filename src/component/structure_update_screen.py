@@ -8,6 +8,7 @@ from kivy.app import App
 from kivy.properties import StringProperty
 from kivy.uix.screenmanager import Screen
 
+
 class StructureUpdateScreen(Screen):
     source = StringProperty('')
     parent_source = StringProperty('')
@@ -44,7 +45,7 @@ class StructureUpdateScreen(Screen):
         data = []
         initial_path = app.find_resource(self.parent_source)
         if initial_path is not None and os.path.exists(initial_path):
-            with open(initial_path, 'r', encoding='utf-8') as f:
+            with open(initial_path, encoding='utf-8') as f:
                 data = json.load(f)
 
         insert_idx = None

@@ -4,6 +4,7 @@
 """Tests for UserSettings entity."""
 
 import pytest
+
 from domain.entities.user_settings import UserSettings
 
 

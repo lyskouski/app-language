@@ -8,6 +8,7 @@ counting pages of already imported texts.
 """
 
 import sqlite3
+
 from infrastructure.persistence.database_patches import DatabasePatches
 
 

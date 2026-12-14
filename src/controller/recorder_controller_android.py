@@ -1,13 +1,14 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-import time
 import threading
+import time
 
-from android import activity
-from android.permissions import request_permissions, Permission, check_permission
+from android.permissions import Permission, check_permission, request_permissions
 from jnius import autoclass
 from kivy.app import App
+
+from android import activity
 from application.services.recorder_service import IRecorderController
 
 

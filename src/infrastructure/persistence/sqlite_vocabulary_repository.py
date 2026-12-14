@@ -1,11 +1,11 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import List, Optional
+
 from domain.entities.vocabulary_item import VocabularyItem
+from domain.errors import LocalizedError
 from domain.repositories.vocabulary_repository import IVocabularyRepository
 from infrastructure.persistence.database_connection import DatabaseConnection
-from domain.errors import LocalizedError
 
 
 class SQLiteVocabularyRepository(IVocabularyRepository):
@@ -46,7 +46,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
         self._db.get_connection().commit()
         return cursor.lastrowid
 
-    def load_from_file(self, file_path: str) -> List[VocabularyItem]:
+    def load_from_file(self, file_path: str) -> list[VocabularyItem]:
         """
         Load vocabulary items from file path.
         This extracts locale info from path and loads from database.
@@ -67,7 +67,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
 
         return self.load_by_language_pair(locale_from, locale_to)
 
-    def _extract_locales_from_path(self, file_path: str) -> tuple[Optional[str], Optional[str]]:
+    def _extract_locales_from_path(self, file_path: str) -> tuple[str | None, str | None]:
         """
         Extract locale codes from file path.
 
@@ -90,7 +90,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
 
         return (None, None)
 
-    def load_by_language_pair(self, locale_from: str, locale_to: str, category: Optional[str] = None) -> List[VocabularyItem]:
+    def load_by_language_pair(self, locale_from: str, locale_to: str, category: str | None = None) -> list[VocabularyItem]:
         """
         Load vocabulary items for a language pair, optionally filtered by category.
 
@@ -137,7 +137,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
 
         return items
 
-    def save_to_file(self, file_path: str, items: List[VocabularyItem]) -> None:
+    def save_to_file(self, file_path: str, items: list[VocabularyItem]) -> None:
         """
         Save vocabulary items to database.
         File path is used to determine language pair.
@@ -158,7 +158,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
         self,
         locale_from: str,
         locale_to: str,
-        items: List[VocabularyItem],
+        items: list[VocabularyItem],
         replace: bool = True
     ) -> None:
         """
@@ -240,7 +240,7 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
             print(f"Error saving vocabulary: {e}")
             raise
 
-    def get_vocabulary_item_id(self, locale_from: str, locale_to: str, origin: str) -> Optional[int]:
+    def get_vocabulary_item_id(self, locale_from: str, locale_to: str, origin: str) -> int | None:
         """
         Get vocabulary item ID by origin word.
 
@@ -267,8 +267,8 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
         locale_from: str,
         locale_to: str,
         origin: str,
-        translation: Optional[str] = None,
-        category: Optional[str] = None,
+        translation: str | None = None,
+        category: str | None = None,
     ) -> int:
         """Delete vocabulary item(s) for language pair and return number of deleted rows."""
         try:

@@ -7,8 +7,8 @@ import pytest
 from pypdf import PdfReader, PdfWriter
 
 from domain.errors import LocalizedError
-from infrastructure.documents.pdf_parser import PdfDocumentParser
 from infrastructure.di.container import DependencyContainer
+from infrastructure.documents.pdf_parser import PdfDocumentParser
 
 
 def make_pdf(path, pages, title=None):

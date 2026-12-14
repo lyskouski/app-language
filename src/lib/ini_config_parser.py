@@ -5,7 +5,8 @@ import os
 
 from kivy.config import ConfigParser
 
-class IniConfigParser():
+
+class IniConfigParser:
     INTERFACE_LOCALE = 'interface_locale'
 
     def __init__(self, dir: str, section: str = 'settings'):

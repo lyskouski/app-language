@@ -3,8 +3,9 @@
 
 """Tests for IniSettingsRepository."""
 
-import pytest
 from unittest.mock import Mock
+
+import pytest
 
 from domain.entities.user_settings import UserSettings
 from infrastructure.persistence.ini_settings_repository import IniSettingsRepository

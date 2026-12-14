@@ -4,7 +4,7 @@
 import os
 import re
 from math import ceil
-from typing import Any, Dict, List
+from typing import Any
 
 from domain.services.audio_comparator import IAudioComparator
 
@@ -17,7 +17,7 @@ class MobileAudioComparatorBase(IAudioComparator):
         original_path: str,
         recorded_path: str,
         reference_text: str = ""
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         if not self.is_available():
             return [{"score": 0.0, "feedback": "Audio comparison not available"}]
 
@@ -46,7 +46,7 @@ class MobileAudioComparatorBase(IAudioComparator):
             duration_score=duration_score,
         )
 
-    def _read_metadata(self, file_path: str) -> Dict[str, float]:
+    def _read_metadata(self, file_path: str) -> dict[str, float]:
         metadata = {
             'duration_ms': 0.0,
             'size_bytes': 0.0,
@@ -70,13 +70,13 @@ class MobileAudioComparatorBase(IAudioComparator):
 
         return metadata
 
-    def _read_platform_metadata(self, file_path: str) -> Dict[str, float]:
+    def _read_platform_metadata(self, file_path: str) -> dict[str, float]:
         raise NotImplementedError()
 
     def _compute_overall_score(
         self,
-        original_meta: Dict[str, float],
-        recorded_meta: Dict[str, float],
+        original_meta: dict[str, float],
+        recorded_meta: dict[str, float],
         duration_score: float,
         size_score: float,
     ) -> float:
@@ -89,12 +89,12 @@ class MobileAudioComparatorBase(IAudioComparator):
         diff = abs(a - b)
         return max(0.0, min(100.0, 100.0 * (1.0 - (diff / max_value))))
 
-    def _tokenize_words(self, reference_text: str) -> List[str]:
+    def _tokenize_words(self, reference_text: str) -> list[str]:
         if not reference_text:
             return []
         return re.findall(r"[\w']+", reference_text, flags=re.UNICODE)
 
-    def _build_word_results(self, words: List[str], overall_score: float, duration_score: float) -> List[Dict[str, Any]]:
+    def _build_word_results(self, words: list[str], overall_score: float, duration_score: float) -> list[dict[str, Any]]:
         result = []
         for idx, word in enumerate(words):
             spread = min(8.0, idx * 1.5)
@@ -109,7 +109,7 @@ class MobileAudioComparatorBase(IAudioComparator):
             })
         return result
 
-    def _build_second_results(self, duration_ms: float, overall_score: float, duration_score: float) -> List[Dict[str, Any]]:
+    def _build_second_results(self, duration_ms: float, overall_score: float, duration_score: float) -> list[dict[str, Any]]:
         seconds = max(1, min(10, int(ceil(duration_ms / 1000.0))))
         result = []
         for idx in range(seconds):

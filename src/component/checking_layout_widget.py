@@ -3,9 +3,15 @@
 
 from kivy.app import App
 from kivy.metrics import dp
-from kivy.properties import BooleanProperty, StringProperty, ListProperty, NumericProperty
+from kivy.properties import (
+    BooleanProperty,
+    ListProperty,
+    NumericProperty,
+    StringProperty,
+)
 from kivy.uix.button import Button
 from kivy.uix.stacklayout import StackLayout
+
 
 class CheckingWidget(Button):
     text_init = StringProperty('')
@@ -18,7 +24,7 @@ class CheckingLayoutWidget(StackLayout):
     card_side = NumericProperty(dp(150))
 
     def __init__(self, **kwargs):
-        super(CheckingLayoutWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
         self._resource_service = app._container.resource_service()

@@ -3,15 +3,16 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-import sys
-import csv
 import argparse
+import csv
+import sys
 from pathlib import Path
+
 
 def parse_csv_file(csv_file_path):
     """Parse CSV file and return dictionary of languages and their labels."""
     try:
-        with open(csv_file_path, 'r', encoding='utf-8') as f:
+        with open(csv_file_path, encoding='utf-8') as f:
             # Use semicolon as delimiter
             reader = csv.reader(f, delimiter=';')
 

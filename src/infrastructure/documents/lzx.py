@@ -3,7 +3,7 @@
 
 """LZX decompression as used by Microsoft Compiled HTML Help (.chm) files."""
 
-from typing import List, Optional, Sequence, Tuple
+from collections.abc import Sequence
 
 FRAME_SIZE = 32768
 _MIN_MATCH = 2
@@ -15,7 +15,7 @@ _POSITION_SLOTS = {15: 30, 16: 32, 17: 34, 18: 36, 19: 38, 20: 42, 21: 50}
 _VERBATIM, _ALIGNED, _UNCOMPRESSED = 1, 2, 3
 
 
-def _tables() -> Tuple[List[int], List[int]]:
+def _tables() -> tuple[list[int], list[int]]:
     extra_bits, position_base = [0] * 52, [0] * 52
     j = 0
     for i in range(0, 51, 2):
@@ -36,7 +36,7 @@ class LzxError(ValueError):
     pass
 
 
-def build_decode_table(lengths: Sequence[int]) -> Tuple[Optional[List[int]], int]:
+def build_decode_table(lengths: Sequence[int]) -> tuple[list[int] | None, int]:
     """Canonical Huffman lookup table: entry = symbol << 5 | code length, -1 for unused codes."""
     max_bits = max(lengths) if lengths else 0
     if max_bits == 0:
@@ -85,13 +85,13 @@ class LzxDecoder:
     # ===== Public =====
 
     def decompress(self, data: bytes, reset_table: Sequence[int], length: int, frames_per_reset: int,
-                   limit: Optional[int] = None) -> bytes:
+                   limit: int | None = None) -> bytes:
         """Decompress `length` bytes (or the frames covering the first `limit` bytes)."""
         self._data = data
         self._out = bytearray()
         target = length if limit is None else min(length, limit)
         frames = (target + FRAME_SIZE - 1) // FRAME_SIZE
-        intel_frames: List[Tuple[int, int, int]] = []  # (frame, intel file size, frame index since reset)
+        intel_frames: list[tuple[int, int, int]] = []  # (frame, intel file size, frame index since reset)
         frames_per_reset = max(frames_per_reset, 1)
         self._buffer = self._bits = self._position = 0
 
@@ -155,7 +155,7 @@ class LzxDecoder:
         self._bits -= count
         return (self._buffer >> self._bits) & ((1 << count) - 1)
 
-    def _decode(self, tree: Tuple[Optional[List[int]], int]) -> int:
+    def _decode(self, tree: tuple[list[int] | None, int]) -> int:
         table, max_bits = tree
         if table is None:
             raise LzxError("Empty Huffman tree used")
@@ -203,7 +203,7 @@ class LzxDecoder:
         else:
             raise LzxError(f"Invalid LZX block type {block_type}")
 
-    def _read_lengths(self, lengths: List[int], first: int, last: int) -> None:
+    def _read_lengths(self, lengths: list[int], first: int, last: int) -> None:
         pretree = build_decode_table([self._read(4) for _ in range(_PRETREE_ELEMENTS)])
         x = first
         while x < last:

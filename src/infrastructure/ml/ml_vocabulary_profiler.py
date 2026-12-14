@@ -2,13 +2,15 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import json
-import numpy as np
 import pickle
 import time
 from pathlib import Path
-from typing import Dict, List
+
+import numpy as np
+
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.services.vocabulary_profiler import IVocabularyProfiler
+
 
 class MLVocabularyProfiler(IVocabularyProfiler):
     """
@@ -23,8 +25,8 @@ class MLVocabularyProfiler(IVocabularyProfiler):
         self.model_path = model_path
 
         # User interaction tracking
-        self.user_history: Dict[str, Dict] = {}
-        self.word_embeddings: Dict[str, np.ndarray] = {}
+        self.user_history: dict[str, dict] = {}
+        self.word_embeddings: dict[str, np.ndarray] = {}
 
         # Model parameters
         self.embedding_dim = 32
@@ -73,9 +75,9 @@ class MLVocabularyProfiler(IVocabularyProfiler):
 
     def get_prioritized_items(
         self,
-        items: List[VocabularyItem],
+        items: list[VocabularyItem],
         limit: int
-    ) -> List[VocabularyItem]:
+    ) -> list[VocabularyItem]:
         """Get vocabulary items prioritized by difficulty and user performance."""
         if not items:
             return []
@@ -172,7 +174,7 @@ class MLVocabularyProfiler(IVocabularyProfiler):
         """Load user interaction history from file."""
         try:
             if Path(self.user_profile_path).exists():
-                with open(self.user_profile_path, 'r', encoding='utf-8') as f:
+                with open(self.user_profile_path, encoding='utf-8') as f:
                     loaded_history = json.load(f)
                     # Normalize loaded data to ensure all required keys exist
                     self.user_history = {}

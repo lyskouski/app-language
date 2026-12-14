@@ -6,15 +6,15 @@ Database connection and management module.
 Provides SQLite database connection with proper resource management.
 """
 
-import sqlite3
 import os
-from typing import Optional
-from contextlib import contextmanager
+import sqlite3
 import threading
+from contextlib import contextmanager
+
 from infrastructure.persistence.database_patches import DatabasePatches
 
 
-def _find_schema_file() -> Optional[str]:
+def _find_schema_file() -> str | None:
     """Find the database schema file, handling both desktop and Android."""
     # First try relative to this file (desktop)
     local_path = os.path.join(os.path.dirname(__file__), 'database_schema.sql')
@@ -41,9 +41,10 @@ def _find_schema_file() -> Optional[str]:
 
     # Android fallback: try common app directories
     try:
-        from android import mActivity  # noqa: F401
         # On Android, try to find in app's files directory
         from kivy.app import App
+
+        from android import mActivity  # noqa: F401
         app = App.get_running_app()
         if app:
             android_paths = [
@@ -88,7 +89,7 @@ class DatabaseConnection:
                     cls._instance = None
 
             if cls._instance is None:
-                cls._instance = super(DatabaseConnection, cls).__new__(cls)
+                cls._instance = super().__new__(cls)
                 cls._instance._initialized = False
                 cls._instance.db_path = normalized_path
         return cls._instance
@@ -115,7 +116,7 @@ class DatabaseConnection:
 
         with self.get_connection() as conn:
             if schema_path:
-                with open(schema_path, 'r', encoding='utf-8') as f:
+                with open(schema_path, encoding='utf-8') as f:
                     schema_sql = f.read()
                     conn.executescript(schema_sql)
             else:
@@ -210,7 +211,7 @@ class DatabaseConnection:
             return conn.execute(query, params)
         return conn.execute(query)
 
-    def fetchone(self, query: str, params=None) -> Optional[sqlite3.Row]:
+    def fetchone(self, query: str, params=None) -> sqlite3.Row | None:
         """
         Fetch single row.
 
@@ -249,7 +250,7 @@ class DatabaseConnection:
         self.close()
 
 
-def get_database(db_path: Optional[str] = None) -> DatabaseConnection:
+def get_database(db_path: str | None = None) -> DatabaseConnection:
     """
     Factory function to get database instance.
 

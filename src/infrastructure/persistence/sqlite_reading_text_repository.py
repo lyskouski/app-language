@@ -1,7 +1,6 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import List, Optional
 
 from domain.entities.reading_text import ReadingText
 from domain.repositories.reading_text_repository import IReadingTextRepository
@@ -27,7 +26,7 @@ class SQLiteReadingTextRepository(IReadingTextRepository):
             text.id = cursor.lastrowid
         return text.id
 
-    def list_by_category(self, category_id: int) -> List[ReadingText]:
+    def list_by_category(self, category_id: int) -> list[ReadingText]:
         # Content is replaced with its first characters: the list never needs whole books in memory
         rows = self._db.fetchall(
             """SELECT id, category_id, title, description, format, source_name, position,
@@ -39,7 +38,7 @@ class SQLiteReadingTextRepository(IReadingTextRepository):
         )
         return [self._to_entity(row) for row in rows]
 
-    def get(self, text_id: int) -> Optional[ReadingText]:
+    def get(self, text_id: int) -> ReadingText | None:
         row = self._db.fetchone(
             """SELECT id, category_id, title, description, format, source_name, position,
                       page_count, pages_read, content

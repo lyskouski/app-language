@@ -3,9 +3,10 @@
 
 """Tests for MediaService."""
 
-import pytest
 import os
 from unittest.mock import Mock, patch
+
+import pytest
 
 from application.services.media_service import MediaService
 

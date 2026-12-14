@@ -7,6 +7,7 @@ Force-removes BY locale from languages table.
 """
 
 import sqlite3
+
 from infrastructure.persistence.database_patches import DatabasePatches
 
 

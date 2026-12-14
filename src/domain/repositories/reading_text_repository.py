@@ -2,7 +2,6 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from abc import ABC, abstractmethod
-from typing import List, Optional
 
 from domain.entities.reading_text import ReadingText
 
@@ -15,11 +14,11 @@ class IReadingTextRepository(ABC):
         """Persist a new text and return its id."""
 
     @abstractmethod
-    def list_by_category(self, category_id: int) -> List[ReadingText]:
+    def list_by_category(self, category_id: int) -> list[ReadingText]:
         """List texts of a category without their content (newest first)."""
 
     @abstractmethod
-    def get(self, text_id: int) -> Optional[ReadingText]:
+    def get(self, text_id: int) -> ReadingText | None:
         """Load a text with its content."""
 
     @abstractmethod

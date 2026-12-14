@@ -1,8 +1,8 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from domain.repositories.resource_repository import IResourceRepository
 from domain.errors import LocalizedError
+from domain.repositories.resource_repository import IResourceRepository
 from l18n.labels import labels
 
 
@@ -42,6 +42,10 @@ class ResourceService:
 
     def __init__(self, repository: IResourceRepository):
         self._repository = repository
+
+    def get_home_dir(self) -> str:
+        """Get the application home directory."""
+        return self._repository.get_home_dir()
 
     def find_resource(self, path: str) -> str:
         """Find a resource by path."""

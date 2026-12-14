@@ -3,5 +3,6 @@
 
 from kivy.uix.screenmanager import Screen
 
+
 class SpeakingScreen(Screen):
     pass

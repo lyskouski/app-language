@@ -3,7 +3,13 @@
 
 import unittest
 
-from l18n.script_fonts import font_for_text, font_lacks_text, needs_fallback, script_runs, split_markup_items
+from l18n.script_fonts import (
+    font_for_text,
+    font_lacks_text,
+    needs_fallback,
+    script_runs,
+    split_markup_items,
+)
 
 
 class ScriptFontsTestCase(unittest.TestCase):

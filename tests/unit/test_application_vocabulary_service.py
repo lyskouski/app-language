@@ -3,13 +3,17 @@
 
 """Tests for VocabularyService."""
 
-import pytest
 from unittest.mock import Mock
 
+import pytest
+
+from application.services.vocabulary_service import VocabularyService
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.repositories.vocabulary_repository import IVocabularyRepository
-from domain.use_cases.vocabulary_use_cases import LoadVocabularyUseCase, ShuffleVocabularyUseCase
-from application.services.vocabulary_service import VocabularyService
+from domain.use_cases.vocabulary_use_cases import (
+    LoadVocabularyUseCase,
+    ShuffleVocabularyUseCase,
+)
 
 
 class TestVocabularyService:

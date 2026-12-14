@@ -27,7 +27,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run Ruff Linter
-        run: ruff check --output-format=github --exclude=main.py .
+        run: ruff check --output-format=github .
 
       - name: Run Unit Tests
-        run: python -m pytest tests/unit/ -p no:flaky -v
+        run: python -m pytest tests/unit/ -v

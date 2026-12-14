@@ -5,11 +5,17 @@ from kivy.app import App
 from kivy.clock import Clock
 from kivy.factory import Factory
 from kivy.graphics import Color, Rectangle
-from kivy.properties import ObjectProperty, ListProperty, BooleanProperty, StringProperty, NumericProperty
+from kivy.properties import (
+    BooleanProperty,
+    ListProperty,
+    NumericProperty,
+    ObjectProperty,
+    StringProperty,
+)
+from kivy.uix.behaviors import ButtonBehavior, FocusBehavior
 from kivy.uix.boxlayout import BoxLayout
-from kivy.uix.screenmanager import Screen
-from kivy.uix.behaviors import FocusBehavior, ButtonBehavior
 from kivy.uix.recycleboxlayout import RecycleBoxLayout
+from kivy.uix.screenmanager import Screen
 
 from .delete_confirmation_popup import show_delete_confirmation
 
@@ -62,7 +68,7 @@ class VocabularyItemWidget(ButtonBehavior, BoxLayout):
                     return
 
     def __init__(self, **kwargs):
-        super(VocabularyItemWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         # Bind to all relevant properties that affect the background
         self.bind(selected=lambda *args: self._redraw_background(),
                   pos=lambda *args: self._redraw_background(),
@@ -100,7 +106,7 @@ class DictionaryManagementWidget(BoxLayout):
     selected_indices = ListProperty([])  # Track selected indices, not item_ids
 
     def __init__(self, **kwargs):
-        super(DictionaryManagementWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         Clock.schedule_once(lambda dt: self._init_widget(), 0.1)
 
     def _init_widget(self):
@@ -330,7 +336,7 @@ class DictionaryManagementWidget(BoxLayout):
             app.store.extend(selected_items)
 
             if hasattr(app, '_vocabulary_service') and app._vocabulary_service:
-                app._vocabulary_service._current_items = selected_items
+                app._vocabulary_service.set_items(selected_items)
                 app._vocabulary_service.prepare_study_set(len(selected_items), force_shuffle=False)
 
             app._custom_selection_active = True

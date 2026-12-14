@@ -7,6 +7,7 @@ Migrates existing databases from legacy locale code BY to BE.
 """
 
 import sqlite3
+
 from infrastructure.persistence.database_patches import DatabasePatches
 
 

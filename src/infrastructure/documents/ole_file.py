@@ -2,7 +2,6 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import struct
-from typing import Dict, List
 
 OLE_SIGNATURE = b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1'
 _FREE, _END_OF_CHAIN, _FAT_SECTOR, _DIFAT_SECTOR = 0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC
@@ -41,7 +40,7 @@ class OleFile:
             values = struct.unpack_from(f'<{self._sector_size // 4}I', self._sector(sector))
             fat_sectors.extend(s for s in values[:-1] if s < _DIFAT_SECTOR)
             sector = values[-1]
-        self._fat: List[int] = []
+        self._fat: list[int] = []
         for sector in fat_sectors[:fat_count]:
             self._fat.extend(struct.unpack_from(f'<{self._sector_size // 4}I', self._sector(sector)))
 
@@ -60,7 +59,7 @@ class OleFile:
     def exists(self, name: str) -> bool:
         return name in self._streams
 
-    def names(self) -> List[str]:
+    def names(self) -> list[str]:
         return list(self._streams)
 
     def read(self, name: str) -> bytes:
@@ -108,8 +107,8 @@ class OleFile:
             raise OleFileError("Truncated mini stream")
         return data[:size]
 
-    def _top_level_streams(self) -> Dict[str, int]:
-        streams: Dict[str, int] = {}
+    def _top_level_streams(self) -> dict[str, int]:
+        streams: dict[str, int] = {}
         pending = [struct.unpack_from('<I', self._entries[0], 0x4C)[0]]  # root's child
         seen = set()
         while pending:

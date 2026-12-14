@@ -4,7 +4,6 @@
 import codecs
 import os
 import re
-from typing import Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import ParsedDocument
@@ -27,7 +26,7 @@ class HtmlDocumentParser(PlainTextDocumentParser):
         return 'html'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.html', '.htm', '.xhtml')
 
     def parse(self, file_path: str) -> ParsedDocument:

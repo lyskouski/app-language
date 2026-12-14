@@ -2,7 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from abc import ABC, abstractmethod
-from typing import List, Dict, Any
+from typing import Any
 
 
 class IAudioComparator(ABC):
@@ -17,7 +17,7 @@ class IAudioComparator(ABC):
         original_path: str,
         recorded_path: str,
         reference_text: str = ""
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         Compare two audio files and return similarity analysis.
 

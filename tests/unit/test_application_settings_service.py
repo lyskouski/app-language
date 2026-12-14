@@ -3,16 +3,17 @@
 
 """Tests for SettingsService."""
 
-import pytest
 from unittest.mock import Mock
 
+import pytest
+
+from application.services.settings_service import SettingsService
 from domain.entities.user_settings import UserSettings
 from domain.use_cases.settings_use_cases import (
     LoadSettingsUseCase,
+    UpdateLanguagePairUseCase,
     UpdateLocaleUseCase,
-    UpdateLanguagePairUseCase
 )
-from application.services.settings_service import SettingsService
 
 
 class TestSettingsService:

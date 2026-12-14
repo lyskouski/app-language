@@ -1,14 +1,14 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-import os
-import re
-import requests
-import json
 import base64
+import json
+import os
 import platform
+import re
 from abc import ABC, abstractmethod
-from typing import Optional
+
+import requests
 
 if platform.system() == 'Windows':
     from kivy.core.audio.audio_sdl2 import MusicSDL2
@@ -80,7 +80,7 @@ class MediaService:
         self,
         default_lang: str = 'en',
         audio_dir: str = 'assets/data/EN/audio/',
-        audio_playback_backend: Optional[IAudioPlaybackBackend] = None
+        audio_playback_backend: IAudioPlaybackBackend | None = None
     ):
         self._lang = default_lang.lower()
         self._audio_dir = audio_dir
@@ -94,7 +94,7 @@ class MediaService:
         """Set the audio directory for storing TTS files."""
         self._audio_dir = audio_dir
 
-    def get_audio_file(self, word: str, filename: Optional[str] = None) -> Optional[str]:
+    def get_audio_file(self, word: str, filename: str | None = None) -> str | None:
         """
         Get or generate audio file for a word.
 

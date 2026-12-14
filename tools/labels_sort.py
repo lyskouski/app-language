@@ -8,9 +8,10 @@ Script to sort all label files in descending order by key.
 This ensures consistent ordering across all language files.
 """
 
-import sys
 import re
+import sys
 from pathlib import Path
+
 
 def get_project_root():
     """Get the project root directory"""
@@ -19,7 +20,7 @@ def get_project_root():
 
 def read_labels_file(file_path):
     """Read a labels file and extract the dictionary content"""
-    with open(file_path, 'r', encoding='utf-8') as file:
+    with open(file_path, encoding='utf-8') as file:
         content = file.read()
 
     # Find the dictionary definition

@@ -3,11 +3,12 @@
 
 import os
 import time
+
 try:
-    from pydub import AudioSegment
+    import numpy as np
     import sounddevice as sd
     import soundfile as sf
-    import numpy as np
+    from pydub import AudioSegment
     HAS_DESKTOP_AUDIO = True
 
     # Check if PortAudio is actually available (not just imported)
@@ -27,6 +28,7 @@ except (ImportError, OSError) as e:
     np = None
 
 from kivy.app import App
+
 from application.services.recorder_service import IRecorderController
 
 

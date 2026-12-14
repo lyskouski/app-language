@@ -5,6 +5,7 @@ import unittest
 
 from l18n.labels import labels
 
+
 class LabelsTestCase(unittest.TestCase):
     app = None
 

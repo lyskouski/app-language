@@ -3,10 +3,14 @@
 
 """Tests for RecorderService."""
 
-import pytest
 from unittest.mock import Mock
 
-from application.services.recorder_service import RecorderService, cleanup_temporary_recordings
+import pytest
+
+from application.services.recorder_service import (
+    RecorderService,
+    cleanup_temporary_recordings,
+)
 
 
 class TestRecorderService:

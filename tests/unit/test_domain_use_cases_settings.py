@@ -3,16 +3,17 @@
 
 """Tests for settings use cases."""
 
-import pytest
 from unittest.mock import Mock
 
+import pytest
+
 from domain.entities.user_settings import UserSettings
+from domain.repositories.settings_repository import ISettingsRepository
 from domain.use_cases.settings_use_cases import (
     LoadSettingsUseCase,
+    UpdateLanguagePairUseCase,
     UpdateLocaleUseCase,
-    UpdateLanguagePairUseCase
 )
-from domain.repositories.settings_repository import ISettingsRepository
 
 
 class TestLoadSettingsUseCase:

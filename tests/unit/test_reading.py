@@ -14,10 +14,20 @@ from domain.services.translator import ITranslator, TranslationError
 from infrastructure.documents.markdown_parser import MarkdownDocumentParser
 from infrastructure.documents.plain_text_parser import PlainTextDocumentParser
 from infrastructure.persistence.database_connection import DatabaseConnection
-from infrastructure.persistence.sqlite_config_repository import GAME_TYPES, SQLiteConfigRepository
-from infrastructure.persistence.sqlite_reading_text_repository import SQLiteReadingTextRepository
-from infrastructure.persistence.sqlite_vocabulary_repository import SQLiteVocabularyRepository
-from infrastructure.translation.google_translator import GoogleTranslator, to_google_language
+from infrastructure.persistence.sqlite_config_repository import (
+    GAME_TYPES,
+    SQLiteConfigRepository,
+)
+from infrastructure.persistence.sqlite_reading_text_repository import (
+    SQLiteReadingTextRepository,
+)
+from infrastructure.persistence.sqlite_vocabulary_repository import (
+    SQLiteVocabularyRepository,
+)
+from infrastructure.translation.google_translator import (
+    GoogleTranslator,
+    to_google_language,
+)
 
 
 class FakeTranslator(ITranslator):
@@ -114,7 +124,7 @@ def test_reading_is_first_game():
 class TestPlainTextParser:
     def test_decodes_utf8_and_normalizes_newlines(self, tmp_path):
         path = tmp_path / "story.txt"
-        path.write_bytes("Grüß Gott\r\nZeile zwei\r\n".encode("utf-8"))
+        path.write_bytes("Grüß Gott\r\nZeile zwei\r\n".encode())
         document = PlainTextDocumentParser().parse(str(path))
         assert document.content == "Grüß Gott\nZeile zwei"
         assert document.format == "txt"

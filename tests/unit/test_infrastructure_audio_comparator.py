@@ -3,8 +3,9 @@
 
 """Tests for LibrosaAudioComparator."""
 
-import pytest
 from unittest.mock import patch
+
+import pytest
 
 from domain.services.audio_comparator import IAudioComparator
 from infrastructure.audio.librosa_audio_comparator import LibrosaAudioComparator

@@ -1,9 +1,10 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-import numpy as np
 import pickle
-from typing import Dict, List, Optional
+
+import numpy as np
+
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.services.vocabulary_profiler import IVocabularyProfiler
 from infrastructure.persistence.database_connection import DatabaseConnection
@@ -36,7 +37,7 @@ class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
         }
 
         # Cache for embeddings (loaded on demand)
-        self._embedding_cache: Dict[str, np.ndarray] = {}
+        self._embedding_cache: dict[str, np.ndarray] = {}
 
     def mark_positive(self, item: VocabularyItem) -> None:
         """Mark a vocabulary item as correctly answered."""
@@ -107,9 +108,9 @@ class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
 
     def get_prioritized_items(
         self,
-        items: List[VocabularyItem],
+        items: list[VocabularyItem],
         limit: int
-    ) -> List[VocabularyItem]:
+    ) -> list[VocabularyItem]:
         """Get vocabulary items prioritized by difficulty and user performance."""
         if not items:
             return []
@@ -195,7 +196,7 @@ class SQLiteMLVocabularyProfiler(IVocabularyProfiler):
             print(f"Error getting history score: {e}")
             return 0.5
 
-    def _get_vocabulary_item_id(self, origin: str) -> Optional[int]:
+    def _get_vocabulary_item_id(self, origin: str) -> int | None:
         """
         Get vocabulary item ID by origin word.
 

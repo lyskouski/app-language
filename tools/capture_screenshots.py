@@ -30,6 +30,7 @@ SRC_DIR = PROJECT_ROOT / 'src'
 
 sys.path.insert(0, str(SRC_DIR))
 from kivy.uix.screenmanager import NoTransition  # noqa: E402
+
 from l18n.labels import labels  # noqa: E402
 
 TARGET_LOCALE = 'PL'

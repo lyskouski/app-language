@@ -5,7 +5,7 @@ import io
 import os
 import struct
 import zipfile
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -55,14 +55,14 @@ class IonReader:
     (index = symbol id); annotations are dropped.
     """
 
-    def __init__(self, data: bytes, symbols: List[str]):
+    def __init__(self, data: bytes, symbols: list[str]):
         self._data = data
         self._symbols = symbols
 
     def symbol(self, sid: int) -> str:
         return self._symbols[sid] if sid < len(self._symbols) and self._symbols[sid] else f'${sid}'
 
-    def values(self) -> List[Any]:
+    def values(self) -> list[Any]:
         values, position = [], 0
         while position < len(self._data):
             if self._data.startswith(ION_VERSION_MARKER, position):
@@ -79,7 +79,7 @@ class IonReader:
             raise KfxFormatError(f"Expected one Ion value, found {len(values)}")
         return values[0]
 
-    def _varuint(self, position: int, end: int) -> Tuple[int, int]:
+    def _varuint(self, position: int, end: int) -> tuple[int, int]:
         result = 0
         while True:
             if position >= end:
@@ -90,7 +90,7 @@ class IonReader:
             if byte & 0x80:
                 return result, position
 
-    def _value(self, position: int, end: int) -> Tuple[Any, int]:
+    def _value(self, position: int, end: int) -> tuple[Any, int]:
         data = self._data
         if position >= end:
             raise KfxFormatError("Truncated Ion value")
@@ -138,7 +138,7 @@ class IonReader:
                     items.append(item)
             return items, stop
         if kind == 13:
-            fields: Dict[str, Any] = {}
+            fields: dict[str, Any] = {}
             while position < stop:
                 sid, position = self._varuint(position, stop)
                 item, position = self._value(position, stop)
@@ -184,7 +184,7 @@ class KfxBook:
     """Fragments of the containers of a book, by type and name."""
 
     def __init__(self):
-        self.fragments: Dict[str, Dict[str, Any]] = {kind: {} for kind in _TEXT_FRAGMENT_TYPES}
+        self.fragments: dict[str, dict[str, Any]] = {kind: {} for kind in _TEXT_FRAGMENT_TYPES}
 
     def add_container(self, data: bytes) -> None:
         if len(data) < 18:
@@ -222,7 +222,7 @@ class KfxBook:
                                             self._entity(data[start:start + length], symbols))
 
     @staticmethod
-    def _symbol_table(data: bytes) -> List[str]:
+    def _symbol_table(data: bytes) -> list[str]:
         table = _system_reader(data).single()
         if not isinstance(table, dict):
             raise KfxFormatError("Invalid symbol table")
@@ -235,7 +235,7 @@ class KfxBook:
         return symbols
 
     @staticmethod
-    def _entity(data: bytes, symbols: List[str]) -> Any:
+    def _entity(data: bytes, symbols: list[str]) -> Any:
         if len(data) < 10 or data[:4] != ENTITY_SIGNATURE:
             raise KfxFormatError("Invalid entity signature")
         header_length = struct.unpack_from('<I', data, 6)[0]
@@ -259,8 +259,8 @@ class KfxBook:
             return ' '.join(metadata['$153'].split())
         return ''
 
-    def paragraphs(self) -> List[str]:
-        paragraphs: List[str] = []
+    def paragraphs(self) -> list[str]:
+        paragraphs: list[str] = []
         visited: set = set()
         for story in self._story_names():
             self._story(story, paragraphs, visited)
@@ -270,8 +270,8 @@ class KfxBook:
                     self._add(paragraphs, self._clean(text) if isinstance(text, str) else '')
         return paragraphs
 
-    def _story_names(self) -> List[str]:
-        sections: List[str] = []
+    def _story_names(self) -> list[str]:
+        sections: list[str] = []
         for fragment in (self.fragments[_DOCUMENT_DATA].get(_DOCUMENT_DATA), self.fragments[_METADATA].get(_METADATA)):
             orders = fragment.get('$169') if isinstance(fragment, dict) else None
             for order in orders if isinstance(orders, list) else []:
@@ -280,12 +280,12 @@ class KfxBook:
                         sections.append(name)
             if sections:
                 break
-        stories: List[str] = []
+        stories: list[str] = []
         for name in sections or list(self.fragments[_SECTION]):
             self._collect_stories(self.fragments[_SECTION].get(name), stories, 0)
         return stories or list(self.fragments[_STORYLINE])
 
-    def _collect_stories(self, value: Any, stories: List[str], depth: int) -> None:
+    def _collect_stories(self, value: Any, stories: list[str], depth: int) -> None:
         if depth > 64:
             return
         if isinstance(value, IonSymbol) and value in self.fragments[_STRUCTURE]:
@@ -301,7 +301,7 @@ class KfxBook:
             for item in value:
                 self._collect_stories(item, stories, depth + 1)
 
-    def _story(self, name: str, paragraphs: List[str], visited: set) -> None:
+    def _story(self, name: str, paragraphs: list[str], visited: set) -> None:
         if name in visited:
             return
         visited.add(name)
@@ -310,7 +310,7 @@ class KfxBook:
             for item in story.get('$146') or []:
                 self._item(item, paragraphs, visited, 0)
 
-    def _item(self, item: Any, paragraphs: List[str], visited: set, depth: int) -> None:
+    def _item(self, item: Any, paragraphs: list[str], visited: set, depth: int) -> None:
         if depth > 64:
             raise KfxFormatError("Content nested too deeply")
         if isinstance(item, IonSymbol):
@@ -322,10 +322,10 @@ class KfxBook:
             text = self._text(item['$145'])
             self._add(paragraphs, '• ' + text if text and kind == _LIST_ITEM else text)
         elif isinstance(item.get('$146'), list):
-            children: List[str] = []
+            children: list[str] = []
             if kind == _TABLE_ROW:  # cells on one line
                 for cell in item['$146']:
-                    cell_paragraphs: List[str] = []
+                    cell_paragraphs: list[str] = []
                     self._item(cell, cell_paragraphs, visited, depth + 1)
                     children.append(' '.join(cell_paragraphs))
                 self._add(paragraphs, '   '.join(cell for cell in children if cell))
@@ -354,7 +354,7 @@ class KfxBook:
         return '\n'.join(line for line in lines if line)
 
     @staticmethod
-    def _add(paragraphs: List[str], text: str) -> None:
+    def _add(paragraphs: list[str], text: str) -> None:
         if text:
             paragraphs.append(text)
 
@@ -371,7 +371,7 @@ class KfxDocumentParser(IDocumentParser):
         return 'kfx'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.kfx', '.kfx-zip')
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -409,14 +409,14 @@ class KfxDocumentParser(IDocumentParser):
         return os.path.splitext(name)[0]
 
     @staticmethod
-    def _containers(data: bytes) -> List[bytes]:
+    def _containers(data: bytes) -> list[bytes]:
         if data.startswith(DRMION_SIGNATURE):
             raise KfxProtectedError()
         if data.startswith(CONTAINER_SIGNATURE):
             return [data]
         if not data.startswith(ZIP_SIGNATURE):
             raise KfxFormatError("Not a KFX container")
-        containers: List[bytes] = []
+        containers: list[bytes] = []
         protected = False
         with zipfile.ZipFile(io.BytesIO(data)) as package:
             for info in package.infolist():

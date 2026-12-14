@@ -3,7 +3,6 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Tuple
 
 from domain.errors import LocalizedError
 
@@ -33,7 +32,7 @@ class IDocumentParser(ABC):
 
     @property
     @abstractmethod
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         """Lower-case file extensions handled by the parser, with leading dot (e.g. ('.txt',))."""
 
     @abstractmethod

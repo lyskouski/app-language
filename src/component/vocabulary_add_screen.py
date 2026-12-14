@@ -2,9 +2,11 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from kivy.app import App
-from kivy.properties import StringProperty, ListProperty
+from kivy.properties import ListProperty, StringProperty
 from kivy.uix.screenmanager import Screen
+
 from domain.entities.vocabulary_item import VocabularyItem
+
 
 class VocabularyAddScreen(Screen):
     """
@@ -23,7 +25,7 @@ class VocabularyAddScreen(Screen):
     categories = ListProperty(['dictionary', 'verbs', 'numbers', 'articulation'])
 
     def __init__(self, **kwargs):
-        super(VocabularyAddScreen, self).__init__(**kwargs)
+        super().__init__(**kwargs)
 
     def _get_app(self):
         return App.get_running_app()

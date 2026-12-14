@@ -1,7 +1,6 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import Dict
 
 from infrastructure.audio.mobile_audio_comparator_base import MobileAudioComparatorBase
 
@@ -32,8 +31,8 @@ class AndroidAudioComparator(MobileAudioComparatorBase):
 
     def _compute_overall_score(
         self,
-        original_meta: Dict[str, float],
-        recorded_meta: Dict[str, float],
+        original_meta: dict[str, float],
+        recorded_meta: dict[str, float],
         duration_score: float,
         size_score: float,
     ) -> float:
@@ -44,7 +43,7 @@ class AndroidAudioComparator(MobileAudioComparatorBase):
             return (duration_score * 0.65) + (size_score * 0.2) + (bitrate_score * 0.15)
         return super()._compute_overall_score(original_meta, recorded_meta, duration_score, size_score)
 
-    def _read_platform_metadata(self, file_path: str) -> Dict[str, float]:
+    def _read_platform_metadata(self, file_path: str) -> dict[str, float]:
         metadata = {
             'duration_ms': 0.0,
             'bitrate': 0.0,

@@ -1,10 +1,13 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import List, Optional
+
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.services.vocabulary_profiler import IVocabularyProfiler
-from domain.use_cases.vocabulary_use_cases import LoadVocabularyUseCase, ShuffleVocabularyUseCase
+from domain.use_cases.vocabulary_use_cases import (
+    LoadVocabularyUseCase,
+    ShuffleVocabularyUseCase,
+)
 
 
 class VocabularyService:
@@ -17,19 +20,23 @@ class VocabularyService:
         self,
         load_use_case: LoadVocabularyUseCase,
         shuffle_use_case: ShuffleVocabularyUseCase,
-        profiler: Optional[IVocabularyProfiler] = None
+        profiler: IVocabularyProfiler | None = None
     ):
         self._load_use_case = load_use_case
         self._shuffle_use_case = shuffle_use_case
         self._profiler = profiler
-        self._current_items: List[VocabularyItem] = []
-        self._shuffled_items: List[VocabularyItem] = []
+        self._current_items: list[VocabularyItem] = []
+        self._shuffled_items: list[VocabularyItem] = []
 
     def load_vocabulary(self, file_path: str) -> None:
         """Load vocabulary from a file."""
         self._current_items = self._load_use_case.execute(file_path)
 
-    def prepare_study_set(self, limit: int = 25, force_shuffle: bool = False) -> List[VocabularyItem]:
+    def set_items(self, items: list[VocabularyItem]) -> None:
+        """Use already loaded items (e.g. from the database) as the vocabulary."""
+        self._current_items = list(items)
+
+    def prepare_study_set(self, limit: int = 25, force_shuffle: bool = False) -> list[VocabularyItem]:
         """Prepare a shuffled study set with the specified limit.
 
         Args:
@@ -47,7 +54,7 @@ class VocabularyService:
             self._shuffled_items = self._shuffle_use_case.execute(self._current_items, limit)
         return self._shuffled_items
 
-    def get_current_study_set(self) -> List[VocabularyItem]:
+    def get_current_study_set(self) -> list[VocabularyItem]:
         """Get the current study set."""
         return self._shuffled_items
 

@@ -2,7 +2,7 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 from abc import ABC, abstractmethod
-from typing import List
+
 from domain.entities.vocabulary_item import VocabularyItem
 
 
@@ -25,9 +25,9 @@ class IVocabularyProfiler(ABC):
     @abstractmethod
     def get_prioritized_items(
         self,
-        items: List[VocabularyItem],
+        items: list[VocabularyItem],
         limit: int
-    ) -> List[VocabularyItem]:
+    ) -> list[VocabularyItem]:
         """
         Get vocabulary items prioritized by difficulty and user performance.
 

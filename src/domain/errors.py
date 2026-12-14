@@ -1,7 +1,7 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from typing import Callable
+from collections.abc import Callable
 
 from l18n.labels_en import labels_en
 

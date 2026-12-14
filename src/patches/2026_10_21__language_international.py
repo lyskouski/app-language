@@ -8,6 +8,7 @@ to the languages table for existing installations.
 """
 
 import sqlite3
+
 from infrastructure.persistence.database_patches import DatabasePatches
 
 LANGUAGES = (

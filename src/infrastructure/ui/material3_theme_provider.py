@@ -1,9 +1,10 @@
 # Copyright 2026 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
+from kivy.metrics import dp
+
 from domain.entities.ui_theme import UITheme
 from domain.services.theme_provider import IThemeProvider
-from kivy.metrics import dp
 
 
 class Material3ThemeProvider(IThemeProvider):

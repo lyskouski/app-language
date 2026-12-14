@@ -11,7 +11,13 @@ import pytest
 from domain.errors import LocalizedError
 from infrastructure.di.container import DependencyContainer
 from infrastructure.documents.chm_parser import ChmDocumentParser
-from infrastructure.documents.lzx import EXTRA_BITS, FRAME_SIZE, POSITION_BASE, LzxDecoder, LzxError
+from infrastructure.documents.lzx import (
+    EXTRA_BITS,
+    FRAME_SIZE,
+    POSITION_BASE,
+    LzxDecoder,
+    LzxError,
+)
 
 # ===== LZX test encoder =====
 

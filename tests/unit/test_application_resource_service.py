@@ -3,8 +3,9 @@
 
 """Tests for ResourceService and LocalizationService."""
 
-import pytest
 from unittest.mock import Mock
+
+import pytest
 
 from application.services.resource_service import LocalizationService, ResourceService
 from domain.repositories.resource_repository import IResourceRepository

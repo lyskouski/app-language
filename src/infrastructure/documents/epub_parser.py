@@ -5,7 +5,6 @@ import os
 import posixpath
 import xml.etree.ElementTree as ElementTree
 import zipfile
-from typing import List, Tuple
 from urllib.parse import unquote
 
 from domain.errors import LocalizedError
@@ -37,7 +36,7 @@ class EpubDocumentParser(IDocumentParser):
         return 'epub'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.epub',)
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -91,7 +90,7 @@ class EpubDocumentParser(IDocumentParser):
         return ' '.join(''.join(element.itertext()).split()) if element is not None else ''
 
     @staticmethod
-    def _chapter_paths(book: zipfile.ZipFile, package: ElementTree.Element, opf_path: str) -> List[str]:
+    def _chapter_paths(book: zipfile.ZipFile, package: ElementTree.Element, opf_path: str) -> list[str]:
         base = posixpath.dirname(opf_path)
         manifest = {}
         for item in package.findall('.//opf:manifest/opf:item', _NS):

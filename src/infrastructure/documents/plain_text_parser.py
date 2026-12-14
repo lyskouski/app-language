@@ -3,7 +3,7 @@
 
 import codecs
 import os
-from typing import Sequence, Tuple
+from collections.abc import Sequence
 
 from domain.services.document_parser import IDocumentParser, ParsedDocument
 
@@ -27,7 +27,7 @@ class PlainTextDocumentParser(IDocumentParser):
         return 'txt'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.txt',)
 
     def parse(self, file_path: str) -> ParsedDocument:

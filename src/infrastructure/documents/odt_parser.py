@@ -4,7 +4,6 @@
 import os
 import xml.etree.ElementTree as ElementTree
 import zipfile
-from typing import List, Tuple
 
 from domain.errors import LocalizedError
 from domain.services.document_parser import IDocumentParser, ParsedDocument
@@ -44,7 +43,7 @@ class OdtDocumentParser(IDocumentParser):
         return 'odt'
 
     @property
-    def extensions(self) -> Tuple[str, ...]:
+    def extensions(self) -> tuple[str, ...]:
         return ('.odt',)
 
     def parse(self, file_path: str) -> ParsedDocument:
@@ -60,7 +59,7 @@ class OdtDocumentParser(IDocumentParser):
             print(f"[OdtDocumentParser] {file_path}: {e}")
             raise LocalizedError('error_document_unreadable') from e
 
-        paragraphs: List[str] = []
+        paragraphs: list[str] = []
         text_body = content.find(f'{OFFICE}body/{OFFICE}text')
         if text_body is not None:
             self._collect(text_body, paragraphs)
@@ -102,13 +101,13 @@ class OdtDocumentParser(IDocumentParser):
 
     # ===== Body =====
 
-    def _collect(self, container: ElementTree.Element, paragraphs: List[str], bullet: str = '') -> None:
+    def _collect(self, container: ElementTree.Element, paragraphs: list[str], bullet: str = '') -> None:
         for child in container:
             tag = child.tag
             if tag in _SKIPPED:
                 continue
             if tag in (f'{TEXT}p', f'{TEXT}h'):
-                parts: List[str] = []
+                parts: list[str] = []
                 self._inline(child, parts, paragraphs)
                 lines = [line.strip() for line in ''.join(parts).split('\n')]
                 text = '\n'.join(line for line in lines if line)
@@ -124,18 +123,18 @@ class OdtDocumentParser(IDocumentParser):
             elif tag in _BLOCK_CONTAINERS:
                 self._collect(child, paragraphs)
 
-    def _table(self, table: ElementTree.Element, paragraphs: List[str]) -> None:
+    def _table(self, table: ElementTree.Element, paragraphs: list[str]) -> None:
         for row in table.iter(f'{TABLE}table-row'):
             cells = []
             for cell in row:
                 if cell.tag == f'{TABLE}table-cell':
-                    cell_paragraphs: List[str] = []
+                    cell_paragraphs: list[str] = []
                     self._collect(cell, cell_paragraphs)
                     cells.append(' '.join(cell_paragraphs))
             if any(cells):
                 paragraphs.append('   '.join(cell for cell in cells if cell))
 
-    def _inline(self, element: ElementTree.Element, parts: List[str], paragraphs: List[str]) -> None:
+    def _inline(self, element: ElementTree.Element, parts: list[str], paragraphs: list[str]) -> None:
         if element.text:
             parts.append(self._collapse(element.text))
         for child in element:

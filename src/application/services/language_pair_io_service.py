@@ -3,12 +3,13 @@
 
 import json
 import os
-from typing import Dict
 
-from infrastructure.persistence.sqlite_vocabulary_repository import SQLiteVocabularyRepository
-from infrastructure.persistence.sqlite_config_repository import SQLiteConfigRepository
 from domain.entities.vocabulary_item import VocabularyItem
 from domain.errors import LocalizedError
+from infrastructure.persistence.sqlite_config_repository import SQLiteConfigRepository
+from infrastructure.persistence.sqlite_vocabulary_repository import (
+    SQLiteVocabularyRepository,
+)
 
 EXPORT_FORMAT_VERSION = '1.0'
 
@@ -101,7 +102,7 @@ class LanguagePairIOService:
             for item in vocabulary_items
         ]
 
-        payload: Dict = {
+        payload: dict = {
             'version': EXPORT_FORMAT_VERSION,
             'locale_from': locale_from,
             'locale_to': locale_to,
@@ -121,7 +122,7 @@ class LanguagePairIOService:
     # Import
     # ------------------------------------------------------------------
 
-    def import_language_pair(self, file_path: str, merge: bool = False) -> Dict:
+    def import_language_pair(self, file_path: str, merge: bool = False) -> dict:
         """
         Import a language pair from a JSON file exported by this service.
 
@@ -140,7 +141,7 @@ class LanguagePairIOService:
         if not os.path.exists(file_path):
             raise LocalizedError('error_file_not_found', path=file_path)
 
-        with open(file_path, 'r', encoding='utf-8') as fh:
+        with open(file_path, encoding='utf-8') as fh:
             payload = json.load(fh)
 
         self._validate_payload(payload)
@@ -191,13 +192,13 @@ class LanguagePairIOService:
     # Internal helpers
     # ------------------------------------------------------------------
 
-    def _validate_payload(self, payload: Dict) -> None:
+    def _validate_payload(self, payload: dict) -> None:
         required = {'locale_from', 'locale_to'}
         missing = required - set(payload.keys())
         if missing:
             raise LocalizedError('error_invalid_import_file', fields=', '.join(sorted(missing)))
 
-    def _upsert_category(self, locale_from: str, locale_to: str, cat: Dict) -> None:
+    def _upsert_category(self, locale_from: str, locale_to: str, cat: dict) -> None:
         """Insert category if it does not already exist for this language pair."""
         pair_row = self._config_repo._db.fetchone(
             "SELECT id FROM language_pairs WHERE locale_from = ? AND locale_to = ?",

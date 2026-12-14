@@ -5,16 +5,17 @@ import threading
 from statistics import mean
 
 from kivy.app import App
+from kivy.clock import Clock
+from kivy.properties import NumericProperty
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.label import Label
 from kivy.uix.progressbar import ProgressBar
 from kivy.uix.scrollview import ScrollView
-from kivy.clock import Clock
-from kivy.properties import NumericProperty
 
 from component.wrapped_row import WrappedRow
+
 
 class MultilineLabel(Label):
     pass
@@ -26,7 +27,7 @@ class RecorderWidget(BoxLayout):
     loading_widget = None
 
     def __init__(self, **kwargs):
-        super(RecorderWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
         self._recorder_service = app._container.recorder_service()

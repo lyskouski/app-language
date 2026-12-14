@@ -1,16 +1,18 @@
 # Copyright 2025 The terCAD team. All rights reserved.
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
-from component.writing_widget import WritingWidget
-from component.wrapped_row import WrappedLabel, WrappedRow
 from kivy.app import App
 from kivy.uix.button import Button
 from kivy.uix.textinput import TextInput
 from kivy.uix.widget import Widget
 
+from component.wrapped_row import WrappedLabel, WrappedRow
+from component.writing_widget import WritingWidget
+
+
 class ListeningWidget(WritingWidget):
     def __init__(self, **kwargs):
-        super(ListeningWidget, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         # Get services from DI container
         app = App.get_running_app()
         self._localization_service = app._container.localization_service()

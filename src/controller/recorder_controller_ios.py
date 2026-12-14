@@ -13,6 +13,7 @@ except ImportError:
     objc_str = None
 
 from kivy.app import App
+
 from application.services.recorder_service import IRecorderController
 
 
