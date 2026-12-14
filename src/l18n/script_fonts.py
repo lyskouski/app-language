@@ -17,6 +17,10 @@ per run of characters (the way Flutter falls back per glyph through
 `[font=...]` markup runs before Kivy lays it out (TextInput lines included).
 """
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 # (first codepoint, last codepoint, registered font name), ordered by script.
 _SCRIPT_RANGES = (
     (0x0600, 0x06FF, 'Noto Sans Arabic'),       # Arabic (also covers Urdu)
@@ -39,7 +43,36 @@ _SCRIPT_RANGES = (
 )
 
 _DEFAULT_FONT = 'DejaVu Sans'
+_DEFAULT_FONT_FILE = 'DejaVuSans.ttf'
 _SCRIPT_FONTS = {font_name for _start, _end, font_name in _SCRIPT_RANGES}
+# Font files not named after the font (`Noto Sans Thai` -> `NotoSansThai-Regular.ttf`)
+_FONT_FILES = {'Noto Sans CJK SC': 'NotoSansCJK-Regular.ttc'}
+
+
+def _font_file(font_name):
+    return _FONT_FILES.get(font_name, f"{font_name.replace(' ', '')}-Regular.ttf")
+
+
+def register_fonts(fonts_dir):
+    """Register the default UI font and the script fonts used by `font_for_text`.
+
+    A script font that cannot be loaded (e.g. excluded from a packaged build) falls back to
+    the default UI font, so a packaging issue with a single font can't crash the app on startup.
+    """
+    from kivy.config import Config
+    from kivy.core.text import LabelBase
+
+    default_font = str(fonts_dir / _DEFAULT_FONT_FILE)
+    LabelBase.register(name=_DEFAULT_FONT, fn_regular=default_font)
+    Config.set('kivy', 'default_font', str([_DEFAULT_FONT, default_font]))
+
+    for font_name in sorted(_SCRIPT_FONTS):
+        font_path = fonts_dir / _font_file(font_name)
+        try:
+            LabelBase.register(name=font_name, fn_regular=str(font_path))
+        except Exception as e:
+            logger.warning(f"Failed to register font '{font_name}' from {font_path}: {e}")
+            LabelBase.register(name=font_name, fn_regular=default_font)
 
 
 def font_for_text(text):

@@ -18,51 +18,18 @@
 
 import logging
 import os
-import kivy
 import kivy.resources
-import kivy.utils
 from pathlib import Path
 from kivy.config import Config
-from kivy.core.text import LabelBase
+
+from l18n.script_fonts import font_for_text, install_script_fallback, register_fonts
 
 logger = logging.getLogger(__name__)
 
-
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-_BOOTSTRAP_ICON = _PROJECT_ROOT / 'assets' / 'images' / 'logo_44.png'
-Config.set('kivy', 'window_icon', str(_BOOTSTRAP_ICON))
-
-_FONTS_DIR = _PROJECT_ROOT / 'assets' / 'fonts'
-
-_APP_FONT = _FONTS_DIR / 'DejaVuSans.ttf'
-LabelBase.register(name='DejaVu Sans', fn_regular=str(_APP_FONT))
-Config.set('kivy', 'default_font', str(['DejaVu Sans', str(_APP_FONT)]))
-
-
-def _register_font_safe(name, font_path):
-    """Register a font, falling back to the default UI font if the file is
-    missing/unreadable (e.g. excluded from a packaged build) so a packaging
-    issue with a single font can't crash the whole app on startup."""
-    try:
-        LabelBase.register(name=name, fn_regular=str(font_path))
-    except Exception as e:
-        logger.warning(f"Failed to register font '{name}' from {font_path}: {e}")
-        LabelBase.register(name=name, fn_regular=str(_APP_FONT))
-
-
-# Script-specific fonts used as fallbacks by `l18n.script_fonts.font_for_text`
-_register_font_safe('Noto Sans CJK SC', _FONTS_DIR / 'NotoSansCJK-Regular.ttc')
-for _script_font in (
-    'Arabic', 'Bengali', 'Devanagari', 'Ethiopic', 'Georgian', 'Gujarati', 'Gurmukhi',
-    'Kannada', 'Khmer', 'Malayalam', 'Tamil', 'Telugu', 'Thai',
-):
-    _register_font_safe(
-        f'Noto Sans {_script_font}',
-        _FONTS_DIR / f'NotoSans{_script_font}-Regular.ttf',
-    )
-
-from l18n.script_fonts import install_script_fallback
+Config.set('kivy', 'window_icon', str(_PROJECT_ROOT / 'assets' / 'images' / 'logo_44.png'))
+register_fonts(_PROJECT_ROOT / 'assets' / 'fonts')
 install_script_fallback()
 
 from component.checking_screen import CheckingScreen
@@ -82,10 +49,10 @@ from component.language_pair_add_screen import LanguagePairAddScreen
 from component.language_pair_io_screen import LanguagePairExportScreen, LanguagePairImportScreen
 from component.reading_library_screen import ReadingLibraryScreen
 from component.reader_screen import ReaderScreen
-from l18n.script_fonts import font_for_text
 
 # Clean Architecture imports
 from infrastructure.di.container import DependencyContainer
+from infrastructure.ui.window_workarounds import defer_wayland_resize, store_x11_window_name
 from application.services.recorder_service import cleanup_temporary_recordings
 
 # Widgets referenced only from KV rules: import them so they are registered before the KV files load
@@ -108,61 +75,16 @@ from kivy.uix.textinput import TextInput
 from kivy.utils import platform
 
 from kivy.base import EventLoop
+
+# Create the window now: platform workarounds and KV rules need it
 EventLoop.ensure_window()
+defer_wayland_resize()
 
-
-def _defer_wayland_resize():
-    """Keep Kivy from redrawing inside SDL's Wayland event dispatch.
-
-    On desktop Kivy handles SDL_WINDOWEVENT_RESIZED in the SDL event filter, which runs
-    synchronously while SDL is processing the compositor's xdg_toplevel configure: it resizes
-    the window and renders/swaps a frame right there. With SDL3 (sdl2-compat in the
-    freedesktop 26.08 runtime) that re-entrant commit breaks the configure/ack ordering and
-    compositors such as niri kill the client on fullscreen ("xdg_wm_base: wrong configure
-    serial"). Queue the event instead, so Kivy's regular (delayed) resize path handles it.
-
-    Kivy also re-runs ``create_window`` whenever ``_size``/``system_size`` change, which calls
-    ``SDL_SetWindowFullscreen(self.fullscreen)`` (False) and ``SDL_SetWindowBordered``. So when
-    the compositor makes the window fullscreen, Kivy immediately sends ``unset_fullscreen``
-    while SDL still holds the un-acked fullscreen configure; SDL then acks the follow-up
-    configure first and the stale one after it, and the compositor kills the client. Size
-    changes therefore only resize the SDL window; fullscreen/borderless changes still go
-    through ``create_window``.
-    """
-    try:
-        if type(Window.get_window_info()).__name__ != 'WindowInfoWayland':
-            return
-        kivy_event_filter = Window._event_filter
-
-        def event_filter(action, *largs):
-            if action == 'windowresized':
-                return 1  # keep the event in the SDL queue, handled by WindowSDL._mainloop
-            return kivy_event_filter(action, *largs)
-
-        Window._win.set_event_filter(event_filter)
-
-        Window.unbind(_size=Window.trigger_create_window,
-                      system_size=Window.trigger_create_window)
-        # Programmatic `Window.size = ...` must still reach SDL (no-op when SDL already has it)
-        trigger_resize = Clock.create_trigger(
-            lambda dt: Window._win.resize_window(*Window.system_size), -1)
-        Window.bind(_size=trigger_resize)
-    except Exception as e:
-        logger.warning(f"Failed to defer Wayland resize handling: {e}")
-
-
-_defer_wayland_resize()
 
 class MainApp(App):
-    """
-    Main Application class following SOLID principles.
+    """Application lifecycle, screens and the state shared by them (locales, theme, study set).
 
-    Responsibilities (following Single Responsibility Principle):
-    - App lifecycle management
-    - Screen management
-    - Coordination between services and UI
-
-    Dependencies are injected through the DependencyContainer (Dependency Inversion Principle).
+    Services come from the DependencyContainer (composition root), exposed as `container`.
     """
     kv_directory = StringProperty('template')
     is_mobile = BooleanProperty(False)
@@ -186,7 +108,7 @@ class MainApp(App):
             os.makedirs(data_dir, exist_ok=True)
             return data_dir
         # Kivy creates only the last folder of $XDG_CONFIG_HOME/<name>: a fresh profile may have no ~/.config
-        if kivy.utils.platform == 'linux':
+        if platform == 'linux':
             os.makedirs(os.path.expanduser(os.environ.get('XDG_CONFIG_HOME') or '~/.config'), exist_ok=True)
         return super().user_data_dir
 
@@ -322,11 +244,6 @@ class MainApp(App):
         """Get the image directory for current locale."""
         return self._resource_service.get_image_directory(self.locale_to)
 
-    def _sync_store_from_vocabulary_service(self, force_shuffle: bool, limit: int = 25):
-        """Prepare the current study set and publish it to the app store."""
-        self._vocabulary_service.prepare_study_set(limit, force_shuffle)
-        self.store = self._vocabulary_service.get_current_study_set()
-
     def _load_screen(self, screen_manager, screen_class, screen_name):
         """Load a screen KV file and add the screen to the manager."""
         path = kivy.resources.resource_find(f'template/{screen_name}.kv')
@@ -336,26 +253,7 @@ class MainApp(App):
 
     def on_start(self):
         if platform == 'linux':
-            self._store_x11_window_name()
-
-    def _store_x11_window_name(self):
-        """Re-store the X11 title (WM_NAME) as a Latin-1 STRING.
-
-        SDL2 stores WM_NAME as UTF8_STRING, which xdotool (e.g. the appimage.github.io test)
-        cannot match by name, so the window is reported as missing. _NET_WM_NAME keeps UTF-8.
-        """
-        try:
-            import ctypes
-            info = Window.get_window_info()
-            if type(info).__name__ != 'WindowInfoX11':
-                return
-            x11 = ctypes.CDLL('libX11.so.6')
-            x11.XStoreName.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.c_char_p]
-            x11.XFlush.argtypes = [ctypes.c_void_p]
-            x11.XStoreName(info.display, info.window, self.title.encode('latin-1', 'replace'))
-            x11.XFlush(info.display)
-        except Exception as e:
-            logger.warning(f"Failed to store X11 window name: {e}")
+            store_x11_window_name(self.title)
 
     def build(self):
         cleanup_temporary_recordings(self.get_home_dir())
@@ -414,56 +312,27 @@ class MainApp(App):
         self.root.current = screen_name
         self.refresh_widgets(widget)
 
-    def init_store(self, data_path = None, force_shuffle: bool = False):
-        """
-        Initialize the vocabulary store.
-        Uses dependency injection to create vocabulary service.
+    def init_store(self, category: str | None = None, force_shuffle: bool = False, limit: int = 25):
+        """Prepare the study set (published to `store`) for the current language pair.
 
         Args:
-            data_path: Path to vocabulary file, 'db'/'all' to load from database, or category filter. If None, reshuffles current vocabulary.
-            force_shuffle: If True, uses random shuffle instead of ML prioritization.
+            category: Vocabulary category to load; None reshuffles the already loaded vocabulary.
+            force_shuffle: Random shuffle instead of ML prioritization.
+            limit: Maximum number of items in the study set.
         """
-        if data_path:
-            # Check if we should load from database
-            # If data_path is not a file path (no extension or assets/ prefix), treat it as database request
-            is_file_path = (data_path.startswith('assets/') or '.' in data_path.split('/')[-1])
+        if category:
+            if not (self.locale_from and self.locale_to):
+                logger.error("locale_from and locale_to must be set to load a vocabulary category")
+                return
+            items = self._container.vocabulary_repository().load_by_language_pair(
+                self.locale_from, self.locale_to, category)
+            self._vocabulary_service = self._container.vocabulary_service(
+                f"db_{self.locale_from}_{self.locale_to}")
+            self._vocabulary_service.set_items(items)
 
-            if not is_file_path or data_path == 'db' or data_path == 'all':
-                # Load vocabulary directly from database using current locale settings
-                if self.locale_from and self.locale_to:
-                    # Determine category filter
-                    category_filter = None
-                    if data_path not in ('db', 'all'):
-                        category_filter = data_path
-
-                    # Get repository directly from container
-                    vocab_repo = self._container.vocabulary_repository()
-                    items = vocab_repo.load_by_language_pair(self.locale_from, self.locale_to, category_filter)
-
-                    # Create vocabulary service for this language pair
-                    self._vocabulary_service = self._container.vocabulary_service(f"db_{self.locale_from}_{self.locale_to}")
-
-                    self._vocabulary_service.set_items(items)
-
-                    self._sync_store_from_vocabulary_service(force_shuffle)
-                else:
-                    logger.error("locale_from and locale_to must be set to load from database")
-            else:
-                # Legacy file-based loading
-                self._vocabulary_service = self._container.vocabulary_service(data_path)
-
-                # Find the actual file path and load vocabulary
-                file_path = self._resource_service.find_resource(data_path)
-                if file_path:
-                    self._vocabulary_service.load_vocabulary(file_path)
-                else:
-                    logger.error(f"File not found: {data_path}")
-                    return
-
-                self._sync_store_from_vocabulary_service(force_shuffle)
-        elif self._vocabulary_service:
-            # Just shuffle if already loaded
-            self._sync_store_from_vocabulary_service(force_shuffle)
+        if self._vocabulary_service:
+            self._vocabulary_service.prepare_study_set(limit, force_shuffle)
+            self.store = self._vocabulary_service.get_current_study_set()
 
     def refresh_widgets(self, item = None):
         if not self.root:
@@ -484,15 +353,11 @@ class MainApp(App):
         if not current_screen:
             return
 
-        fields = []
-        for widget in current_screen.walk(restrict=True):
-            if not isinstance(widget, TextInput):
-                continue
-            if widget.disabled or getattr(widget, 'readonly', False):
-                continue
-            if getattr(widget, 'multiline', False):
-                continue
-            fields.append(widget)
+        fields = [
+            widget for widget in current_screen.walk(restrict=True)
+            if isinstance(widget, TextInput)
+            and not (widget.disabled or widget.readonly or widget.multiline)
+        ]
 
         if not fields:
             return

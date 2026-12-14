@@ -2,8 +2,12 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import unittest
+from pathlib import Path
 
 from l18n.script_fonts import (
+    _DEFAULT_FONT_FILE,
+    _SCRIPT_FONTS,
+    _font_file,
     font_for_text,
     font_lacks_text,
     needs_fallback,
@@ -11,8 +15,17 @@ from l18n.script_fonts import (
     split_markup_items,
 )
 
+FONTS_DIR = Path(__file__).resolve().parents[2] / 'assets' / 'fonts'
+
 
 class ScriptFontsTestCase(unittest.TestCase):
+
+    def test_font_files_are_shipped(self):
+        """Test that every script font resolves to a file in assets (a missing one silently falls back)"""
+        self.assertTrue((FONTS_DIR / _DEFAULT_FONT_FILE).is_file())
+        for font_name in _SCRIPT_FONTS:
+            with self.subTest(font_name):
+                self.assertTrue((FONTS_DIR / _font_file(font_name)).is_file())
 
     def test_font_for_text(self):
         """Test that the most specific script font is resolved"""
