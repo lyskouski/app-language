@@ -128,11 +128,13 @@ class LanguagePairIOService:
 
         Args:
             file_path: Path to the JSON file
-            merge:     If True, append vocabulary instead of replacing existing items.
+            merge:     If True, keep the existing vocabulary and add only the words it does not have yet
+                       (same origin in the same category); otherwise replace the pair's vocabulary.
                        Categories are always upserted.
 
         Returns:
-            Dict with keys: locale_from, locale_to, categories_imported, vocabulary_imported
+            Dict with keys: locale_from, locale_to, categories_imported,
+            vocabulary_imported (words added), vocabulary_skipped (words already existing, merge only)
 
         Raises:
             ValueError: If the file format is invalid
@@ -173,6 +175,12 @@ class LanguagePairIOService:
             for v in payload.get('vocabulary', [])
         ]
 
+        skipped = 0
+        if merge:
+            new_items = self._without_existing(locale_from, locale_to, vocab_items)
+            skipped = len(vocab_items) - len(new_items)
+            vocab_items = new_items
+
         if vocab_items:
             self._vocab_repo.save_vocabulary_items(
                 locale_from,
@@ -186,11 +194,28 @@ class LanguagePairIOService:
             'locale_to': locale_to,
             'categories_imported': len(categories),
             'vocabulary_imported': len(vocab_items),
+            'vocabulary_skipped': skipped,
         }
 
     # ------------------------------------------------------------------
     # Internal helpers
     # ------------------------------------------------------------------
+
+    @staticmethod
+    def _word_key(item: VocabularyItem) -> tuple[str | None, str]:
+        """Identity of a word within a language pair, as the repository compares it on append."""
+        category = item.category.strip().lower() if item.category is not None else None
+        return category, item.origin.strip().lower()
+
+    def _without_existing(
+        self, locale_from: str, locale_to: str, items: list[VocabularyItem]
+    ) -> list[VocabularyItem]:
+        """Items whose word is not stored yet (appending an existing word is rejected by the repository)."""
+        existing = {
+            self._word_key(item)
+            for item in self._vocab_repo.load_by_language_pair(locale_from, locale_to)
+        }
+        return [item for item in items if self._word_key(item) not in existing]
 
     def _validate_payload(self, payload: dict) -> None:
         required = {'locale_from', 'locale_to'}
