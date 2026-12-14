@@ -77,6 +77,31 @@
     background_color: app.theme_color('md3_secondary', app.theme_version) if self.state == 'normal' else app.theme_color('md3_primary', app.theme_version)
     color: app.theme_color('md3_on_secondary', app.theme_version) if self.state == 'normal' else app.theme_color('md3_on_primary', app.theme_version)
 
+<CheckBox>:
+    color: 0, 0, 0, 0  # hides the stock image of Kivy's own rule
+    canvas.after:
+        # Container: filled with the primary color when checked
+        Color:
+            rgba: app.theme_color('md3_primary', app.theme_version) if self.active else (0, 0, 0, 0)
+        RoundedRectangle:
+            pos: self.center_x - dp(9), self.center_y - dp(9)
+            size: dp(18), dp(18)
+            radius: [dp(9) if self.group else dp(2)]
+        # Border
+        Color:
+            rgba: app.theme_color('md3_primary' if self.active else 'md3_on_surface_variant', app.theme_version)
+        Line:
+            rounded_rectangle: self.center_x - dp(9), self.center_y - dp(9), dp(18), dp(18), dp(9) if self.group else dp(2)
+            width: dp(1)
+        # Check mark
+        Color:
+            rgba: app.theme_color('md3_on_primary', app.theme_version) if self.active else (0, 0, 0, 0)
+        Line:
+            points: self.center_x - dp(4.5), self.center_y, self.center_x - dp(1.5), self.center_y - dp(3), self.center_x + dp(4.5), self.center_y + dp(3.5)
+            width: dp(1.2)
+            cap: 'round'
+            joint: 'round'
+
 <Popup>:
     # Solid themed sheet instead of Kivy's dark default image
     background: ""
