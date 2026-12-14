@@ -129,15 +129,22 @@
 
         Widget:
 
-        # MD3 bottom app bar: Back | Import
+        # MD3 bottom app bar: Back | primary action (FAB) | empty slot keeping the FAB centered
         BottomBar:
+            id: bottom_bar
             BottomBarItem:
                 icon: 0xF004D
                 text: app._('button_back', app.locale)
                 on_release: root.go_back()
             Widget:
-            BottomBarItem:
-                icon: 0xF02FA
-                text: app._('lang_pair_import_btn', app.locale)
-                disabled: root.is_busy
-                on_release: root.do_import()
+                size_hint_x: None
+                width: fab.width + dp(16)
+                FabButton:
+                    id: fab
+                    # Overflows the bar top by a quarter of its height
+                    center_x: self.parent.center_x
+                    top: bottom_bar.top + self.height / 4
+                    text: app.icon_label(0xF02FA, app._('lang_pair_import_btn', app.locale), app.is_portrait)
+                    disabled: root.is_busy
+                    on_release: root.do_import()
+            Widget:

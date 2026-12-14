@@ -225,19 +225,21 @@
     height: dp(56)
     width: dp(56) if app.is_portrait else self.texture_size[0] + dp(40)
     font_size: sp(28) if app.is_portrait else sp(16)
-    # Bound to theme_version so the theme rule does not repaint it on mode switch
-    background_color: (0, 0, 0, 0) if app.theme_version >= 0 else (0, 0, 0, 0)
+    # Bound to theme_version and disabled so the <Button> rule does not repaint it on mode switch or disabling
+    background_color: (0, 0, 0, 0) if app.theme_version >= 0 or self.disabled else (0, 0, 0, 0)
     color: app.theme_color('md3_on_secondary', app.theme_version)
+    # MD3 disabled: solid neutral container, no elevation, 38% content
+    disabled_color: app.theme_color('md3_on_surface_variant', app.theme_version)[:3] + [0.38]
     canvas.before:
         # Elevation shadow
         Color:
-            rgba: 0, 0, 0, 0.2
+            rgba: 0, 0, 0, 0 if self.disabled else 0.2
         RoundedRectangle:
             pos: self.x, self.y - dp(2)
             size: self.size
             radius: [dp(16)]
         Color:
-            rgba: app.theme_color('md3_secondary', app.theme_version)
+            rgba: app.theme_color('md3_surface_variant' if self.disabled else 'md3_secondary', app.theme_version)
         RoundedRectangle:
             pos: self.pos
             size: self.size
