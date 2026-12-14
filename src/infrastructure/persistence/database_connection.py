@@ -140,6 +140,8 @@ class DatabaseConnection:
         patches_dir = Path(__file__).parent.parent.parent / 'patches'
 
         if not patches_dir.exists():
+            # Always shipped with the application: missing means a packaging error (e.g. PyInstaller datas)
+            logger.warning(f"Database patches folder not found: {patches_dir}")
             return
 
         # Get all .py files in patches directory (excluding __init__.py)
