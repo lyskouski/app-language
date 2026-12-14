@@ -35,16 +35,7 @@ class SettingsWidget(BoxLayout):
     def _init_widget(self):
         """Initialize widget after app is ready."""
         try:
-            # Get services from DI container
             app = self._get_app()
-            if not app:
-                logger.error("No running app found!")
-                return
-
-            if not hasattr(app, 'container'):
-                logger.error("App has no container attribute!")
-                return
-
             self._config_repo = app.container.config_repository()
             self._settings_service = app.container.settings_service()
 

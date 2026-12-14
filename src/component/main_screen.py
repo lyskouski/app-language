@@ -42,14 +42,7 @@ class RootWidget(BoxLayout):
     def _init_widget(self):
         """Initialize widget after app is ready."""
         try:
-            # Get services from DI container
-            app = App.get_running_app()
-            if not app or not hasattr(app, '_container'):
-                logger.error("App not ready or missing container!")
-                return
-
-            self._config_repo = app.container.config_repository()
-
+            self._config_repo = App.get_running_app().container.config_repository()
             self.load_data()
             Clock.schedule_once(lambda dt: self.populate_rv(), 0.1)
         except Exception as e:

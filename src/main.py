@@ -85,7 +85,6 @@ class MainApp(App):
     Services come from the DependencyContainer (composition root), exposed as `container`.
     """
     kv_directory = StringProperty('template')
-    is_mobile = BooleanProperty(False)
     # True while the window is taller than wide (phone held upright, narrow desktop window).
     # KV rules bind to it to switch between landscape and portrait layouts without rebuilding screens.
     is_portrait = BooleanProperty(False)
@@ -255,9 +254,6 @@ class MainApp(App):
 
     def build(self):
         cleanup_temporary_recordings(self.get_home_dir())
-
-        if platform in ['android', 'ios']:
-            self.is_mobile = True
 
         app_icon = kivy.resources.resource_find('assets/images/logo_44.png')
         if app_icon:
