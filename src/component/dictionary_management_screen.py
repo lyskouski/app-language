@@ -23,6 +23,7 @@ from kivy.uix.screenmanager import Screen
 from domain.entities.vocabulary_item import VocabularyItem
 
 from .delete_confirmation_popup import show_delete_confirmation
+from .dictionary_selection import build_selected_items
 
 logger = logging.getLogger(__name__)
 
@@ -222,7 +223,7 @@ class DictionaryManagementWidget(BoxLayout):
         ]
 
     def _build_selected_items(self) -> list[VocabularyItem]:
-        return [self._items[idx] for idx in sorted(self.selected_indices) if idx < len(self._items)]
+        return build_selected_items(self._items, self.selected_indices)
 
     def load_vocabulary_items(self):
         """Load vocabulary items for the currently selected category."""
