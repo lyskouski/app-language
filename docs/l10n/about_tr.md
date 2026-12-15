@@ -2,7 +2,7 @@ Tlum: Dil Öğrenme Uygulaması
 
 Anahtar kelimeler: dil öğrenme, kelime bilgisi, bilgi kartları, telaffuz, sözlük, okuma, e-kitap okuyucu, çeviri, yazım, açık kaynak
 
-Kısa açıklama: Dilleri kendi yönteminizle öğrenin: kitap okuyun ve kelimeleri tek dokunuşla çevirin, kartlar ve yazma alıştırmalarıyla pratik yapın, telaffuzunuzu geliştirin, kendi sözlüklerinizi oluşturun.
+Kısa açıklama: Dilleri kendi yönteminizle öğrenin: kitap okuyun, kelimeleri tek dokunuşla çevirin, kartlarla ve yazarak çalışın, telaffuzunuzu geliştirin, sözlüklerinizi oluşturun.
 
 Tlum, açık kaynaklı (https://github.com/lyskouski/app-language) ve platformlar arası bir dil öğrenme uygulamasıdır. Telaffuzunuzdaki eksikleri tespit etmek için doğal dil işlemeyi, kelime bilginizi geliştirmek için ise makine öğrenimini kullanır.
 
