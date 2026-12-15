@@ -4,9 +4,7 @@ Schlüsselwörter: Sprachen lernen, Wortschatz, Karteikarten, Aussprache, Wörte
 
 Kurzbeschreibung: Sprachen auf Ihre Art lernen: Bücher lesen und Wörter per Fingertipp übersetzen, mit Karteikarten und Schreibübungen üben, die Aussprache trainieren und eigene Wörterbücher anlegen.
 
-Tlum ist eine quelloffene, plattformübergreifende App zum Sprachenlernen. Mithilfe von Natural
-Language Processing erkennt sie gezielt Schwächen in Ihrer Aussprache, und maschinelles Lernen hilft
-Ihnen, Ihren Wortschatz sicher auszubauen.
+Tlum ist eine quelloffene (https://github.com/lyskouski/app-language), plattformübergreifende App zum Sprachenlernen. Mithilfe von Natural Language Processing erkennt sie gezielt Schwächen in Ihrer Aussprache, und maschinelles Lernen hilft Ihnen, Ihren Wortschatz sicher auszubauen.
 
 Funktionen
 

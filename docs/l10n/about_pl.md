@@ -4,9 +4,7 @@ Słowa kluczowe: nauka języków, słownictwo, fiszki, wymowa, słownik, czytani
 
 Krótki opis: Ucz się języków po swojemu: czytaj książki i tłumacz słowa jednym dotknięciem, ćwicz z fiszkami i zadaniami pisemnymi, trenuj wymowę i twórz własne słowniki.
 
-Tlum to otwartoźródłowa, wieloplatformowa aplikacja do nauki języków. Wykorzystuje
-przetwarzanie języka naturalnego, aby wskazać luki w Twojej wymowie, oraz uczenie maszynowe, aby
-wzbogacić Twoje słownictwo.
+Tlum to otwartoźródłowa (https://github.com/lyskouski/app-language), wieloplatformowa aplikacja do nauki języków. Wykorzystuje przetwarzanie języka naturalnego, aby wskazać luki w Twojej wymowie, oraz uczenie maszynowe, aby wzbogacić Twoje słownictwo.
 
 Funkcjonalność
 

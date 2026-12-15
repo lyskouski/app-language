@@ -4,9 +4,7 @@ Cuvinte cheie: învățarea limbilor, vocabular, cartonașe, pronunție, dicțio
 
 Descriere scurtă: Învață limbi în felul tău: citește cărți și tradu cuvinte dintr-o atingere, exersează cu cartonașe și exerciții de scriere, antrenează-ți pronunția și creează-ți propriile dicționare.
 
-Tlum este o aplicație open-source, multiplatformă, pentru învățarea limbilor străine. Folosește
-procesarea limbajului natural pentru a identifica lacunele din pronunția ta și învățarea automată
-pentru a-ți îmbogăți vocabularul.
+Tlum este o aplicație open-source (https://github.com/lyskouski/app-language), multiplatformă, pentru învățarea limbilor străine. Folosește procesarea limbajului natural pentru a identifica lacunele din pronunția ta și învățarea automată pentru a-ți îmbogăți vocabularul.
 
 Funcționalități
 

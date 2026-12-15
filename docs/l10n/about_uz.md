@@ -4,9 +4,7 @@ Kalit soʻzlar: til oʻrganish, soʻz boyligi, kartochkalar, talaffuz, lugʻat, 
 
 Qisqacha tavsif: Tillarni oʻzingizcha oʻrganing: kitob oʻqing va soʻzlarni bir bosishda tarjima qiling, kartochkalar va yozish mashqlari bilan shugʻullaning, talaffuzni charxlang, oʻz lugʻatlaringizni yarating.
 
-Tlum — ochiq kodli, koʻp platformali til oʻrganish ilovasi. U talaffuzingizdagi kamchiliklarni
-aniqlash uchun tabiiy tilni qayta ishlashdan, soʻz boyligingizni oshirish uchun esa mashinali
-oʻqitishdan foydalanadi.
+Tlum — ochiq kodli (https://github.com/lyskouski/app-language), koʻp platformali til oʻrganish ilovasi. U talaffuzingizdagi kamchiliklarni aniqlash uchun tabiiy tilni qayta ishlashdan, soʻz boyligingizni oshirish uchun esa mashinali oʻqitishdan foydalanadi.
 
 Imkoniyatlar
 

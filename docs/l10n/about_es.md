@@ -4,9 +4,7 @@ Palabras clave: aprender idiomas, vocabulario, tarjetas de memoria, pronunciaci�
 
 Descripción breve: Aprende idiomas a tu manera: lee libros y traduce palabras con un toque, practica con tarjetas y ejercicios de escritura, entrena tu pronunciación y crea tus propios diccionarios.
 
-Tlum es una aplicación de código abierto y multiplataforma para aprender idiomas. Utiliza el
-procesamiento del lenguaje natural para detectar con precisión los puntos débiles de tu
-pronunciación y el aprendizaje automático para reforzar tu dominio del vocabulario.
+Tlum es una aplicación de código abierto (https://github.com/lyskouski/app-language) y multiplataforma para aprender idiomas. Utiliza el procesamiento del lenguaje natural para detectar con precisión los puntos débiles de tu pronunciación y el aprendizaje automático para reforzar tu dominio del vocabulario.
 
 Funcionalidades
 

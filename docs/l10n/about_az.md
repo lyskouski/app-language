@@ -4,9 +4,7 @@ Açar sözlər: dil öyrənmə, lüğət ehtiyatı, kartlar, tələffüz, lüğ�
 
 Qısa təsvir: Dilləri öz üsulunuzla öyrənin: kitab oxuyun və sözləri bir toxunuşla tərcümə edin, kartlar və yazı məşqləri ilə çalışın, tələffüzünüzü inkişaf etdirin və öz lüğətlərinizi yaradın.
 
-Tlum açıq mənbəli, çoxplatformalı dil öyrənmə tətbiqidir. O, tələffüzünüzdəki boşluqları dəqiq
-müəyyən etmək üçün təbii dil emalından, lüğət biliyinizi artırmaq üçün isə maşın öyrənməsindən
-istifadə edir.
+Tlum açıq mənbəli (https://github.com/lyskouski/app-language), çoxplatformalı dil öyrənmə tətbiqidir. O, tələffüzünüzdəki boşluqları dəqiq müəyyən etmək üçün təbii dil emalından, lüğət biliyinizi artırmaq üçün isə maşın öyrənməsindən istifadə edir.
 
 Funksionallıq
 

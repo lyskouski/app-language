@@ -4,9 +4,7 @@ Mots-clés : apprentissage des langues, vocabulaire, cartes mémoire, prononciat
 
 Description courte : Apprenez les langues à votre façon : lisez des livres et traduisez les mots d'un geste, entraînez-vous avec des cartes et des exercices d'écriture, travaillez votre prononciation.
 
-Tlum est une application d'apprentissage des langues open source et multiplateforme. Elle
-s'appuie sur le traitement automatique du langage naturel pour repérer précisément les faiblesses de
-votre prononciation, et sur l'apprentissage automatique pour enrichir votre maîtrise du vocabulaire.
+Tlum est une application d'apprentissage des langues open source (https://github.com/lyskouski/app-language) et multiplateforme. Elle s'appuie sur le traitement automatique du langage naturel pour repérer précisément les faiblesses de votre prononciation, et sur l'apprentissage automatique pour enrichir votre maîtrise du vocabulaire.
 
 Fonctionnalités
 

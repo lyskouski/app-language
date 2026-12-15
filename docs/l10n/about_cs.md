@@ -4,9 +4,7 @@ Klíčová slova: výuka jazyků, slovní zásoba, kartičky, výslovnost, slovn
 
 Krátký popis: Učte se jazyky po svém: čtěte knihy a překládejte slova jedním klepnutím, procvičujte s kartičkami a písemnými cvičeními, trénujte výslovnost a tvořte vlastní slovníky.
 
-Tlum je multiplatformní aplikace pro výuku jazyků s otevřeným zdrojovým kódem. Využívá
-zpracování přirozeného jazyka k odhalení nedostatků ve vaší výslovnosti a strojové učení k
-rozšíření vaší slovní zásoby.
+Tlum je multiplatformní aplikace pro výuku jazyků s otevřeným zdrojovým kódem (https://github.com/lyskouski/app-language). Využívá zpracování přirozeného jazyka k odhalení nedostatků ve vaší výslovnosti a strojové učení k rozšíření vaší slovní zásoby.
 
 Funkce
 
