@@ -14,8 +14,7 @@ Tlum एक ओपन-सोर्स (https://github.com/lyskouski/app-language
 - किसी भाषा जोड़ी को उसकी सभी श्रेणियों और शब्दों सहित आयात और निर्यात करें
 - सिस्टम फ़ाइल पिकर से किसी भी फ़ोल्डर की फ़ाइलें खोलें
 - लाइट मोड और डार्क मोड इंटरफ़ेस
-- 26 भाषाओं में इंटरफ़ेस: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
-  JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- 26 भाषाओं में इंटरफ़ेस: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 अभ्यास
 

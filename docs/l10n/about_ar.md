@@ -14,8 +14,7 @@ Tlum تطبيق مفتوح المصدر (https://github.com/lyskouski/app-langua
 - استورد زوج لغات وصدّره مع جميع فئاته وكلماته
 - افتح الملفات من أي مجلد عبر منتقي الملفات في النظام
 - واجهة بالوضع الفاتح والوضع الداكن
-- واجهة بـ 26 لغة: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ, JA, ES,
-  IT, TR, KO, NL, CS, RO, KA, RU, ID
+- واجهة بـ 26 لغة: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 التمارين
 

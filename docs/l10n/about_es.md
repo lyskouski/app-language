@@ -14,8 +14,7 @@ Funcionalidades
 - Importa y exporta un par de idiomas con todas sus categorías y palabras
 - Abre archivos de cualquier carpeta con el selector de archivos del sistema
 - Interfaz en modo claro y modo oscuro
-- Interfaz en 26 idiomas: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
-  JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- Interfaz en 26 idiomas: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Prácticas
 

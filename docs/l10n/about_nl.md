@@ -14,8 +14,7 @@ Functionaliteit
 - Importeer en exporteer een talenpaar met al zijn categorieën en woorden
 - Open bestanden uit elke map via de bestandskiezer van het systeem
 - Interface in lichte en donkere modus
-- Interface in 26 talen: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ, JA,
-  ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- Interface in 26 talen: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Oefeningen
 

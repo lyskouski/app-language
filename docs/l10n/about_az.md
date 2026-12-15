@@ -14,8 +14,7 @@ Funksionallıq
 - Dil cütünü bütün kateqoriyaları və sözləri ilə birlikdə idxal və ixrac edin
 - Sistem fayl seçicisi vasitəsilə istənilən qovluqdan faylları açın
 - İşıqlı və qaranlıq interfeys rejimi
-- 26 dildə interfeys: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ, JA,
-  ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- 26 dildə interfeys: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Təcrübələr
 

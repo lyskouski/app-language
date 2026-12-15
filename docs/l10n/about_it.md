@@ -14,8 +14,7 @@ Funzionalità
 - Importa ed esporta una coppia di lingue con tutte le sue categorie e parole
 - Apri file da qualsiasi cartella tramite il selettore di file di sistema
 - Interfaccia in modalità chiara e modalità scura
-- Interfaccia in 26 lingue: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
-  JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- Interfaccia in 26 lingue: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Esercizi
 

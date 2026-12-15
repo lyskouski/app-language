@@ -14,8 +14,7 @@ Fungsionalitas
 - Impor dan ekspor pasangan bahasa beserta semua kategori dan katanya
 - Buka berkas dari folder mana pun melalui pemilih berkas sistem
 - Antarmuka mode terang dan mode gelap
-- Antarmuka dalam 26 bahasa: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
-  JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- Antarmuka dalam 26 bahasa: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Latihan
 

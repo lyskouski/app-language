@@ -14,8 +14,7 @@ Fonctionnalités
 - Importez et exportez une paire de langues avec toutes ses catégories et tous ses mots
 - Ouvrez des fichiers depuis n'importe quel dossier grâce au sélecteur de fichiers du système
 - Interface en mode clair et en mode sombre
-- Interface disponible en 26 langues : EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ,
-  FA, AR, AZ, JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- Interface disponible en 26 langues : AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Exercices
 

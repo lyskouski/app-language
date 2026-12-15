@@ -14,8 +14,7 @@ Funktionen
 - Ein Sprachpaar mit allen Kategorien und Wörtern importieren und exportieren
 - Dateien aus jedem beliebigen Ordner über die Dateiauswahl des Systems öffnen
 - Hellmodus und Dunkelmodus für die Oberfläche
-- Oberfläche in 26 Sprachen: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
-  JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- Oberfläche in 26 Sprachen: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Übungen
 

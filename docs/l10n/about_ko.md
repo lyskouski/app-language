@@ -14,8 +14,7 @@ Tlum은 오픈 소스(https://github.com/lyskouski/app-language) 크로스 플�
 - 모든 카테고리와 단어를 포함한 언어 쌍 가져오기 및 내보내기
 - 시스템 파일 선택기로 어느 폴더에서나 파일 열기
 - 라이트 모드와 다크 모드 인터페이스
-- 26개 언어 인터페이스: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
-  JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- 26개 언어 인터페이스: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 연습
 

@@ -14,8 +14,7 @@ Funkcjonalność
 - Import i eksport pary językowej wraz ze wszystkimi jej kategoriami i słowami
 - Otwieraj pliki z dowolnego folderu za pomocą systemowego okna wyboru plików
 - Jasny i ciemny tryb interfejsu
-- Interfejs w 26 językach: EN, BE, PL, PT-PT, PT-BR, FR, DE, UK, ZH-CN, ZH-TW, HI, UZ, FA, AR, AZ,
-  JA, ES, IT, TR, KO, NL, CS, RO, KA, RU, ID
+- Interfejs w 26 językach: AR, AZ, BE, CS, DE, EN, ES, FA, FR, HI, ID, IT, JA, KA, KO, NL, PL, PT-BR, PT-PT, RO, RU, TR, UK, UZ, ZH-CN, ZH-TW
 
 Ćwiczenia
 
