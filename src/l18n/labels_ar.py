@@ -148,6 +148,7 @@ labels_ar = {
     "button_play": "تشغيل",
     "button_next": "التالي",
     "button_listen": "استماع",
+    "button_hint": "تلميح",
     "button_flip": "قلب",
     "button_expand": "توسيع",
     "button_edit": "تعديل",

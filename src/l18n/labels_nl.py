@@ -148,6 +148,7 @@ labels_nl = {
     "button_play": "Afspelen",
     "button_next": "Volgende",
     "button_listen": "Luisteren",
+    "button_hint": "Hint",
     "button_flip": "Omdraaien",
     "button_expand": "Uitvouwen",
     "button_edit": "Bewerken",

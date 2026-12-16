@@ -148,6 +148,7 @@ labels_en = {
     "button_play": "Play",
     "button_next": "Next",
     "button_listen": "Listen",
+    "button_hint": "Hint",
     "button_flip": "Flip",
     "button_expand": "Expand",
     "button_edit": "Edit",

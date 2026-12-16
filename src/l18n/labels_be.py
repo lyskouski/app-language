@@ -148,6 +148,7 @@ labels_be = {
     "button_play": "Прайграць",
     "button_next": "Далей",
     "button_listen": "Праслухаць",
+    "button_hint": "Падказка",
     "button_flip": "Павярнуць",
     "button_expand": "Раскрыць",
     "button_edit": "Рэдагаваць",

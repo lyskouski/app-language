@@ -148,6 +148,7 @@ labels_es = {
     "button_play": "Reproducir",
     "button_next": "Siguiente",
     "button_listen": "Escuchar",
+    "button_hint": "Pista",
     "button_flip": "Voltear",
     "button_expand": "Expandir",
     "button_edit": "Editar",

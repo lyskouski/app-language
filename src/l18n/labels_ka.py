@@ -148,6 +148,7 @@ labels_ka = {
     "button_play": "დაკვრა",
     "button_next": "შემდეგი",
     "button_listen": "მოსმენა",
+    "button_hint": "მინიშნება",
     "button_flip": "გადაბრუნება",
     "button_expand": "გაშლა",
     "button_edit": "რედაქტირება",

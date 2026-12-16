@@ -148,6 +148,7 @@ labels_uz = {
     "button_play": "Ijro etish",
     "button_next": "Keyingi",
     "button_listen": "Tinglash",
+    "button_hint": "Ishora",
     "button_flip": "Aylantirish",
     "button_expand": "Yoyish",
     "button_edit": "Tahrirlash",

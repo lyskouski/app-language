@@ -148,6 +148,7 @@ labels_az = {
     "button_play": "Oxut",
     "button_next": "Növbəti",
     "button_listen": "Dinlə",
+    "button_hint": "İpucu",
     "button_flip": "Çevir",
     "button_expand": "Genişləndir",
     "button_edit": "Redaktə et",

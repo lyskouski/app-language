@@ -148,6 +148,7 @@ labels_uk = {
     "button_play": "Відтворити",
     "button_next": "Далі",
     "button_listen": "Слухати",
+    "button_hint": "Підказка",
     "button_flip": "Перевернути",
     "button_expand": "Розкрити",
     "button_edit": "Редагувати",

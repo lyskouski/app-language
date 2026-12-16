@@ -148,6 +148,7 @@ labels_fr = {
     "button_play": "Lecture",
     "button_next": "Suivant",
     "button_listen": "Écouter",
+    "button_hint": "Indice",
     "button_flip": "Retourner",
     "button_expand": "Développer",
     "button_edit": "Modifier",

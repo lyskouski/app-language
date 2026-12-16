@@ -148,6 +148,7 @@ labels_zh_tw = {
     "button_play": "播放",
     "button_next": "下一頁",
     "button_listen": "聆聽",
+    "button_hint": "提示",
     "button_flip": "翻轉",
     "button_expand": "展開",
     "button_edit": "編輯",

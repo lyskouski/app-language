@@ -148,6 +148,7 @@ labels_ko = {
     "button_play": "재생",
     "button_next": "다음",
     "button_listen": "듣기",
+    "button_hint": "힌트",
     "button_flip": "뒤집기",
     "button_expand": "펼치기",
     "button_edit": "편집",

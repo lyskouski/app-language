@@ -148,6 +148,7 @@ labels_ja = {
     "button_play": "再生",
     "button_next": "次へ",
     "button_listen": "聞く",
+    "button_hint": "ヒント",
     "button_flip": "裏返す",
     "button_expand": "展開",
     "button_edit": "編集",

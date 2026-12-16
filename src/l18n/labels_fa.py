@@ -148,6 +148,7 @@ labels_fa = {
     "button_play": "پخش",
     "button_next": "بعدی",
     "button_listen": "گوش دادن",
+    "button_hint": "راهنما",
     "button_flip": "برگرداندن",
     "button_expand": "گسترش",
     "button_edit": "ویرایش",

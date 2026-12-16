@@ -148,6 +148,7 @@ labels_tr = {
     "button_play": "Oynat",
     "button_next": "Sonraki",
     "button_listen": "Dinle",
+    "button_hint": "İpucu",
     "button_flip": "Çevir",
     "button_expand": "Genişlet",
     "button_edit": "Düzenle",

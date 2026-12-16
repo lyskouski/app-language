@@ -148,6 +148,7 @@ labels_pl = {
     "button_play": "Odtwórz",
     "button_next": "Dalej",
     "button_listen": "Posłuchaj",
+    "button_hint": "Podpowiedź",
     "button_flip": "Odwróć",
     "button_expand": "Rozwiń",
     "button_edit": "Edytuj",

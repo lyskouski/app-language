@@ -148,6 +148,7 @@ labels_it = {
     "button_play": "Riproduci",
     "button_next": "Successivo",
     "button_listen": "Ascolta",
+    "button_hint": "Suggerimento",
     "button_flip": "Gira",
     "button_expand": "Espandi",
     "button_edit": "Modifica",

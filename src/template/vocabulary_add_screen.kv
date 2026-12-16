@@ -53,14 +53,24 @@
                             size_hint_x: None
                             width: self.texture_size[0]
                             color: app.theme_color('md3_primary', app.theme_version)
-                    TextInput:
-                        id: origin_input
-                        text: root.origin_text
-                        multiline: False
+                    BoxLayout:
                         size_hint_y: None
                         height: app.theme.md3_textinput_height
-                        font_size: sp(18)
-                        on_text: root.origin_text = self.text
+                        spacing: dp(8)
+                        TextInput:
+                            id: origin_input
+                            text: root.origin_text
+                            multiline: False
+                            font_size: sp(18)
+                            on_text: root.origin_text = self.text
+                        # Hint: translation of the other field into this field's language
+                        Button:
+                            markup: True
+                            text: app.icon_label(0xF05CA, app._("button_hint", app.locale), app.is_portrait)
+                            size_hint_x: None
+                            width: app.theme.md3_textinput_height if app.is_portrait else self.texture_size[0] + dp(24)
+                            disabled: root.is_translating or not root.translation_text or not root.translation_text.strip()
+                            on_release: root.request_hint("origin")
 
                 # Translation (target language word) - REQUIRED
                 BoxLayout:
@@ -85,14 +95,24 @@
                             size_hint_x: None
                             width: self.texture_size[0]
                             color: app.theme_color('md3_primary', app.theme_version)
-                    TextInput:
-                        id: translation_input
-                        text: root.translation_text
-                        multiline: False
+                    BoxLayout:
                         size_hint_y: None
                         height: app.theme.md3_textinput_height
-                        font_size: sp(18)
-                        on_text: root.translation_text = self.text
+                        spacing: dp(8)
+                        TextInput:
+                            id: translation_input
+                            text: root.translation_text
+                            multiline: False
+                            font_size: sp(18)
+                            on_text: root.translation_text = self.text
+                        # Hint: translation of the other field into this field's language
+                        Button:
+                            markup: True
+                            text: app.icon_label(0xF05CA, app._("button_hint", app.locale), app.is_portrait)
+                            size_hint_x: None
+                            width: app.theme.md3_textinput_height if app.is_portrait else self.texture_size[0] + dp(24)
+                            disabled: root.is_translating or not root.origin_text or not root.origin_text.strip()
+                            on_release: root.request_hint("translation")
 
                 # Category - Pre-filled (read-only)
                 BoxLayout:

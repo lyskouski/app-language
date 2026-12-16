@@ -2,9 +2,16 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import logging
+import threading
 
 from kivy.app import App
-from kivy.properties import ListProperty, ObjectProperty, StringProperty
+from kivy.clock import Clock
+from kivy.properties import (
+    BooleanProperty,
+    ListProperty,
+    ObjectProperty,
+    StringProperty,
+)
 from kivy.uix.screenmanager import Screen
 
 from domain.entities.vocabulary_item import VocabularyItem
@@ -29,6 +36,8 @@ class VocabularyAddScreen(Screen):
     edit_item = ObjectProperty(None, allownone=True)
     # Screen to open after save / cancel
     return_screen = StringProperty('main_screen')
+    # A hint (translation of the other field) is being requested
+    is_translating = BooleanProperty(False)
 
     categories = ListProperty(['dictionary', 'verbs', 'numbers', 'articulation'])
 
@@ -36,6 +45,8 @@ class VocabularyAddScreen(Screen):
         super().__init__(**kwargs)
         # Called with (old_item, new_item) after an edited item is saved
         self._on_saved = None
+        # Sequence of hint requests: a stale answer (form cleared or newer request) is dropped
+        self._hint_seq = 0
 
     def _get_app(self):
         return App.get_running_app()
@@ -80,7 +91,70 @@ class VocabularyAddScreen(Screen):
         self.image_path_text = ''
         self.difficulty_text = '0'
         self.status_text = ''
+        self._cancel_hint()
         # Don't clear category_text or category_id - they're pre-filled
+
+    # ===== Hints (translation of the other field) =====
+
+    def _cancel_hint(self):
+        self._hint_seq += 1
+        self.is_translating = False
+
+    def request_hint(self, target: str):
+        """
+        Fill a field with the translation of the other one, as the Reader does for a selected word.
+
+        The origin field is written in `locale_from` and the translation field in `locale_to`
+        (see the field captions), so a hint for 'translation' translates the origin text
+        from `locale_from` into `locale_to`, and a hint for 'origin' the other way round.
+        """
+        app = self._get_app()
+        if not app.locale_from or not app.locale_to:
+            self.status_text = app._('error_language_pair_not_selected', app.locale)
+            return
+
+        if target == 'translation':
+            text, source, dest = self.origin_text, app.locale_from, app.locale_to
+        elif target == 'origin':
+            text, source, dest = self.translation_text, app.locale_to, app.locale_from
+        else:
+            return
+
+        text = ' '.join((text or '').split())
+        if not text:
+            return
+
+        self._hint_seq += 1
+        seq = self._hint_seq
+        self.is_translating = True
+        self.status_text = app._('reading_translating', app.locale)
+        translator = app.container.translator()
+
+        def worker():
+            try:
+                result, error = translator.translate(text, source, dest), None
+            except Exception as e:
+                result, error = '', e
+            Clock.schedule_once(lambda dt: self._on_hint(seq, target, result, error), 0)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_hint(self, seq: int, target: str, translation: str, error):
+        if seq != self._hint_seq:
+            return  # the form was cleared or a newer hint was requested
+        app = self._get_app()
+        self.is_translating = False
+        if error:
+            self.status_text = app.error_text(error)
+            logger.info(f"Hint translation failed: {error}")
+            return
+
+        self.status_text = ''
+        translation = (translation or '').strip()
+        if target == 'translation':
+            self.translation_text = translation
+        else:
+            self.origin_text = translation
 
     def save_vocabulary_item(self):
         """

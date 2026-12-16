@@ -148,6 +148,7 @@ labels_pt_br = {
     "button_play": "Reproduzir",
     "button_next": "Próximo",
     "button_listen": "Ouvir",
+    "button_hint": "Dica",
     "button_flip": "Virar",
     "button_expand": "Expandir",
     "button_edit": "Editar",

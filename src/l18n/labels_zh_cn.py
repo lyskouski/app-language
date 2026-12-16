@@ -148,6 +148,7 @@ labels_zh_cn = {
     "button_play": "播放",
     "button_next": "下一页",
     "button_listen": "收听",
+    "button_hint": "提示",
     "button_flip": "翻转",
     "button_expand": "展开",
     "button_edit": "编辑",

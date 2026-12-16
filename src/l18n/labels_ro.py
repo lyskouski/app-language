@@ -148,6 +148,7 @@ labels_ro = {
     "button_play": "Redă",
     "button_next": "Înainte",
     "button_listen": "Ascultă",
+    "button_hint": "Indiciu",
     "button_flip": "Întoarce",
     "button_expand": "Extinde",
     "button_edit": "Editează",

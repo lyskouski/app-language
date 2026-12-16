@@ -148,6 +148,7 @@ labels_cs = {
     "button_play": "Přehrát",
     "button_next": "Další",
     "button_listen": "Poslechnout",
+    "button_hint": "Nápověda",
     "button_flip": "Otočit",
     "button_expand": "Rozbalit",
     "button_edit": "Upravit",

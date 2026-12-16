@@ -148,6 +148,7 @@ labels_hi = {
     "button_play": "चलाएँ",
     "button_next": "अगला",
     "button_listen": "सुनें",
+    "button_hint": "संकेत",
     "button_flip": "पलटें",
     "button_expand": "विस्तृत करें",
     "button_edit": "संपादित करें",

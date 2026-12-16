@@ -148,6 +148,7 @@ labels_id = {
     "button_play": "Putar",
     "button_next": "Berikutnya",
     "button_listen": "Dengarkan",
+    "button_hint": "Petunjuk",
     "button_flip": "Balik",
     "button_expand": "Bentangkan",
     "button_edit": "Edit",

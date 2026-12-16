@@ -148,6 +148,7 @@ labels_ru = {
     "button_play": "Играть",
     "button_next": "Далее",
     "button_listen": "Слушать",
+    "button_hint": "Подсказка",
     "button_flip": "Перевернуть",
     "button_expand": "Раскрыть",
     "button_edit": "Редактировать",
