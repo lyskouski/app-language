@@ -3,6 +3,7 @@ labels_ar = {
     "vocab_sound_label": "مسار الملف الصوتي (اختياري)",
     "vocab_origin_label": "الأصل (اللغة المصدر) *",
     "vocab_image_label": "مسار ملف الصورة (اختياري)",
+    "vocab_edit_title": "تعديل الكلمة",
     "vocab_difficulty_label": "مستوى الصعوبة (0-10)",
     "vocab_category_label": "الفئة (تُملأ تلقائيًا)",
     "vocab_add_title": "إضافة مفردة جديدة",

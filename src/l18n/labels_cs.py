@@ -3,6 +3,7 @@ labels_cs = {
     "vocab_sound_label": "Cesta ke zvukovému souboru (volitelné)",
     "vocab_origin_label": "Originál (zdrojový jazyk) *",
     "vocab_image_label": "Cesta k obrázku (volitelné)",
+    "vocab_edit_title": "Upravit slovo",
     "vocab_difficulty_label": "Úroveň obtížnosti (0-10)",
     "vocab_category_label": "Kategorie (vyplní se automaticky)",
     "vocab_add_title": "Přidat novou položku slovníku",

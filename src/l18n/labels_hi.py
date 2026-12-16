@@ -3,6 +3,7 @@ labels_hi = {
     "vocab_sound_label": "ध्वनि फ़ाइल पथ (वैकल्पिक)",
     "vocab_origin_label": "मूल (स्रोत भाषा) *",
     "vocab_image_label": "छवि फ़ाइल पथ (वैकल्पिक)",
+    "vocab_edit_title": "शब्द संपादित करें",
     "vocab_difficulty_label": "कठिनाई स्तर (0-10)",
     "vocab_category_label": "श्रेणी (स्वतः भरी गई)",
     "vocab_add_title": "नया शब्दावली आइटम जोड़ें",

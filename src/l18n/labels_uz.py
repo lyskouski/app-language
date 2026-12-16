@@ -3,6 +3,7 @@ labels_uz = {
     "vocab_sound_label": "Audio fayl yoʻli (ixtiyoriy)",
     "vocab_origin_label": "Asl matn (manba til) *",
     "vocab_image_label": "Rasm fayli yoʻli (ixtiyoriy)",
+    "vocab_edit_title": "Soʻzni tahrirlash",
     "vocab_difficulty_label": "Qiyinlik darajasi (0-10)",
     "vocab_category_label": "Kategoriya (avtomatik toʻldiriladi)",
     "vocab_add_title": "Yangi lugʻat elementini qoʻshish",

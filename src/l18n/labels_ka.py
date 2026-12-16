@@ -3,6 +3,7 @@ labels_ka = {
     "vocab_sound_label": "აუდიოფაილის გზა (არასავალდებულო)",
     "vocab_origin_label": "წყარო (საწყისი ენა) *",
     "vocab_image_label": "სურათის ფაილის გზა (არასავალდებულო)",
+    "vocab_edit_title": "სიტყვის რედაქტირება",
     "vocab_difficulty_label": "სირთულის დონე (0-10)",
     "vocab_category_label": "კატეგორია (ავტომატურად შევსებული)",
     "vocab_add_title": "ახალი სიტყვის დამატება",

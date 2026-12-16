@@ -3,6 +3,7 @@ labels_id = {
     "vocab_sound_label": "Path File Suara (Opsional)",
     "vocab_origin_label": "Asal (Bahasa Sumber) *",
     "vocab_image_label": "Path File Gambar (Opsional)",
+    "vocab_edit_title": "Edit kata",
     "vocab_difficulty_label": "Tingkat Kesulitan (0-10)",
     "vocab_category_label": "Kategori (Terisi Otomatis)",
     "vocab_add_title": "Tambah Kosakata Baru",

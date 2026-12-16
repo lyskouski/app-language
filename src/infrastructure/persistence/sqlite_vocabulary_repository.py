@@ -180,6 +180,76 @@ class SQLiteVocabularyRepository(IVocabularyRepository):
             logger.error(f"Failed saving vocabulary: {e}")
             raise
 
+    def update_vocabulary_item(
+        self,
+        locale_from: str,
+        locale_to: str,
+        old_item: VocabularyItem,
+        new_item: VocabularyItem,
+    ) -> int:
+        """Replace the stored item matching old_item with new_item; return number of updated rows (0 or 1)."""
+        try:
+            with self._db.transaction() as conn:
+                category_condition = "category IS NULL" if old_item.category is None else "category = ?"
+                params = [locale_from, locale_to, old_item.origin, old_item.translation]
+                if old_item.category is not None:
+                    params.append(old_item.category)
+
+                row = conn.execute(
+                    f"""SELECT id, language_pair_id FROM vocabulary_items
+                        WHERE language_pair_id = (
+                                SELECT id FROM language_pairs WHERE locale_from = ? AND locale_to = ?
+                              )
+                          AND origin = ? AND translation = ? AND {category_condition}
+                        ORDER BY id LIMIT 1""",
+                    tuple(params)
+                ).fetchone()
+                if row is None:
+                    return 0
+
+                item_id, language_pair_id = row[0], row[1]
+
+                # The new word must not collide with another word of the same category
+                if new_item.category is None:
+                    existing = conn.execute(
+                        """SELECT id FROM vocabulary_items
+                           WHERE language_pair_id = ? AND id != ?
+                             AND category IS NULL
+                             AND lower(trim(origin)) = lower(?)""",
+                        (language_pair_id, item_id, new_item.origin.strip())
+                    ).fetchone()
+                else:
+                    existing = conn.execute(
+                        """SELECT id FROM vocabulary_items
+                           WHERE language_pair_id = ? AND id != ?
+                             AND lower(trim(category)) = lower(?)
+                             AND lower(trim(origin)) = lower(?)""",
+                        (language_pair_id, item_id, new_item.category.strip(), new_item.origin.strip())
+                    ).fetchone()
+
+                if existing is not None:
+                    raise LocalizedError(
+                        'error_word_exists', category=new_item.category or '', word=new_item.origin
+                    )
+
+                cursor = conn.execute(
+                    """UPDATE vocabulary_items
+                       SET origin = ?, translation = ?, sound_path = ?, image_path = ?, category = ?
+                       WHERE id = ?""",
+                    (
+                        new_item.origin,
+                        new_item.translation,
+                        new_item.sound,
+                        new_item.image,
+                        new_item.category,
+                        item_id,
+                    )
+                )
+                return cursor.rowcount
+        except Exception as e:
+            logger.error(f"Failed updating vocabulary item: {e}")
+            raise
+
     def delete_vocabulary_item(
         self,
         locale_from: str,

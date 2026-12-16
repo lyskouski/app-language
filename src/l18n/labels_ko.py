@@ -3,6 +3,7 @@ labels_ko = {
     "vocab_sound_label": "오디오 파일 경로 (선택 사항)",
     "vocab_origin_label": "원문 (원본 언어) *",
     "vocab_image_label": "이미지 파일 경로 (선택 사항)",
+    "vocab_edit_title": "단어 편집",
     "vocab_difficulty_label": "난이도 (0-10)",
     "vocab_category_label": "카테고리 (자동 입력)",
     "vocab_add_title": "새 어휘 추가",

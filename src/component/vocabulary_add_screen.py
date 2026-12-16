@@ -4,7 +4,7 @@
 import logging
 
 from kivy.app import App
-from kivy.properties import ListProperty, StringProperty
+from kivy.properties import ListProperty, ObjectProperty, StringProperty
 from kivy.uix.screenmanager import Screen
 
 from domain.entities.vocabulary_item import VocabularyItem
@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 class VocabularyAddScreen(Screen):
     """
-    Screen for adding new vocabulary items to the database.
+    Screen for adding a new vocabulary item to the database, or editing an existing one.
     Follows Clean Architecture principles with dependency injection.
     """
     origin_text = StringProperty('')
@@ -25,14 +25,52 @@ class VocabularyAddScreen(Screen):
     category_id = StringProperty('')  # Category ID for database
     difficulty_text = StringProperty('0')
     status_text = StringProperty('')
+    # Item being edited (edit mode), None when adding a new item
+    edit_item = ObjectProperty(None, allownone=True)
+    # Screen to open after save / cancel
+    return_screen = StringProperty('main_screen')
 
     categories = ListProperty(['dictionary', 'verbs', 'numbers', 'articulation'])
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        # Called with (old_item, new_item) after an edited item is saved
+        self._on_saved = None
 
     def _get_app(self):
         return App.get_running_app()
+
+    def open_for_add(self, category_text, category_id, return_screen='main_screen'):
+        """Prepare an empty form for adding a new item to the given category."""
+        self.edit_item = None
+        self._on_saved = None
+        self.clear_form()
+        self.category_text = category_text or ''
+        self.category_id = str(category_id or '')
+        self.return_screen = return_screen
+
+    def open_for_edit(self, item: VocabularyItem, return_screen='main_screen', on_saved=None):
+        """Prepare the form pre-filled with an existing item to edit it."""
+        self.clear_form()
+        self.edit_item = item
+        self._on_saved = on_saved
+        self.return_screen = return_screen
+        # The form fields are swapped against the entity, the same way as on save
+        self.origin_text = item.translation or ''
+        self.translation_text = item.origin or ''
+        self.sound_path_text = item.sound or ''
+        self.image_path_text = item.image or ''
+        self.category_text = item.category or ''
+        self.category_id = ''
+
+    def _close(self):
+        app = self._get_app()
+        target = self.return_screen or 'main_screen'
+        self.clear_form()
+        self.edit_item = None
+        self._on_saved = None
+        self.return_screen = 'main_screen'
+        app.next_screen(target)
 
     def clear_form(self):
         """Clear all form fields except category (which is pre-filled)."""
@@ -46,7 +84,7 @@ class VocabularyAddScreen(Screen):
 
     def save_vocabulary_item(self):
         """
-        Save a new vocabulary item to the database.
+        Save the vocabulary item to the database: add a new one, or update the edited one.
         Uses dependency injection to get repository from container.
         """
         app = self._get_app()
@@ -73,18 +111,22 @@ class VocabularyAddScreen(Screen):
                 category=self.category_text.strip() if self.category_text else None
             )
 
-            # Save to database
-            vocab_repo.save_vocabulary_items(
-                app.locale_from,
-                app.locale_to,
-                [new_item],
-                replace=False  # Append, don't replace existing items
-            )
+            if self.edit_item is not None:
+                old_item = self.edit_item
+                vocab_repo.update_vocabulary_item(app.locale_from, app.locale_to, old_item, new_item)
+                if self._on_saved:
+                    self._on_saved(old_item, new_item)
+            else:
+                vocab_repo.save_vocabulary_items(
+                    app.locale_from,
+                    app.locale_to,
+                    [new_item],
+                    replace=False  # Append, don't replace existing items
+                )
             self.status_text = ''
 
-            # Clear form and return to main screen
-            self.clear_form()
-            app.next_screen('main_screen')
+            # Clear form and return to the previous screen
+            self._close()
 
         except ValueError as e:
             self.status_text = app.error_text(e)
@@ -94,7 +136,5 @@ class VocabularyAddScreen(Screen):
             logger.error(f"Failed adding vocabulary item: {e}")
 
     def cancel(self):
-        """Cancel and return to main screen."""
-        app = self._get_app()
-        self.clear_form()
-        app.next_screen('main_screen')
+        """Cancel and return to the previous screen."""
+        self._close()

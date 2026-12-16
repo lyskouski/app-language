@@ -3,6 +3,7 @@ labels_uk = {
     "vocab_sound_label": "Шлях до аудіо файлу (Необов'язково)",
     "vocab_origin_label": "Оригінал (Мова джерела) *",
     "vocab_image_label": "Шлях до зображення (Необов'язково)",
+    "vocab_edit_title": "Редагувати слово",
     "vocab_difficulty_label": "Рівень складності (0-10)",
     "vocab_category_label": "Категорія (Авто-заповнення)",
     "vocab_add_title": "Додати нове слово",

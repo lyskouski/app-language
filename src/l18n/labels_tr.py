@@ -3,6 +3,7 @@ labels_tr = {
     "vocab_sound_label": "Ses Dosyası Yolu (İsteğe Bağlı)",
     "vocab_origin_label": "Asıl (Kaynak Dil) *",
     "vocab_image_label": "Görsel Dosyası Yolu (İsteğe Bağlı)",
+    "vocab_edit_title": "Kelimeyi düzenle",
     "vocab_difficulty_label": "Zorluk Seviyesi (0-10)",
     "vocab_category_label": "Kategori (Otomatik Doldurulur)",
     "vocab_add_title": "Yeni Kelime Ekle",

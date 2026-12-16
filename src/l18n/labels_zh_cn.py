@@ -3,6 +3,7 @@ labels_zh_cn = {
     "vocab_sound_label": "音频文件路径 (可选)",
     "vocab_origin_label": "原文 (源语言) *",
     "vocab_image_label": "图片文件路径 (可选)",
+    "vocab_edit_title": "编辑词汇",
     "vocab_difficulty_label": "难度等级 (0-10)",
     "vocab_category_label": "分类 (自动填写)",
     "vocab_add_title": "添加新词汇",

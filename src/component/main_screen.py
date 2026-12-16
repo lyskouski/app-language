@@ -188,8 +188,7 @@ class RootWidget(BoxLayout):
             if not add_screen:
                 return
 
-            add_screen.category_text = info.category_name
-            add_screen.category_id = info.category_id
+            add_screen.open_for_add(info.category_name, info.category_id)
 
             # Navigate to add screen
             app.next_screen('vocabulary_add_screen')

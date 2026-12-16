@@ -22,6 +22,12 @@ class IVocabularyRepository(ABC):
         """Save items of a language pair: replace its whole vocabulary or append to it."""
 
     @abstractmethod
+    def update_vocabulary_item(
+        self, locale_from: str, locale_to: str, old_item: VocabularyItem, new_item: VocabularyItem
+    ) -> int:
+        """Replace the stored item matching old_item with new_item and return the number updated."""
+
+    @abstractmethod
     def delete_vocabulary_item(
         self,
         locale_from: str,

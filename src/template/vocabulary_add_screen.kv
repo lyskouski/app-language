@@ -15,7 +15,7 @@
             size_hint_y: None
             height: dp(50)
             Label:
-                text: app._("vocab_add_title", app.locale)
+                text: app._("vocab_edit_title" if root.edit_item else "vocab_add_title", app.locale)
                 font_size: sp(20)
                 bold: True
 

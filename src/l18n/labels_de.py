@@ -3,6 +3,7 @@ labels_de = {
     "vocab_sound_label": "Audiodateipfad (Optional)",
     "vocab_origin_label": "Ursprung (Ausgangssprache) *",
     "vocab_image_label": "Bilddateipfad (Optional)",
+    "vocab_edit_title": "Wort bearbeiten",
     "vocab_difficulty_label": "Schwierigkeitsgrad (0-10)",
     "vocab_category_label": "Kategorie (Automatisch ausgefüllt)",
     "vocab_add_title": "Neues Vokabular hinzufügen",

@@ -3,6 +3,7 @@ labels_ro = {
     "vocab_sound_label": "Calea fișierului audio (opțional)",
     "vocab_origin_label": "Original (limba sursă) *",
     "vocab_image_label": "Calea fișierului imagine (opțional)",
+    "vocab_edit_title": "Editează cuvântul",
     "vocab_difficulty_label": "Nivel de dificultate (0-10)",
     "vocab_category_label": "Categorie (completată automat)",
     "vocab_add_title": "Adaugă un element nou în vocabular",

@@ -3,6 +3,7 @@ labels_be = {
     "vocab_sound_label": "Шлях да аўдыё файла (Неабавязкова)",
     "vocab_origin_label": "Арыгінал (Зыходная мова) *",
     "vocab_image_label": "Шлях да выявы (Неабавязкова)",
+    "vocab_edit_title": "Рэдагаваць слова",
     "vocab_difficulty_label": "Узровень складанасці (0-10)",
     "vocab_category_label": "Катэгорыя (Аўта-запаўненне)",
     "vocab_add_title": "Дадаць новае слова",

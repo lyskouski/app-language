@@ -3,6 +3,7 @@ labels_ja = {
     "vocab_sound_label": "音声ファイルのパス (任意)",
     "vocab_origin_label": "原語 (元の言語) *",
     "vocab_image_label": "画像ファイルのパス (任意)",
+    "vocab_edit_title": "単語を編集",
     "vocab_difficulty_label": "難易度 (0-10)",
     "vocab_category_label": "カテゴリ (自動入力)",
     "vocab_add_title": "新しい単語を追加",

@@ -3,6 +3,7 @@ labels_nl = {
     "vocab_sound_label": "Pad naar geluidsbestand (Optioneel)",
     "vocab_origin_label": "Origineel (Brontaal) *",
     "vocab_image_label": "Pad naar afbeeldingsbestand (Optioneel)",
+    "vocab_edit_title": "Woord bewerken",
     "vocab_difficulty_label": "Moeilijkheidsgraad (0-10)",
     "vocab_category_label": "Categorie (Automatisch ingevuld)",
     "vocab_add_title": "Nieuw woord toevoegen",

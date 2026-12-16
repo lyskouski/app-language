@@ -118,5 +118,58 @@ class TestSQLiteVocabularyRepository:
             )
 
 
+    def test_update_vocabulary_item(self, repository):
+        """Test editing an item replaces its fields in place, keeping its position."""
+        old_item = VocabularyItem("cat", "gato", category="Animals")
+        repository.save_vocabulary_items("EN", "ES", [
+            old_item,
+            VocabularyItem("dog", "perro", category="Animals"),
+        ])
+
+        new_item = VocabularyItem("kitten", "gatito", "kitten.mp3", "kitten.png", category="Animals")
+        updated = repository.update_vocabulary_item("EN", "ES", old_item, new_item)
+
+        assert updated == 1
+        assert repository.load_by_language_pair("EN", "ES") == [
+            new_item,
+            VocabularyItem("dog", "perro", category="Animals"),
+        ]
+
+    def test_update_vocabulary_item_keeps_same_origin(self, repository):
+        """Test editing only the translation of an item does not trip the duplicate check."""
+        old_item = VocabularyItem("cat", "gato", category="Animals")
+        repository.save_vocabulary_items("EN", "ES", [old_item])
+
+        new_item = VocabularyItem("Cat", "gata", category="Animals")
+        assert repository.update_vocabulary_item("EN", "ES", old_item, new_item) == 1
+        assert repository.load_by_language_pair("EN", "ES") == [new_item]
+
+    def test_update_vocabulary_item_rejects_duplicate_word(self, repository):
+        """Test renaming an item to another word of the same category is rejected."""
+        old_item = VocabularyItem("cat", "gato", category="Animals")
+        repository.save_vocabulary_items("EN", "ES", [
+            old_item,
+            VocabularyItem("dog", "perro", category="Animals"),
+        ])
+
+        with pytest.raises(ValueError, match="Word already exists"):
+            repository.update_vocabulary_item(
+                "EN", "ES", old_item, VocabularyItem(" Dog ", "gato", category="Animals")
+            )
+
+        assert repository.load_by_language_pair("EN", "ES")[0] == old_item
+
+    def test_update_missing_vocabulary_item(self, repository):
+        """Test editing an item that is no longer stored updates nothing."""
+        repository.save_vocabulary_items("EN", "ES", [VocabularyItem("cat", "gato")])
+
+        updated = repository.update_vocabulary_item(
+            "EN", "ES", VocabularyItem("bird", "pajaro"), VocabularyItem("owl", "buho")
+        )
+
+        assert updated == 0
+        assert repository.load_by_language_pair("EN", "ES") == [VocabularyItem("cat", "gato")]
+
+
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])

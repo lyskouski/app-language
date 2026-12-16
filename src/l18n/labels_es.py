@@ -3,6 +3,7 @@ labels_es = {
     "vocab_sound_label": "Ruta del archivo de sonido (Opcional)",
     "vocab_origin_label": "Original (Idioma de origen) *",
     "vocab_image_label": "Ruta del archivo de imagen (Opcional)",
+    "vocab_edit_title": "Editar palabra",
     "vocab_difficulty_label": "Nivel de dificultad (0-10)",
     "vocab_category_label": "Categoría (Rellenada automáticamente)",
     "vocab_add_title": "Añadir nuevo vocabulario",

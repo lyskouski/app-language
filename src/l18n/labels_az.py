@@ -3,6 +3,7 @@ labels_az = {
     "vocab_sound_label": "Səs faylının yolu (istəyə bağlı)",
     "vocab_origin_label": "Orijinal (mənbə dil) *",
     "vocab_image_label": "Şəkil faylının yolu (istəyə bağlı)",
+    "vocab_edit_title": "Sözü redaktə et",
     "vocab_difficulty_label": "Çətinlik səviyyəsi (0-10)",
     "vocab_category_label": "Kateqoriya (avtomatik doldurulur)",
     "vocab_add_title": "Yeni lüğət elementi əlavə et",

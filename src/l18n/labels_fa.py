@@ -3,6 +3,7 @@ labels_fa = {
     "vocab_sound_label": "مسیر فایل صوتی (اختیاری)",
     "vocab_origin_label": "اصل (زبان مبدأ) *",
     "vocab_image_label": "مسیر فایل تصویر (اختیاری)",
+    "vocab_edit_title": "ویرایش واژه",
     "vocab_difficulty_label": "سطح دشواری (0-10)",
     "vocab_category_label": "دسته (پر شده خودکار)",
     "vocab_add_title": "افزودن واژه جدید",

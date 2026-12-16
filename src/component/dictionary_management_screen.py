@@ -103,6 +103,11 @@ class DictionaryManagementScreen(Screen):
         """Reload data when screen becomes visible."""
         if hasattr(self, 'ids') and 'management_widget' in self.ids:
             widget = self.ids.management_widget
+            if widget.keep_state_on_enter:
+                # Back from editing an item: the list is already updated, keep the selection in progress
+                widget.keep_state_on_enter = False
+                Clock.schedule_once(lambda dt: widget.populate_rv(), 0)
+                return
             widget.load_vocabulary_items()
             Clock.schedule_once(lambda dt: widget.populate_rv(), 0.1)
 
@@ -110,6 +115,7 @@ class DictionaryManagementScreen(Screen):
 class DictionaryManagementWidget(BoxLayout):
     data = ListProperty([])  # Display rows, one per item of `_items` (same order)
     selected_indices = ListProperty([])  # Track selected indices, not item_ids
+    keep_state_on_enter = BooleanProperty(False)  # Skip the reload once (returning from the edit screen)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -300,6 +306,53 @@ class DictionaryManagementWidget(BoxLayout):
             self.populate_rv()
         except Exception as e:
             logger.exception(f"delete_item failed: {e}")
+
+    def _replace_item_in_store(self, old_item: VocabularyItem, new_item: VocabularyItem):
+        app = self._get_app()
+        if not app or not getattr(app, 'store', None):
+            return
+
+        app.store = [
+            new_item if (
+                getattr(item, 'origin', None) == old_item.origin and
+                getattr(item, 'translation', None) == old_item.translation and
+                getattr(item, 'category', None) == old_item.category
+            ) else item
+            for item in app.store
+        ]
+
+    def _on_item_edited(self, item_index, old_item: VocabularyItem, new_item: VocabularyItem):
+        """Update the list and the study set in place after the edit screen saved the item."""
+        if 0 <= item_index < len(self._items) and self._items[item_index] == old_item:
+            self._items[item_index] = new_item
+            self.data[item_index] = self._build_data_rows([new_item])[0] | {
+                'item_id': str(item_index),
+                'item_index': item_index,
+            }
+        self._replace_item_in_store(old_item, new_item)
+
+    def edit_item(self, item_id):
+        """Open the vocabulary form pre-filled with the item to edit it."""
+        try:
+            item_index = int(item_id)
+            if item_index < 0 or item_index >= len(self._items):
+                return
+
+            app = self._get_app()
+            if 'vocabulary_add_screen' not in app.root.screen_names:
+                return
+
+            edit_screen = app.root.get_screen('vocabulary_add_screen')
+            edit_screen.open_for_edit(
+                self._items[item_index],
+                return_screen='dictionary_management_screen',
+                on_saved=lambda old, new: self._on_item_edited(item_index, old, new),
+            )
+            # Saved or cancelled, the list stays current: keep the selection in progress on return
+            self.keep_state_on_enter = True
+            app.next_screen('vocabulary_add_screen')
+        except Exception as e:
+            logger.exception(f"edit_item failed: {e}")
 
     def confirm_delete_item(self, item_id):
         item_id = str(item_id)

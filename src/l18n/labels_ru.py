@@ -3,6 +3,7 @@ labels_ru = {
     "vocab_sound_label": "Путь к аудио файлу (Необязательно)",
     "vocab_origin_label": "Оригинал (Исходный язык) *",
     "vocab_image_label": "Путь к изображению (Необязательно)",
+    "vocab_edit_title": "Редактировать слово",
     "vocab_difficulty_label": "Уровень сложности (0-10)",
     "vocab_category_label": "Категория (Авто-заполнение)",
     "vocab_add_title": "Добавить новое слово",

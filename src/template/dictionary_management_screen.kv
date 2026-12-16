@@ -67,6 +67,14 @@
             root._button_clicked = True
             root.management_widget.confirm_delete_item(root.item_id)
 
+    Button:
+        text: app._("button_edit", app.locale)
+        size_hint_x: None
+        width: dp(88)
+        on_release:
+            root._button_clicked = True
+            root.management_widget.edit_item(root.item_id)
+
     BoxLayout:
         orientation: "vertical"
         spacing: dp(3)
