@@ -8,12 +8,61 @@ from kivy.app import App
 from kivy.clock import Clock
 from kivy.properties import BooleanProperty, NumericProperty, StringProperty
 from kivy.uix.screenmanager import Screen
+from kivy.uix.textinput import TextInput
 
 logger = logging.getLogger(__name__)
 
 
 # Longer selections are not sent for translation (and are not dictionary material)
 MAX_PHRASE_LENGTH = 300
+
+
+class ReaderTextInput(TextInput):
+    """
+    Read-only text of the reader that scrolls and selects without keyboard focus.
+
+    On mobile (Kivy `desktop` config off) a read-only TextInput is not focusable, so that tapping it
+    does not open the soft keyboard; but TextInput then drops every touch move and release, which
+    leaves no swipe scrolling and no drag selection. Unfocused, this widget handles them itself:
+    a quick swipe scrolls (`scroll_from_swipe`), a press held past `scroll_timeout` and dragged
+    selects a phrase, a double tap still selects a word. Focused (desktop), TextInput handles all.
+    """
+
+    def on_touch_move(self, touch):
+        if touch.grab_current is not self:
+            return False
+        if self.focus:
+            return super().on_touch_move(touch)
+
+        if self.scroll_from_swipe:
+            self.scroll_text_from_swipe(touch)
+
+        if not self._have_scrolled and self._selection_touch is touch:
+            self.cursor = self.get_cursor_from_xy(touch.x, touch.y)
+            self._selection_to = self.cursor_index()
+            self._update_selection()
+        return True
+
+    def on_touch_up(self, touch):
+        if touch.grab_current is not self:
+            return False
+        if self.focus:
+            return super().on_touch_up(touch)
+
+        touch.ungrab(self)
+        self._touch_count -= 1
+        self.cancel_long_touch_event()
+
+        # A double / triple tap keeps the word (line) it has just selected
+        prioritized_touch = touch.is_double_tap or touch.is_triple_tap or self._touch_count == 4
+        if not self._have_scrolled and not prioritized_touch:
+            # A single tap drops the selection
+            self._cancel_update_selection(self._touch_down)
+
+        if self._selection_touch is touch:
+            self._selection_to = self.cursor_index()
+            self._update_selection(True)
+        return True
 
 
 class ReaderScreen(Screen):

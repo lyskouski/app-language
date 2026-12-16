@@ -26,8 +26,9 @@
                 height: dp(24)
                 color: app.theme_color('md3_on_surface_variant', app.theme_version)
 
-            # Read-only text: double tap selects a word, drag (or long press with handles) selects a phrase
-            TextInput:
+            # Read-only text: double tap selects a word, drag selects a phrase (on touch screens: hold, then drag);
+            # a swipe scrolls on touch screens
+            ReaderTextInput:
                 id: reader
                 text: root.page_text
                 readonly: True
