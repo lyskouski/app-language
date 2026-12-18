@@ -5,7 +5,28 @@ import os
 import re
 from abc import ABC, abstractmethod
 
-_TEMPORARY_RECORDING_PATTERN = re.compile(r'tmp_\d+\.(?:wav|mp3|3gp|m4a)\Z')
+# Recordings of the Speaking game (`tmp_<timestamp>.<ext>`) and per-second chunks left by former versions
+_TEMPORARY_RECORDING_PATTERN = re.compile(r'tmp_\d+(?:\.(?:wav|mp3|3gp|m4a)|_chunk\d+\.wav)\Z')
+
+
+def is_temporary_recording(path: str | None) -> bool:
+    """Whether the path names a recording file created by the Speaking game."""
+    return bool(path) and _TEMPORARY_RECORDING_PATTERN.fullmatch(os.path.basename(path)) is not None
+
+
+def remove_temporary_recording(path: str | None) -> bool:
+    """
+    Remove a single recording of the Speaking game; any other file (e.g. a reference sound) is kept.
+    Returns True when the file was removed. A file that is still locked (e.g. by a player on Windows)
+    is kept and removed by `cleanup_temporary_recordings` on the next stop / start of the application.
+    """
+    if not is_temporary_recording(path):
+        return False
+    try:
+        os.remove(path)
+    except OSError:
+        return False
+    return True
 
 
 def cleanup_temporary_recordings(home_dir: str) -> int:

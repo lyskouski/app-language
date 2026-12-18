@@ -252,6 +252,10 @@ class MainApp(App):
         if platform == 'linux':
             store_x11_window_name(self.title)
 
+    def on_stop(self):
+        # Not called when the OS kills the application (mobile): `build` repeats the cleanup on the next start
+        cleanup_temporary_recordings(self.get_home_dir())
+
     def build(self):
         cleanup_temporary_recordings(self.get_home_dir())
 

@@ -15,6 +15,7 @@ from kivy.uix.label import Label
 from kivy.uix.progressbar import ProgressBar
 from kivy.uix.scrollview import ScrollView
 
+from application.services.recorder_service import remove_temporary_recording
 from component.wrapped_row import WrappedRow
 
 logger = logging.getLogger(__name__)
@@ -43,6 +44,8 @@ class RecorderWidget(BoxLayout):
 
     def load_data(self):
         app = App.get_running_app()
+        if getattr(self, 'play_button', None) is not None:
+            self._discard_last_recording()
         self.recording = False
         self.selected_file = None
         self.selected_sentence = ''
@@ -137,8 +140,8 @@ class RecorderWidget(BoxLayout):
     def toggle_recording(self, instance):
         app = App.get_running_app()
         if not self.recording:
+            self._discard_last_recording()
             self.recording = True
-            self._last_recorded_path = None
             self.status_label.text = self._localization_service.translate('status_recording', app.locale)
             self.record_button.text = self._localization_service.translate('button_stop_recording', app.locale)
             self.play_button.disabled = True
@@ -267,6 +270,17 @@ class RecorderWidget(BoxLayout):
             self.play_button.disabled = True
 
         Clock.schedule_once(update_ui, 0)
+
+    def _discard_last_recording(self):
+        """Remove the previous recording: only the latest one is kept for playback and comparison."""
+        previous_paths = {self._last_recorded_path, getattr(self.play_button, 'file_path', None)}
+        self._last_recorded_path = None
+        self.play_button.file_path = None
+        if any(previous_paths):
+            # Release the file first: Windows does not delete a file that is open in a player
+            self._media_service.stop_audio()
+        for path in previous_paths:
+            remove_temporary_recording(path)
 
     def _set_recorded_file_path(self, path):
         """Store resulting recorded file path on the play button in UI thread."""

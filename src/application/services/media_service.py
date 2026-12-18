@@ -121,6 +121,13 @@ class MediaService:
             return filepath
         return None
 
+    def stop_audio(self) -> None:
+        """Stop the current playback and release the played file."""
+        try:
+            self._audio_playback_backend.stop_audio()
+        except Exception as e:
+            logger.warning(f"Error stopping audio: {e}")
+
     def play_audio(self, path: str) -> None:
         """
         Play an audio file.

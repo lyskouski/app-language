@@ -10,6 +10,8 @@ import pytest
 from application.services.recorder_service import (
     RecorderService,
     cleanup_temporary_recordings,
+    is_temporary_recording,
+    remove_temporary_recording,
 )
 
 
@@ -61,6 +63,8 @@ class TestCleanupTemporaryRecordings:
             'tmp_123.mp3',
             'tmp_123.3gp',
             'tmp_123.m4a',
+            'tmp_123_chunk1.wav',
+            'tmp_123_chunk12.wav',
         )
         for filename in filenames:
             (tmp_path / filename).write_bytes(b'audio')
@@ -71,7 +75,7 @@ class TestCleanupTemporaryRecordings:
         assert not any((tmp_path / filename).exists() for filename in filenames)
 
     def test_preserves_unrelated_files(self, tmp_path):
-        filenames = ('word.mp3', 'tmp_recording.mp3', 'tmp_123.txt')
+        filenames = ('word.mp3', 'tmp_recording.mp3', 'tmp_123.txt', 'word_chunk1.wav', 'tmp_123_chunk1.mp3')
         for filename in filenames:
             (tmp_path / filename).write_bytes(b'data')
 
@@ -79,6 +83,35 @@ class TestCleanupTemporaryRecordings:
 
         assert removed_count == 0
         assert all((tmp_path / filename).exists() for filename in filenames)
+
+
+
+class TestRemoveTemporaryRecording:
+    def test_removes_recording(self, tmp_path):
+        recording = tmp_path / 'tmp_1797621250.wav'
+        recording.write_bytes(b'audio')
+
+        assert remove_temporary_recording(str(recording)) is True
+        assert not recording.exists()
+
+    def test_keeps_reference_sound(self, tmp_path):
+        reference = tmp_path / 'hello.mp3'
+        reference.write_bytes(b'audio')
+
+        assert remove_temporary_recording(str(reference)) is False
+        assert reference.exists()
+
+    @pytest.mark.parametrize('path', [None, ''])
+    def test_ignores_empty_path(self, path):
+        assert remove_temporary_recording(path) is False
+
+    def test_missing_file(self, tmp_path):
+        assert remove_temporary_recording(str(tmp_path / 'tmp_1.wav')) is False
+
+    def test_is_temporary_recording(self):
+        assert is_temporary_recording('/home/user/.tlum/tmp_1797621250.3gp')
+        assert not is_temporary_recording('/home/user/.tlum/tmp_1797621250.3gp/hello.mp3')
+        assert not is_temporary_recording(None)
 
 
 if __name__ == '__main__':
