@@ -31,7 +31,10 @@ a = Analysis(
         ("..\\src\\infrastructure\\persistence\\*.sql","infrastructure\\persistence"),
         ("..\\src\\patches\\*.py","patches"),
     ],
-    hiddenimports=['kivy.core.audio.audio_gstplayer'],
+    hiddenimports=[
+        'kivy.core.audio.audio_gstplayer',
+        'win32timezone',
+    ],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=['..\\src\\set_kivy_backend.py'],
