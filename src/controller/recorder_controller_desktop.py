@@ -15,7 +15,6 @@ try:
     import numpy as np
     import sounddevice as sd
     import soundfile as sf
-    from pydub import AudioSegment
     HAS_DESKTOP_AUDIO = True
 
     # Check if PortAudio is actually available (not just imported)
@@ -29,7 +28,6 @@ except (ImportError, OSError) as e:
     # OSError: library installed but PortAudio not found
     logger.warning(f"Desktop audio libraries not available: {e}")
     HAS_DESKTOP_AUDIO = False
-    AudioSegment = None
     sd = None
     sf = None
     np = None
@@ -66,7 +64,6 @@ class RecorderControllerDesktop(IRecorderController):
         app = App.get_running_app()
         fs = 44100
         recorded_file_wav = os.path.join(app.get_home_dir(), f'tmp_{int(time.time())}.wav')
-        recorded_file_mp3 = os.path.join(app.get_home_dir(), f'tmp_{int(time.time())}.mp3')
         max_duration = 15  # seconds
         buffer = []
 
@@ -81,29 +78,24 @@ class RecorderControllerDesktop(IRecorderController):
             self._set_status(status_label, f"[!] Recording error: {e}")
             return None
 
-        if buffer:
-            self.audio_data = np.concatenate(buffer, axis=0)
-            # Save as WAV first
-            for _ in range(5):
-                try:
-                    if os.path.exists(recorded_file_wav):
-                        os.remove(recorded_file_wav)
-                    break
-                except PermissionError:
-                    time.sleep(0.2)
+        if not buffer:
+            return None
 
-            sf.write(recorded_file_wav, self.audio_data, fs)
-            # Convert mono WAV to stereo MP3 using pydub
-            audio = AudioSegment.from_wav(recorded_file_wav)
-            if audio.channels == 1:
-                audio = audio.set_channels(2)
-            audio.export(recorded_file_mp3, format="mp3")
-            # Optionally remove the temp wav file
+        self.audio_data = np.concatenate(buffer, axis=0)
+        for _ in range(5):
             try:
-                os.remove(recorded_file_wav)
-            except Exception:
-                pass
-        return recorded_file_mp3
+                if os.path.exists(recorded_file_wav):
+                    os.remove(recorded_file_wav)
+                break
+            except PermissionError:
+                time.sleep(0.2)
+
+        try:
+            sf.write(recorded_file_wav, self.audio_data, fs)
+        except (OSError, RuntimeError) as e:
+            self._set_status(status_label, f"[!] Recording error: {e}")
+            return None
+        return recorded_file_wav
 
     def stop_recording(self, status_label):
         self.recording = False

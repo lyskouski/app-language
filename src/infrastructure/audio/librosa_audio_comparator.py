@@ -26,6 +26,11 @@ except ImportError:
     librosa = None
 
 try:
+    import soundfile as sf
+except (ImportError, OSError):
+    sf = None
+
+try:
     from pydub import AudioSegment
     from pydub.silence import detect_nonsilent
     HAS_PYDUB = True
@@ -142,7 +147,7 @@ class LibrosaAudioComparator(IAudioComparator):
         if word_count <= 0:
             return []
 
-        audio = AudioSegment.from_file(audio_path)
+        audio = self._load_segment(audio_path)
         total_ms = max(int(len(audio)), 1)
         if not detect_nonsilent:
             return self._uniform_segments(total_ms, word_count)
@@ -155,6 +160,24 @@ class LibrosaAudioComparator(IAudioComparator):
             return self._uniform_segments(total_ms, word_count)
 
         return self._fit_segments_to_count(segments, word_count, total_ms)
+
+    def _load_segment(self, audio_path: str) -> Any:
+        """
+        Load audio into a pydub segment. Decoding goes through libsndfile (WAV, MP3, OGG, FLAC) first,
+        since pydub would call an external ffmpeg binary that is not shipped with the desktop bundles.
+        """
+        if sf is not None:
+            try:
+                data, sample_rate = sf.read(audio_path, dtype='int16', always_2d=True)
+                return AudioSegment(
+                    data.tobytes(),
+                    frame_rate=sample_rate,
+                    sample_width=2,
+                    channels=data.shape[1],
+                )
+            except (RuntimeError, OSError, ValueError) as e:
+                logger.debug(f"soundfile cannot decode {audio_path}, falling back to pydub: {e}")
+        return AudioSegment.from_file(audio_path)
 
     def _fit_segments_to_count(self, segments: list[tuple], target_count: int, total_ms: int) -> list[tuple]:
         """Merge or split speech segments to match expected word count."""
@@ -239,7 +262,7 @@ class LibrosaAudioComparator(IAudioComparator):
 
     def _chunk_audio(self, audio_path: str) -> list[str]:
         """Split audio into 1-second chunks."""
-        audio = AudioSegment.from_file(audio_path)
+        audio = self._load_segment(audio_path)
         audio = audio.set_frame_rate(16000).set_channels(1)
         chunk_length_ms = 1000
         chunks = []
