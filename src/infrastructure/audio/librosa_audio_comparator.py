@@ -2,7 +2,6 @@
 # Use of this source code is governed by a CC BY-NC-ND 4.0 license that can be found in the LICENSE file.
 
 import logging
-import os
 import re
 from typing import Any
 
@@ -25,19 +24,9 @@ except ImportError:
     HAS_LIBROSA = False
     librosa = None
 
-try:
-    import soundfile as sf
-except (ImportError, OSError):
-    sf = None
-
-try:
-    from pydub import AudioSegment
-    from pydub.silence import detect_nonsilent
-    HAS_PYDUB = True
-except ImportError:
-    HAS_PYDUB = False
-    AudioSegment = None
-    detect_nonsilent = None
+# Analysis sample rate: audio is decoded (through libsndfile, no ffmpeg binary needed), down-mixed and resampled once
+SAMPLE_RATE = 16000
+HOP_LENGTH = 512
 
 
 class LibrosaAudioComparator(IAudioComparator):
@@ -46,9 +35,16 @@ class LibrosaAudioComparator(IAudioComparator):
     Infrastructure implementation of the domain interface.
     """
 
+    # Silence detection (in milliseconds / dB below the average loudness of the clip)
+    MIN_SILENCE_MS = 140
+    SEEK_STEP_MS = 5
+    SILENCE_OFFSET_DB = 20.0
+    SILENCE_FALLBACK_DB = -45.0
+    CHUNK_MS = 1000
+
     def is_available(self) -> bool:
         """Check if all required dependencies are available."""
-        return HAS_NUMPY and HAS_LIBROSA and HAS_PYDUB
+        return HAS_NUMPY and HAS_LIBROSA
 
     def compare_audio(
         self,
@@ -58,37 +54,44 @@ class LibrosaAudioComparator(IAudioComparator):
     ) -> list[dict[str, Any]]:
         """Compare two audio files and return similarity analysis."""
         if not self.is_available():
-            logger.warning("Audio comparison requires numpy, librosa, and pydub")
+            logger.warning("Audio comparison requires numpy and librosa")
             return [{"score": 75.0, "feedback": "Audio comparison not available"}]
 
         logger.debug(f"Comparing audio files: {original_path} vs {recorded_path}")
 
         try:
+            original = self._load_audio(original_path)
+            recorded = self._load_audio(recorded_path)
             words = self._tokenize_words(reference_text)
             if words:
-                return self._compare_by_words(original_path, recorded_path, words)
-            return self._compare_by_seconds(original_path, recorded_path)
+                return self._compare_by_words(original, recorded, words)
+            return self._compare_by_seconds(original, recorded)
         except Exception as e:
             logger.error(f"Failed comparing audio: {e}")
             return [{"score": 0.0, "feedback": f"Error: {str(e)}"}]
 
-    def _compare_by_words(self, original_path: str, recorded_path: str, words: list[str]) -> list[dict[str, Any]]:
-        """Compare two files using word-level timing from reference audio and DTW mapping."""
-        features_original, sr_original, hop_length = self._extract_feature_sequence(original_path)
-        features_recorded, _, _ = self._extract_feature_sequence(recorded_path)
+    def _load_audio(self, audio_path: str) -> Any:
+        """Decode a file into mono float samples at SAMPLE_RATE."""
+        samples, _ = librosa.load(audio_path, sr=SAMPLE_RATE, mono=True)
+        return samples
+
+    def _compare_by_words(self, original: Any, recorded: Any, words: list[str]) -> list[dict[str, Any]]:
+        """Compare two clips using word-level timing from reference audio and DTW mapping."""
+        features_original = self._extract_feature_sequence(original)
+        features_recorded = self._extract_feature_sequence(recorded)
 
         # DTW path maps reference frames to recorded frames (forced-alignment style).
         _, path = librosa.sequence.dtw(X=features_original, Y=features_recorded, metric='euclidean')
         path = np.asarray(path)[::-1]
 
-        reference_segments = self._word_boundaries_from_audio(original_path, len(words))
+        reference_segments = self._word_boundaries_from_audio(original, len(words))
         if not reference_segments:
-            return self._compare_by_seconds(original_path, recorded_path)
+            return self._compare_by_seconds(original, recorded)
 
         summary = []
         for idx, (start_ms, end_ms) in enumerate(reference_segments):
-            ref_start = int(librosa.time_to_frames(start_ms / 1000.0, sr=sr_original, hop_length=hop_length))
-            ref_end = int(librosa.time_to_frames(end_ms / 1000.0, sr=sr_original, hop_length=hop_length))
+            ref_start = int(librosa.time_to_frames(start_ms / 1000.0, sr=SAMPLE_RATE, hop_length=HOP_LENGTH))
+            ref_end = int(librosa.time_to_frames(end_ms / 1000.0, sr=SAMPLE_RATE, hop_length=HOP_LENGTH))
             ref_end = max(ref_end, ref_start + 1)
 
             rec_start, rec_end = self._mapped_recorded_frame_range(path, ref_start, ref_end)
@@ -109,32 +112,24 @@ class LibrosaAudioComparator(IAudioComparator):
 
         return summary
 
-    def _compare_by_seconds(self, original_path: str, recorded_path: str) -> list[dict[str, Any]]:
+    def _compare_by_seconds(self, original: Any, recorded: Any) -> list[dict[str, Any]]:
         """Fallback comparison split into 1-second chunks."""
-        parts_original = self._chunk_audio(original_path)
-        parts_recorded = self._chunk_audio(recorded_path)
+        parts_original = self._chunk_audio(original)
+        parts_recorded = self._chunk_audio(recorded)
 
         summary = []
-        try:
-            for i, part in enumerate(parts_original):
-                deviation = 100.0
-                if i < len(parts_recorded):
-                    deviation = self._compare_features(part, parts_recorded[i])
-                score = self._deviation_to_score(deviation)
-                summary.append({
-                    "second": i + 1,
-                    "deviation": float(deviation),
-                    "score": score,
-                    "feedback": self._feedback_for_score(score)
-                })
-            return summary
-        finally:
-            for part in parts_original + parts_recorded:
-                try:
-                    if os.path.exists(part):
-                        os.remove(part)
-                except Exception:
-                    pass
+        for i, part in enumerate(parts_original):
+            deviation = 100.0
+            if i < len(parts_recorded):
+                deviation = self._compare_features(part, parts_recorded[i])
+            score = self._deviation_to_score(deviation)
+            summary.append({
+                "second": i + 1,
+                "deviation": float(deviation),
+                "score": score,
+                "feedback": self._feedback_for_score(score)
+            })
+        return summary
 
     def _tokenize_words(self, reference_text: str) -> list[str]:
         """Extract words from expected sentence for word-level scoring."""
@@ -142,42 +137,78 @@ class LibrosaAudioComparator(IAudioComparator):
             return []
         return re.findall(r"[\w']+", reference_text, flags=re.UNICODE)
 
-    def _word_boundaries_from_audio(self, audio_path: str, word_count: int) -> list[tuple]:
-        """Estimate word boundaries from silence gaps and normalize to expected word count."""
+    def _word_boundaries_from_audio(self, samples: Any, word_count: int) -> list[tuple]:
+        """Estimate word boundaries (ms) from silence gaps and normalize to expected word count."""
         if word_count <= 0:
             return []
 
-        audio = self._load_segment(audio_path)
-        total_ms = max(int(len(audio)), 1)
-        if not detect_nonsilent:
-            return self._uniform_segments(total_ms, word_count)
-
-        silence_threshold = audio.dBFS - 20 if audio.dBFS != float('-inf') else -45
-        detected = detect_nonsilent(audio, min_silence_len=140, silence_thresh=silence_threshold, seek_step=5)
-        segments = [(int(start), int(end)) for start, end in detected if end > start]
-
+        total_ms = max(self._duration_ms(samples), 1)
+        segments = [(start, end) for start, end in self._detect_nonsilent(samples) if end > start]
         if not segments:
             return self._uniform_segments(total_ms, word_count)
 
         return self._fit_segments_to_count(segments, word_count, total_ms)
 
-    def _load_segment(self, audio_path: str) -> Any:
+    def _duration_ms(self, samples: Any) -> int:
+        return int(len(samples) * 1000 // SAMPLE_RATE)
+
+    def _detect_nonsilent(self, samples: Any) -> list[tuple]:
         """
-        Load audio into a pydub segment. Decoding goes through libsndfile (WAV, MP3, OGG, FLAC) first,
-        since pydub would call an external ffmpeg binary that is not shipped with the desktop bundles.
+        Speech ranges (ms) between silences: a silence is a window of MIN_SILENCE_MS (moved by SEEK_STEP_MS)
+        which RMS stays SILENCE_OFFSET_DB below the RMS of the whole clip.
         """
-        if sf is not None:
-            try:
-                data, sample_rate = sf.read(audio_path, dtype='int16', always_2d=True)
-                return AudioSegment(
-                    data.tobytes(),
-                    frame_rate=sample_rate,
-                    sample_width=2,
-                    channels=data.shape[1],
-                )
-            except (RuntimeError, OSError, ValueError) as e:
-                logger.debug(f"soundfile cannot decode {audio_path}, falling back to pydub: {e}")
-        return AudioSegment.from_file(audio_path)
+        total_ms = self._duration_ms(samples)
+        window_ms = self.MIN_SILENCE_MS
+        step_ms = self.SEEK_STEP_MS
+        if total_ms < window_ms:
+            return [(0, total_ms)] if total_ms > 0 else []
+
+        samples_per_ms = SAMPLE_RATE // 1000
+        squares = np.square(samples[:total_ms * samples_per_ms].astype(np.float64))
+        overall_rms = float(np.sqrt(np.mean(squares)))
+        if overall_rms > 0:
+            threshold_db = 20.0 * np.log10(overall_rms) - self.SILENCE_OFFSET_DB
+        else:
+            threshold_db = self.SILENCE_FALLBACK_DB
+        threshold = 10.0 ** (threshold_db / 20.0)
+
+        last_start = total_ms - window_ms
+        starts = np.arange(0, last_start + 1, step_ms)
+        if last_start % step_ms:
+            starts = np.append(starts, last_start)
+
+        # Windowed RMS for every candidate start through a cumulative sum of squared samples
+        cumulative = np.concatenate(([0.0], np.cumsum(squares)))
+        window = window_ms * samples_per_ms
+        begin = starts * samples_per_ms
+        window_rms = np.sqrt((cumulative[begin + window] - cumulative[begin]) / window)
+        silence_starts = starts[window_rms <= threshold].tolist()
+        if not silence_starts:
+            return [(0, total_ms)]
+
+        # Merge overlapping silent windows into ranges
+        silent_ranges = []
+        range_start = previous = silence_starts[0]
+        for start in silence_starts[1:]:
+            if start != previous + step_ms and start > previous + window_ms:
+                silent_ranges.append((range_start, previous + window_ms))
+                range_start = start
+            previous = start
+        silent_ranges.append((range_start, previous + window_ms))
+
+        if silent_ranges[0] == (0, total_ms):
+            return []
+
+        nonsilent = []
+        previous_end = 0
+        for start, end in silent_ranges:
+            nonsilent.append((previous_end, start))
+            previous_end = end
+        if previous_end != total_ms:
+            nonsilent.append((previous_end, total_ms))
+        if nonsilent[0] == (0, 0):
+            nonsilent.pop(0)
+        return [(int(start), int(end)) for start, end in nonsilent]
 
     def _fit_segments_to_count(self, segments: list[tuple], target_count: int, total_ms: int) -> list[tuple]:
         """Merge or split speech segments to match expected word count."""
@@ -216,12 +247,9 @@ class LibrosaAudioComparator(IAudioComparator):
             segments.append((start, max(end, start + 1)))
         return segments
 
-    def _extract_feature_sequence(self, file_path: str) -> tuple:
-        """Return MFCC feature sequence and timing metadata."""
-        y, sr = librosa.load(file_path, sr=16000)
-        hop_length = 512
-        mfcc = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=13, hop_length=hop_length)
-        return mfcc, sr, hop_length
+    def _extract_feature_sequence(self, samples: Any) -> Any:
+        """Return MFCC feature sequence (frames of HOP_LENGTH samples)."""
+        return librosa.feature.mfcc(y=samples, sr=SAMPLE_RATE, n_mfcc=13, hop_length=HOP_LENGTH)
 
     def _mapped_recorded_frame_range(self, path: Any, ref_start: int, ref_end: int) -> tuple:
         """Map a reference frame span to recorded frame span using DTW path."""
@@ -260,30 +288,18 @@ class LibrosaAudioComparator(IAudioComparator):
             return "Needs improvement"
         return "Try again"
 
-    def _chunk_audio(self, audio_path: str) -> list[str]:
+    def _chunk_audio(self, samples: Any) -> list[Any]:
         """Split audio into 1-second chunks."""
-        audio = self._load_segment(audio_path)
-        audio = audio.set_frame_rate(16000).set_channels(1)
-        chunk_length_ms = 1000
-        chunks = []
-        base, _ = os.path.splitext(audio_path)
+        chunk_length = SAMPLE_RATE * self.CHUNK_MS // 1000
+        return [samples[start:start + chunk_length] for start in range(0, len(samples), chunk_length)]
 
-        for i, start in enumerate(range(0, len(audio), chunk_length_ms)):
-            chunk = audio[start:start + chunk_length_ms]
-            chunk_path = f"{base}_chunk{i+1}.wav"
-            chunk.export(chunk_path, format="wav")
-            chunks.append(chunk_path)
-
-        return chunks
-
-    def _compare_features(self, audio_original: str, audio_recorded: str) -> float:
+    def _compare_features(self, chunk_original: Any, chunk_recorded: Any) -> float:
         """Compare features between two audio chunks."""
-        features_original = self._extract_features(audio_original)
-        features_recorded = self._extract_features(audio_recorded)
+        features_original = self._extract_features(chunk_original)
+        features_recorded = self._extract_features(chunk_recorded)
         return float(np.linalg.norm(features_original - features_recorded))
 
-    def _extract_features(self, file_path: str) -> Any:
-        """Extract MFCC features from audio file."""
-        y, sr = librosa.load(file_path, sr=None)
-        mfccs = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=13)
+    def _extract_features(self, samples: Any) -> Any:
+        """Extract mean MFCC features of an audio chunk."""
+        mfccs = librosa.feature.mfcc(y=samples, sr=SAMPLE_RATE, n_mfcc=13)
         return np.mean(mfccs.T, axis=0)

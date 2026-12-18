@@ -91,7 +91,9 @@ class RecorderControllerDesktop(IRecorderController):
                 time.sleep(0.2)
 
         try:
-            sf.write(recorded_file_wav, self.audio_data, fs)
+            # WAVEX stores the channel layout: ffpyplayer cannot play a plain WAV header
+            # ("Channel layout change is not supported")
+            sf.write(recorded_file_wav, self.audio_data, fs, format='WAVEX')
         except (OSError, RuntimeError) as e:
             self._set_status(status_label, f"[!] Recording error: {e}")
             return None
