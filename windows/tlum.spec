@@ -34,6 +34,7 @@ a = Analysis(
     hiddenimports=[
         'kivy.core.audio.audio_gstplayer',
         'win32timezone',
+        'scipy._cyutility',
     ],
     hookspath=[],
     hooksconfig={},

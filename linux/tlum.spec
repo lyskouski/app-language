@@ -29,7 +29,8 @@ a = Analysis(
         'kivy.core.window.window_sdl2',
         'kivy.core.window.window_egl_rpi',
         'kivy.core.image.img_pil',
-        'kivy.core.audio.audio_sdl2'
+        'kivy.core.audio.audio_sdl2',
+        'scipy._cyutility',
     ],
     hookspath=[],
     hooksconfig={},
