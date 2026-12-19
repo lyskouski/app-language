@@ -20,30 +20,40 @@ logger = logging.getLogger(__name__)
 GAME_TYPES = [
     {
         'i18n_key': 'game_reading',
+        # Material Design Icons glyph shown on the game selection tile
+        'icon': 0xF14F7,  # book-open-variant
         'route_screen': 'reading_library_screen',
         'icon_path': 'assets/images/game/reading.png',
         'display_order': 0
     },
     {
         'i18n_key': 'game_checking',
+        # Material Design Icons glyph shown on the game selection tile
+        'icon': 0xF0639,  # cards-outline
         'route_screen': 'checking_screen',
         'icon_path': 'assets/images/game/checking.png',
         'display_order': 1
     },
     {
         'i18n_key': 'game_writing',
+        # Material Design Icons glyph shown on the game selection tile
+        'icon': 0xF03EB,  # pencil
         'route_screen': 'writing_screen',
         'icon_path': 'assets/images/game/writing.png',
         'display_order': 2
     },
     {
         'i18n_key': 'game_listening',
+        # Material Design Icons glyph shown on the game selection tile
+        'icon': 0xF02CB,  # headphones
         'route_screen': 'listening_screen',
         'icon_path': 'assets/images/game/listening.png',
         'display_order': 3
     },
     {
         'i18n_key': 'game_speaking',
+        # Material Design Icons glyph shown on the game selection tile
+        'icon': 0xF036C,  # microphone
         'route_screen': 'speaking_screen',
         'icon_path': 'assets/images/game/speaking.png',
         'display_order': 4
@@ -322,6 +332,7 @@ class SQLiteConfigRepository:
                 'description': '',
                 'source': vocabulary_source,  # Category's vocabulary source
                 'logo': game['icon_path'],
+                'icon': game['icon'],
                 'store_path': vocabulary_source,  # For vocabulary loading
                 'route_path': game['route_screen'],  # Screen to navigate to
                 'vocab_filter': vocabulary_source,

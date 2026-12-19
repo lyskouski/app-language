@@ -33,6 +33,7 @@ install_script_fallback()
 from component.checking_screen import CheckingScreen
 from component.loading_screen import LoadingScreen
 from component.main_screen import MainScreen
+from component.game_selection_screen import GameSelectionScreen
 from component.writing_screen import WritingScreen
 from component.dictionary_management_screen import DictionaryManagementScreen
 from component.listening_screen import ListeningScreen
@@ -283,6 +284,7 @@ class MainApp(App):
         sm = ScreenManager()
         screens = [
             (MainScreen, 'main_screen'),
+            (GameSelectionScreen, 'game_selection_screen'),
             (WritingScreen, 'writing_screen'),
             (DictionaryManagementScreen, 'dictionary_management_screen'),
             (ListeningScreen, 'listening_screen'),

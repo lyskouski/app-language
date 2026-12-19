@@ -199,7 +199,7 @@ class ReadingLibraryScreen(Screen):
         self.load_texts()
 
     def go_back(self):
-        App.get_running_app().next_screen('main_screen')
+        App.get_running_app().next_screen('game_selection_screen')
 
 
 class ReadingTextCard(ButtonBehavior, BoxLayout):

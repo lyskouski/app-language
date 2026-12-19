@@ -11,7 +11,6 @@ from kivy.uix.screenmanager import Screen
 class StructureScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        # Get services from DI container
         app = App.get_running_app()
         self._config_repo = app.container.config_repository()
         self._localization_service = app.container.localization_service()
@@ -34,7 +33,6 @@ class StructureScreen(Screen):
 
     def get_data(self, path):
         """Load data from SQLite database."""
-        # Load language pairs from database
         data = self._config_repo.get_all_language_pairs()
         data += self.get_new_item()
         for item in data:

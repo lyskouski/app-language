@@ -29,8 +29,7 @@ class RootWidget(BoxLayout):
     data = ListProperty([])
     filtered_data = ListProperty([])
     path = StringProperty('root')
-    navigation_level = OptionProperty('main', options=('main', 'categories', 'games'))
-    selected_category_id = StringProperty('')
+    navigation_level = OptionProperty('main', options=('main', 'categories'))
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -63,11 +62,10 @@ class RootWidget(BoxLayout):
             self.navigation_level = 'main'
             self.ids.breadcrumb_view.data = []
 
-        self.selected_category_id = ''
         self.load_data()
 
     def go_back(self):
-        """Navigate one level up: games → categories → main."""
+        """Navigate one level up: categories → main."""
         breadcrumbs = self.ids.breadcrumb_view.data
         if breadcrumbs:
             self.load_breadcrumb(breadcrumbs[-1].get('source'))
@@ -88,18 +86,6 @@ class RootWidget(BoxLayout):
             else:
                 logger.error("locale_from or locale_to not set!")
                 self.data = []
-        elif self.navigation_level == 'games' and self.selected_category_id:
-            games = self._config_repo.get_games_for_category(int(self.selected_category_id))
-
-            for game in games:
-                game['locale_from'] = app.locale_from
-                game['locale_to'] = app.locale_to
-
-            if not app.custom_selection_active and games:
-                vocabulary_source = games[0].get('source', '')
-                if vocabulary_source:
-                    app.init_store(vocabulary_source)
-            self.data = games
 
         # Initialize filtered data when data is loaded
         self._update_filtered_data()
@@ -121,19 +107,8 @@ class RootWidget(BoxLayout):
 
         return app.root.get_screen(screen_name)
 
-    def _go_to_loading_then(self, screen_name):
-        app = self._get_app()
-        if not app:
-            return
-
-        app.next_screen('loading_screen')
-        Clock.schedule_once(
-            lambda dt: app.next_screen(screen_name, self._get_screen('loading_screen')),
-            1
-        )
-
     def update_data(self, info):
-        """Handle navigation when a language pair, dictionary, or game is clicked."""
+        """Handle navigation when a language pair or dictionary is clicked."""
         try:
             app = self._get_app()
 
@@ -143,13 +118,9 @@ class RootWidget(BoxLayout):
             if (info.locale_to != ''):
                 app.locale_to = info.locale_to
 
-            # Check if this is a game (has route_path) - Level 3 → Game screen
-            if (info.route_path != ''):
-                self.play_game(info)
-                return
-
-            next_level = {'main': 'categories', 'categories': 'games'}.get(self.navigation_level)
-            if not next_level:
+            # Dictionary selected: its games are chosen on a separate screen
+            if self.navigation_level == 'categories':
+                self.open_games(info)
                 return
 
             self.ids.breadcrumb_view.data.append({
@@ -158,25 +129,22 @@ class RootWidget(BoxLayout):
                 'level': self.navigation_level,
             })
             self.path = info.source
-            self.navigation_level = next_level
-            self.selected_category_id = info.category_id if next_level == 'games' else ''
+            self.navigation_level = 'categories'
             self.load_data()
         except Exception as e:
             logger.exception(f"update_data failed: {e}")
 
-    def play_game(self, info):
-        """Load vocabulary and navigate to a game screen."""
+    def open_games(self, info):
+        """Navigate to the game selection screen of a dictionary."""
         try:
-            # Category-scoped games (e.g. Reading) need no study set: open them directly
-            target = self._get_screen(info.route_path)
-            if target is not None and hasattr(target, 'open_for_category'):
-                target.open_for_category(self.selected_category_id, info.source)
-                self._get_app().next_screen(info.route_path)
+            target = self._get_screen('game_selection_screen')
+            if target is None:
                 return
 
-            self._go_to_loading_then(info.route_path)
+            target.open_for_category(info.category_id, info.category_name or info.text)
+            self._get_app().next_screen('game_selection_screen')
         except Exception as e:
-            logger.exception(f"play_game failed: {e}")
+            logger.exception(f"open_games failed: {e}")
 
     def add_vocabulary(self, info):
         """Navigate to vocabulary add screen with category pre-filled."""
@@ -254,7 +222,6 @@ class RootWidget(BoxLayout):
             # Root list may have changed, force root view refresh.
             self.path = 'root'
             self.navigation_level = 'main'
-            self.selected_category_id = ''
             self.ids.breadcrumb_view.data = []
             self.load_data()
         except Exception as e:
@@ -282,8 +249,6 @@ class RootWidget(BoxLayout):
             self.add_language_pair()
         elif self.navigation_level == 'categories':
             self.add_category()
-        elif self.navigation_level == 'games':
-            self._get_app().next_screen('dictionary_management_screen')
 
     def open_export(self, info):
         """Open the export screen for a specific language pair."""

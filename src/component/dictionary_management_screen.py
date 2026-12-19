@@ -125,28 +125,14 @@ class DictionaryManagementWidget(BoxLayout):
     def _get_app(self):
         return App.get_running_app()
 
-    def _get_main_screen(self):
-        app = self._get_app()
-        if not app or not hasattr(app, 'root') or not app.root:
-            return None
-
-        if 'main_screen' not in app.root.screen_names:
-            return None
-
-        return app.root.get_screen('main_screen')
-
     def _get_category_id(self):
-        main_screen = self._get_main_screen()
-        if not main_screen or not hasattr(main_screen, 'ids') or 'root_widget' not in main_screen.ids:
-            return None
-
-        path = main_screen.ids.root_widget.path
-        if not path or not path.startswith('category_'):
+        app = self._get_app()
+        if not app or not app.root or 'game_selection_screen' not in app.root.screen_names:
             return None
 
         try:
-            return int(path.split('_')[1])
-        except (IndexError, ValueError):
+            return int(app.root.get_screen('game_selection_screen').category_id)
+        except ValueError:
             return None
 
     def _get_vocabulary_source(self, category_id):
@@ -373,4 +359,4 @@ class DictionaryManagementWidget(BoxLayout):
     def go_back(self):
         """Navigate back to previous screen."""
         app = App.get_running_app()
-        app.next_screen('main_screen')
+        app.next_screen('game_selection_screen')
